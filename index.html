@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAVIDAD GEIMSTAR ⭐</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ color:#fff8e9;
+ text-align:center;
+ background:radial-gradient(circle at top,#286342,#102c20 65%,#091b14);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+header{padding:35px 15px 15px}
+.star{font-size:35px;color:#f5d477}
+h1{
+ font-size:clamp(32px,9vw,52px);
+ color:#f5d477;
+ margin:10px 0;
+ text-shadow:0 3px 15px #0008;
+}
+.subtitle{font-size:16px;line-height:1.7}
+.intro{margin:15px auto 25px;max-width:340px}
+.counter{
+ display:inline-block;
+ padding:10px 20px;
+ border:1px solid #d6b45c;
+ border-radius:30px;
+ color:#f5d477;
+ margin:12px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ max-width:440px;
+ padding:15px;
+ margin:auto;
+}
+.door{
+ min-height:85px;
+ border:2px solid #e6c46e;
+ border-radius:13px;
+ background:linear-gradient(145deg,#b52d35,#741b27);
+ color:#fff4d9;
+ font-family:Georgia,serif;
+ font-size:25px;
+ box-shadow:0 5px 12px #0005;
+ cursor:pointer;
+ transition:.25s;
+}
+.door:not(:disabled):active{transform:scale(.92)}
+.door:disabled{opacity:.48;filter:grayscale(.7);cursor:not-allowed}
+.door.opened{background:linear-gradient(145deg,#d6aa43,#9c7128);color:#fff}
+.door small{display:block;font-size:11px;margin-top:5px}
+footer{padding:30px 15px;color:#e8d7ad;font-size:13px}
+#modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:#000b;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+#modal.show{display:flex}
+.box{
+ background:linear-gradient(145deg,#20553b,#102d20);
+ border:2px solid #e6c46e;
+ border-radius:22px;
+ padding:28px 20px;
+ width:100%;
+ max-width:380px;
+ box-shadow:0 0 40px #0009;
+ animation:appear .35s ease;
+}
+@keyframes appear{
+ from{transform:scale(.8);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+#giftIcon{font-size:48px}
+#giftTitle{color:#f5d477;font-size:25px}
+#giftText{line-height:1.8;white-space:pre-wrap}
+.close{
+ background:#b52d35;
+ color:white;
+ border:1px solid #f5d477;
+ padding:12px 25px;
+ border-radius:25px;
+ font-size:15px;
+ margin-top:15px;
+ cursor:pointer;
+}
+.snow{
+ position:fixed;
+ top:-20px;
+ color:white;
+ pointer-events:none;
+ animation:fall linear infinite;
+ z-index:1;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+@media(max-width:350px){
+ .grid{gap:7px;padding:10px}
+ .door{min-height:70px;font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="star">✦ ⭐ ✦</div>
+ <h1>NAVIDAD<br>GEIMSTAR</h1>
+ <div class="subtitle">23 días, 23 sorpresas y un cariño infinito ❤️</div>
+ <div class="intro">
+  He preparado algo especial para ti, Sanjuana.
+  Cada día encontrarás un pequeño regalo.
+  ¡Espero que te guste!
+ </div>
+ <div class="counter" id="counter">23 regalos te esperan 🎁</div>
+</header>
+
+<main>
+ <div class="grid" id="calendar"></div>
+</main>
+
+<footer>
+ ⭐ Hecho con cariño por Yahir ⭐<br>
+ Una Navidad especial para Sanjuana ❤️<br><br>
+ GEIMSTAR © 2026
+</footer>
+
+<div id="modal">
+ <div class="box">
+  <div id="giftIcon">🎁</div>
+  <h2 id="giftTitle"></h2>
+  <p id="giftText"></p>
+  <button class="close" onclick="closeGift()">Cerrar ❤️</button>
+ </div>
+</div>
+
+<script>
+// PERSONALIZA AQUÍ LAS 23 SORPRESAS
+const surprises = [
+ ["❤️","Día 1","¡Comienza NAVIDAD GEIMSTAR! Espero que estos 23 días te hagan sonreír."],
+ ["💌","Día 2","Hoy tienes una pequeña carta especial. Gracias por formar parte de mi vida."],
+ ["🍫","Día 3","Tu vale digital por un dulce favorito. ¡Tú eliges!"],
+ ["📸","Día 4","Un recuerdo bonito merece ser guardado para siempre."],
+ ["🎵","Día 5","Hoy te dedico una canción especial."],
+ ["⭐","Día 6","Eres una persona muy especial para mí."],
+ ["🎁","Día 7","¡Primera semana de NAVIDAD GEIMSTAR!"],
+ ["💗","Día 8","Un mensajito para recordarte lo mucho que te aprecio."],
+ ["📷","Día 9","Hoy toca recordar un momento bonito."],
+ ["🎬","Día 10","Una pequeña sorpresa en video te espera."],
+ ["🌹","Día 11","Una flor virtual para ti."],
+ ["💌","Día 12","Hoy quiero dedicarte unas palabras especiales."],
+ ["🎄","Día 13","¡Ya estamos a mitad de camino!"],
+ ["✨","Día 14","Que nunca te falten motivos para sonreír."],
+ ["🎶","Día 15","Una canción para acompañar tu día."],
+ ["📸","Día 16","Otro recuerdo que quiero compartir contigo."],
+ ["❤️","Día 17","Gracias por tantos momentos bonitos."],
+ ["🎁","Día 18","¡Una sorpresa inesperada!"],
+ ["🌟","Día 19","Cada día estamos más cerca de Navidad."],
+ ["💗","Día 20","Hoy tienes una pequeña dosis de cariño."],
+ ["💌","Día 21","Una carta especial para ti."],
+ ["🎄","Día 22","Mañana llega el gran final de NAVIDAD GEIMSTAR."],
+ ["⭐","Día 23","¡FELIZ NAVIDAD, SANJUANA! ❤️\n\nGracias por ser parte de mi historia. Este pequeño calendario fue creado con mucho cariño para ti.\n\nCon cariño, Yahir. ⭐"]
+];
+
+// FECHA Y PROGRESO
+const year=2026;
+const month=11; // Diciembre (enero = 0)
+
+function currentDay(){
+ const now=new Date();
+ if(now.getFullYear()<year || (now.getFullYear()===year && now.getMonth()<month)) return 0;
+ if(now.getFullYear()>year || (now.getFullYear()===year && now.getMonth()>month)) return 23;
+ return Math.min(23,now.getDate());
+}
+
+let opened=JSON.parse(localStorage.getItem("geimstarOpened")||"[]");
+
+function render(){
+ const calendar=document.getElementById("calendar");
+ calendar.innerHTML="";
+ const today=currentDay();
+
+ for(let i=1;i<=23;i++){
+  const button=document.createElement("button");
+  button.className="door";
+  const isOpened=opened.includes(i);
+  const locked=i>today;
+
+  button.innerHTML=(isOpened?"⭐":locked?"🔒":"🎁")+"<small>"+i+"</small>";
+  button.disabled=locked;
+  if(isOpened)button.classList.add("opened");
+  button.onclick=()=>openGift(i);
+  calendar.appendChild(button);
+ }
+ document.getElementById("counter").textContent=
+ opened.length+" de 23 regalos descubiertos 🎁";
+}
+
+function openGift(day){
+ if(day>currentDay())return;
+
+ const gift=surprises[day-1];
+ document.getElementById("giftIcon").textContent=gift[0];
+ document.getElementById("giftTitle").textContent=gift[1];
+ document.getElementById("giftText").textContent=gift[2];
+ document.getElementById("modal").classList.add("show");
+
+ if(!opened.includes(day)){
+  opened.push(day);
+  localStorage.setItem("geimstarOpened",JSON.stringify(opened));
+  render();
+ }
+}
+
+function closeGift(){
+ document.getElementById("modal").classList.remove("show");
+}
+
+// NIEVE ANIMADA
+function snow(){
+ const flake=document.createElement("div");
+ flake.className="snow";
+ flake.textContent="❄";
+ flake.style.left=Math.random()*100+"vw";
+ flake.style.fontSize=(10+Math.random()*14)+"px";
+ const duration=5+Math.random()*8;
+ flake.style.animationDuration=duration+"s";
+ document.body.appendChild(flake);
+ setTimeout(()=>flake.remove(),duration*1000);
+}
+setInterval(snow,350);
+
+render();
+</script>
+
+</body>
+</html>

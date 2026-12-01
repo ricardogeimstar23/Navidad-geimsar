@@ -37,28 +37,40 @@ h1{
 }
 .grid{
  display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:12px;
+ grid-template-columns:repeat(7,1fr);
+ gap:7px;
  max-width:440px;
  padding:15px;
  margin:auto;
 }
+
 .door{
- min-height:85px;
- border:2px solid #e6c46e;
+ min-height:65px;
+ border:2px solid #fff0bd;
  border-radius:13px;
- background:linear-gradient(145deg,#b52d35,#741b27);
- color:#fff4d9;
+ color:white;
  font-family:Georgia,serif;
- font-size:25px;
- box-shadow:0 5px 12px #0005;
+ font-size:23px;
+ box-shadow:0 4px 10px #0005;
  cursor:pointer;
  transition:.25s;
 }
-.door:not(:disabled):active{transform:scale(.92)}
+
+.door:nth-child(5n+1){background:#b52d35}
+.door:nth-child(5n+2){background:#176b48}
+.door:nth-child(5n+3){background:#d49b27}
+.door:nth-child(5n+4){background:#7045a5}
+.door:nth-child(5n){background:#247b9b}
+
+.door:not(:disabled):active{filter:brightness(1.2)}
 .door:disabled{opacity:.48;filter:grayscale(.7);cursor:not-allowed}
-.door.opened{background:linear-gradient(145deg,#d6aa43,#9c7128);color:#fff}
-.door small{display:block;font-size:11px;margin-top:5px}
+.door.opened{background:linear-gradient(145deg,#ffe58a,#c18a24);color:#fff}
+
+.door small{
+ display:block;
+ font-size:10px;
+ margin-top:5px;
+}
 footer{padding:30px 15px;color:#e8d7ad;font-size:13px}
 #modal{
  display:none;
@@ -121,11 +133,10 @@ footer{padding:30px 15px;color:#e8d7ad;font-size:13px}
 <header>
  <div class="star">✦ ⭐ ✦</div>
  <h1>NAVIDAD<br>GEIMSTAR</h1>
- <div class="subtitle">23 días, 23 sorpresas y un cariño infinito ❤️</div>
+ <div class="subtitle">23 days, 23 sorprices y mushysymo love💛</div>
  <div class="intro">
-  He preparado algo especial para ti, Sanjuana.
-  Cada día encontrarás un pequeño regalo.
-  ¡Espero que te guste!
+Mi bidaaa te hize este kalemdario aver sy te like y asy
+  teamooooo💛💛, kada day va ser un regalo y asy
  </div>
  <div class="counter" id="counter">23 regalos te esperan 🎁</div>
 </header>
@@ -135,8 +146,8 @@ footer{padding:30px 15px;color:#e8d7ad;font-size:13px}
 </main>
 
 <footer>
- ⭐ Hecho con cariño por Yahir ⭐<br>
- Una Navidad especial para Sanjuana ❤️<br><br>
+ hecho con musho lobe <br>
+ Ojala te la pases muy men esta navida miamor <br><br>
  GEIMSTAR © 2026
 </footer>
 

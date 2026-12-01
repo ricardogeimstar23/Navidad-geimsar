@@ -196,7 +196,7 @@ function currentDay(){
  const now=new Date();
  if(now.getFullYear()<year || (now.getFullYear()===year && now.getMonth()<month)) return 0;
  if(now.getFullYear()>year || (now.getFullYear()===year && now.getMonth()>month)) return 23;
- return Math.min(23,now.getDate());
+return Math.min(23,Math.max(0,now.getDate()-1));
 }
 
 let opened=JSON.parse(localStorage.getItem("geimstarOpened")||"[]");

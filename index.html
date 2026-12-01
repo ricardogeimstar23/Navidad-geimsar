@@ -130,21 +130,60 @@ footer{padding:30px 15px;color:#e8d7ad;font-size:13px}
  .grid{gap:7px;padding:10px}
  .door{min-height:70px;font-size:21px}
 }
+ .music-player{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ background:#173b2b;
+ border:1px solid #d6b76a;
+ border-radius:15px;
+ padding:12px;
+ margin:15px auto;
+ max-width:340px;
+ color:#fff4dc;
+ text-align:left;
+}
+
+.music-icon{
+ font-size:30px;
+}
+
+.music-info{
+ display:flex;
+ flex-direction:column;
+ gap:4px;
+}
+
+.music-info small{
+ color:#e5cfa8;
+ font-size:11px;
+}
+
+.music-player iframe{
+ width:95px;
+ height:55px;
+ border:0;
+ border-radius:8px;
+}
 </style>
 </head>
 
 <body>
- <div style="margin:15px auto; text-align:center;">
-  <p>🎶 Nuestla song </p>
-<iframe
-  width="300"
-  height="170"
-  src="https://www.youtube-nocookie.com/embed/TPi3wu8t4GE"
-  title="Nuestra canción"
-  allow="encrypted-media; picture-in-picture"
-  allowfullscreen>
-</iframe>
- </div>
+<div class="music-player">
+  <div class="music-icon">🎵</div>
+
+  <div class="music-info">
+    <strong>Nuestla song💛</strong>
+    <small>Just the Way You Are · Milky</small>
+  </div>
+
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/TPi3wu8t4GE?controls=1&rel=0"
+    title="Nuestra canción"
+    allow="autoplay; encrypted-media"
+    frameborder="0">
+  </iframe>
+</div>
 
 <header>
  <div class="star">✦ ⭐ ✦</div>

@@ -35,13 +35,37 @@ h1{
  color:#f5d477;
  margin:12px;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(7,1fr);
- gap:7px;
- max-width:440px;
- padding:15px;
- margin:auto;
+.door{
+ min-height:105px;
+ border:3px solid #fff0bd;
+ border-radius:16px;
+ color:white;
+ font-family:Georgia,serif;
+ font-size:32px;
+ font-weight:bold;
+ box-shadow:0 6px 14px #0006;
+ cursor:pointer;
+ transition:.25s;
+}
+
+.door:nth-child(4n+1){
+ min-height:135px;
+ font-size:39px;
+}
+
+.door:nth-child(4n+2){
+ min-height:85px;
+ font-size:27px;
+}
+
+.door:nth-child(4n+3){
+ min-height:120px;
+ font-size:35px;
+}
+
+.door:nth-child(4n){
+ min-height:100px;
+ font-size:30px;
 }
 
 .door{

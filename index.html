@@ -173,7 +173,7 @@ footer{padding:30px 15px;color:#e8d7ad;font-size:13px}
   <div class="music-icon">🎵</div>
 
   <div class="music-info">
-    <strong>perdon por los anuncios💛</strong>
+    <strong>sorri  por los anuncios💛</strong>
     <small>Just the Way You Are · Milky</small>
   </div>
 
@@ -345,6 +345,34 @@ function openGift(day){
   opened.push(day);
   localStorage.setItem("geimstarOpened",JSON.stringify(opened));
   render();
+ }
+}
+
+function confetti(){
+ for(let i=0;i<100;i++){
+  const piece=document.createElement("div");
+  piece.textContent=["🎉","⭐","✨","🎊","❄️"][Math.floor(Math.random()*5)];
+
+  piece.style.position="fixed";
+  piece.style.left=Math.random()*100+"vw";
+  piece.style.top="-30px";
+  piece.style.fontSize=(14+Math.random()*18)+"px";
+  piece.style.zIndex="99999";
+  piece.style.pointerEvents="none";
+
+  document.body.appendChild(piece);
+
+  const duration=2000+Math.random()*2000;
+
+  piece.animate([
+   {transform:"translateY(0) rotate(0deg)",opacity:1},
+   {transform:`translateY(110vh) rotate(${Math.random()*720}deg)`,opacity:0}
+  ],{
+   duration:duration,
+   easing:"ease-in"
+  });
+
+  setTimeout(()=>piece.remove(),duration);
  }
 }
 

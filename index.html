@@ -298,6 +298,7 @@ function render(){
  opened.length+" de 23 regalos descubiertos 🎁";
 }
 
+
 function openGift(day){
  if(day>currentDay())return;
 
@@ -305,6 +306,34 @@ function openGift(day){
  document.getElementById("giftIcon").textContent=gift[0];
  document.getElementById("giftTitle").textContent=gift[1];
  document.getElementById("giftText").textContent=gift[2];
+
+ const anterior=document.getElementById("giftMedia");
+ if(anterior) anterior.remove();
+
+ if(day===1){
+  const media=document.createElement("div");
+  media.id="giftMedia";
+  media.style.marginTop="18px";
+
+  const video=document.createElement("video");
+  video.src="MENOOSSS%20LIIIAAASSSS%20MIAMLOORR_20261201_223946_0000.mp4";
+  video.controls=true;
+  video.playsInline=true;
+  video.style.width="100%";
+  video.style.borderRadius="12px";
+
+  const audio=document.createElement("audio");
+  audio.src="MENOSLIAS%20AUD.m4a";
+  audio.controls=true;
+  audio.preload="metadata";
+  audio.style.width="100%";
+  audio.style.marginTop="15px";
+
+  media.appendChild(video);
+  media.appendChild(audio);
+  document.getElementById("giftText").after(media);
+ }
+
  document.getElementById("modal").classList.add("show");
 
  if(!opened.includes(day)){
@@ -313,6 +342,7 @@ function openGift(day){
   render();
  }
 }
+
 
 function closeGift(){
  document.getElementById("modal").classList.remove("show");

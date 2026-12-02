@@ -310,42 +310,33 @@ function openGift(day){
  const anterior=document.getElementById("giftMedia");
  if(anterior) anterior.remove();
 
- if(day===1){
+if(day===1){
   const media=document.createElement("div");
   media.id="giftMedia";
   media.style.marginTop="18px";
 
   const video=document.createElement("video");
-  video.src="MENOOSSS%20LIIIAAASSSS%20MIAMLOORR_20261201_223946_0000.mp4";
+  video.src="MENOOSSS%20LIIIAAASSS%20MIAMLOORR_20261201_223946_0000.mp4";
   video.controls=true;
   video.playsInline=true;
+  video.autoplay=true;
   video.style.width="100%";
   video.style.borderRadius="12px";
 
   const audio=document.createElement("audio");
-  audio.src="MENOSLIAS%20AUD.m4a";
+  audio.src="MENOSLIAS.AUD.m4a";
   audio.controls=true;
-  audio.preload="metadata";
+  audio.preload="auto";
+  audio.autoplay=true;
   audio.style.width="100%";
   audio.style.marginTop="15px";
 
   media.appendChild(video);
   media.appendChild(audio);
   document.getElementById("giftText").after(media);
- }
 
- document.getElementById("modal").classList.add("show");
-
- if(!opened.includes(day)){
-  opened.push(day);
-  localStorage.setItem("geimstarOpened",JSON.stringify(opened));
-  render();
- }
-}
-
-
-function closeGift(){
- document.getElementById("modal").classList.remove("show");
+  video.play().catch(()=>{});
+  audio.play().catch(()=>{});
 }
 
 // NIEVE ANIMADA

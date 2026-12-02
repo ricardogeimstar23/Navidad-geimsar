@@ -310,7 +310,7 @@ function openGift(day){
  const anterior=document.getElementById("giftMedia");
  if(anterior) anterior.remove();
 
-if(day===1){
+ if(day===1){
   const media=document.createElement("div");
   media.id="giftMedia";
   media.style.marginTop="18px";
@@ -337,6 +337,19 @@ if(day===1){
 
   video.play().catch(()=>{});
   audio.play().catch(()=>{});
+ }
+
+ document.getElementById("modal").classList.add("show");
+
+ if(!opened.includes(day)){
+  opened.push(day);
+  localStorage.setItem("geimstarOpened",JSON.stringify(opened));
+  render();
+ }
+}
+
+function closeGift(){
+ document.getElementById("modal").classList.remove("show");
 }
 
 // NIEVE ANIMADA
@@ -346,15 +359,15 @@ function snow(){
  flake.textContent="❄";
  flake.style.left=Math.random()*100+"vw";
  flake.style.fontSize=(10+Math.random()*14)+"px";
+
  const duration=5+Math.random()*8;
  flake.style.animationDuration=duration+"s";
+
  document.body.appendChild(flake);
  setTimeout(()=>flake.remove(),duration*1000);
 }
+
 setInterval(snow,350);
 
+// DIBUJAR CALENDARIO
 render();
-</script>
-
-</body>
-</html>

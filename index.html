@@ -340,7 +340,7 @@ function openGift(day){
  }
 
  document.getElementById("modal").classList.add("show");
-
+confetti();
  if(!opened.includes(day)){
   opened.push(day);
   localStorage.setItem("geimstarOpened",JSON.stringify(opened));

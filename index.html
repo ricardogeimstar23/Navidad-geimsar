@@ -343,13 +343,25 @@ function openGift(day){
  media.id="giftMedia";
  media.style.marginTop="18px";
 
+ const instruction=document.createElement("p");
+ instruction.textContent="👆🏽 Toca la carta para descubrir tu sorpresa";
+ instruction.style.fontSize="16px";
+ instruction.style.marginBottom="12px";
+
  const img=document.createElement("img");
  img.src="file_00000000cad081f9aba589d28ba5bd36.png";
  img.style.width="100%";
  img.style.borderRadius="12px";
  img.style.display="block";
+ img.style.cursor="pointer";
 
+ img.onclick=()=>{
+  window.open("https://canva.link/9z4bhm67nk1dk8s","_blank");
+ };
+
+ media.appendChild(instruction);
  media.appendChild(img);
+
  document.getElementById("giftText").after(media);
  }
 

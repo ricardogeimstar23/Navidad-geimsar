@@ -364,6 +364,81 @@ function openGift(day){
 
  document.getElementById("giftText").after(media);
  }
+ 
+if(day==3){
+  const media=document.createElement("div");
+  media.id="giftMedia";
+  media.style.marginTop="18px";
+
+  const fotos=[
+    "file_000000003e9481f9bd9964e2be4905f8.png",
+    "file_00000000798081f98448befb3a7730a0.png",
+    "Oie mi amor_20261204_013213_0000.png"
+  ];
+
+  let actual=0;
+
+  const img=document.createElement("img");
+  img.style.width="100%";
+  img.style.borderRadius="12px";
+  img.style.display="block";
+
+  const controles=document.createElement("div");
+  controles.style.display="flex";
+  controles.style.justifyContent="space-between";
+  controles.style.alignItems="center";
+  controles.style.marginTop="15px";
+
+  const anterior=document.createElement("button");
+  anterior.textContent="←";
+  const siguiente=document.createElement("button");
+  siguiente.textContent="→";
+
+  const numero=document.createElement("span");
+
+  [anterior,siguiente].forEach(b=>{
+    b.style.fontSize="25px";
+    b.style.border="none";
+    b.style.borderRadius="50%";
+    b.style.padding="8px 18px";
+    b.style.background="#e8c5e9";
+    b.style.cursor="pointer";
+  });
+
+  function mostrarFoto(){
+    img.src=fotos[actual];
+    numero.textContent=(actual+1)+" / "+fotos.length;
+
+    anterior.style.visibility=actual===0?"hidden":"visible";
+    siguiente.style.visibility=actual===fotos.length-1?"hidden":"visible";
+  }
+
+  anterior.onclick=()=>{
+    if(actual>0){
+      actual--;
+      mostrarFoto();
+    }
+  };
+
+  siguiente.onclick=()=>{
+    if(actual<fotos.length-1){
+      actual++;
+      mostrarFoto();
+    }
+  };
+
+  controles.appendChild(anterior);
+  controles.appendChild(numero);
+  controles.appendChild(siguiente);
+
+  media.appendChild(img);
+  media.appendChild(controles);
+
+  mostrarFoto();
+
+  document.getElementById("giftText").after(media);
+}
+
 
  document.getElementById("modal").classList.add("show");
 confetti();

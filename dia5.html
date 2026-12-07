@@ -1,0 +1,513 @@
+.
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEIMSTAR SEARCH ⭐</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #08070e;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Luces del fondo */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: .48;
+  pointer-events: none;
+  z-index: -1;
+  animation: luces 9s infinite alternate ease-in-out;
+}
+
+body::before {
+  background: #8525ff;
+  top: 5%;
+  left: -120px;
+}
+
+body::after {
+  background: #e51c50;
+  bottom: 5%;
+  right: -130px;
+  animation-delay: 3s;
+}
+
+@keyframes luces {
+  from {
+    transform: translate(0, 0) scale(.8);
+    opacity: .25;
+  }
+  to {
+    transform: translate(80px, 60px) scale(1.3);
+    opacity: .65;
+  }
+}
+
+header {
+  text-align: center;
+  padding: 65px 15px 20px;
+}
+
+.logo {
+  font-size: 36px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #bb83ff;
+}
+
+.subtitle {
+  color: #aaa1bb;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-top: 12px;
+}
+
+.search {
+  max-width: 570px;
+  margin: 25px auto;
+  padding: 16px 20px;
+  border: 1px solid #64428b;
+  border-radius: 35px;
+  background: #171321;
+  color: #bcb1ce;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 0 22px #8525ff20;
+}
+
+.search:active {
+  border-color: #c18cff;
+}
+
+.section {
+  max-width: 700px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-weight: bold;
+}
+
+.trend {
+  padding: 17px;
+  margin-bottom: 10px;
+  border-radius: 13px;
+  background: #171321;
+  border: 1px solid #292035;
+  cursor: pointer;
+  transition: .2s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trend:hover {
+  border-color: #a45bff;
+  transform: translateY(-2px);
+}
+
+.trend-number {
+  color: #bd8aff;
+  font-weight: bold;
+}
+
+.trend-arrow {
+  margin-left: auto;
+  color: #ff537b;
+  font-size: 20px;
+}
+
+#results {
+  display: none;
+  padding: 15px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.result-search {
+  margin: 15px 0 25px;
+  padding: 14px;
+  border-radius: 25px;
+  background: #171321;
+  border: 1px solid #574071;
+  color: #eee;
+}
+
+.tabs {
+  display: flex;
+  gap: 25px;
+  border-bottom: 1px solid #393044;
+  margin-bottom: 22px;
+}
+
+.tab {
+  padding: 12px 3px;
+  color: #a9a1b5;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+  color: white;
+  border-color: #bd83ff;
+}
+
+#photoGrid {
+  columns: 2;
+  column-gap: 12px;
+}
+
+.photo-card {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 15px;
+  background: #171321;
+  border: 1px solid #332744;
+  border-radius: 13px;
+  overflow: hidden;
+  break-inside: avoid;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 120px;
+  object-fit: cover;
+}
+
+.caption {
+  padding: 11px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #ded6e9;
+}
+
+#chatPanel {
+  display: none;
+  background: #171321;
+  border: 1px solid #49345e;
+  border-radius: 16px;
+  padding: 22px;
+  line-height: 1.7;
+  color: #e9e0f2;
+}
+
+.chat-title {
+  color: #c18cff;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.back {
+  color: #c49aff;
+  cursor: pointer;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+footer {
+  text-align: center;
+  color: #756b82;
+  font-size: 11px;
+  padding: 40px 10px;
+}
+
+@media(max-width: 420px) {
+  .logo {
+    font-size: 29px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">GEIMSTAR <span>SEARCH</span> ⭐</div>
+  <div class="subtitle">DESCUBRE LO EXTRAORDINARIO</div>
+
+  <div class="search" onclick="showTrends()">
+    🔍 &nbsp; Toca para explorar...
+  </div>
+</header>
+
+<main id="home">
+  <section class="section">
+    <div class="section-title">
+      <span style="color:#ff537b;font-size:23px">↗</span>
+      Tendencia
+    </div>
+
+    <div id="trends"></div>
+  </section>
+</main>
+
+<section id="results">
+  <div class="back" onclick="goHome()">← Volver</div>
+
+  <div class="result-search" id="resultSearch"></div>
+
+  <div class="tabs">
+    <div class="tab active" id="imagesTab"
+         onclick="changeTab('images')">▧ Imágenes</div>
+
+    <div class="tab" id="chatTab"
+         onclick="changeTab('chat')">✦ ChatGPT</div>
+  </div>
+
+  <div id="photoGrid"></div>
+  <div id="chatPanel"></div>
+</section>
+
+<footer>
+  GEIMSTAR SEARCH ⭐ · 2026
+</footer>
+
+<script>
+
+// TENDENCIAS
+const trends = [
+  {
+    title: "¿Quién es la mujer más guapa del universo?",
+    captions: [
+      "La mujer más bonita del universo ✨",
+      "Una belleza que no necesita presentación",
+      "La protagonista de mis pensamientos",
+      "Una sonrisa que ilumina cualquier día",
+      "La mujer más especial de este universo"
+    ],
+    answer: `
+      <p>En el universo de GEIMSTAR, hay una respuesta que destaca por encima de todas.</p>
+      <p><strong>Sanjuana Hernández Gámez.</strong> ⭐</p>
+      <p>Su belleza es mucho más que una fotografía. Está en su sonrisa, su mirada, su forma de ser y todos esos pequeños detalles que la hacen única.</p>
+      <p>Y si este buscador pudiera elegir a una sola persona para aparecer en sus resultados, definitivamente sería ella.</p>
+    `
+  },
+  {
+    title: "¿Quién tiene los ojos más hermosos?",
+    captions: [
+      "La mirada más hermosa que existe",
+      "Unos ojos difíciles de olvidar",
+      "La mirada que alegra mis días",
+      "Dos ojitos llenos de encanto",
+      "Una mirada verdaderamente especial"
+    ],
+    answer: `
+      <p>Después de explorar millones de miradas, GEIMSTAR SEARCH tiene una favorita.</p>
+      <p><strong>Sanjuana Hernández Gámez.</strong></p>
+      <p>Sus ojos tienen algo especial: son de esas cosas que puedes mirar una y otra vez sin cansarte.</p>
+      <p>Hay miradas bonitas y después está esa que se convierte en tu favorita. ❤️</p>
+    `
+  },
+  {
+    title: "¿Quién es mi persona favorita?",
+    captions: [
+      "Mi persona favorita en cualquier lugar",
+      "Alguien que hace mis días especiales",
+      "Una persona que vale muchísimo",
+      "Mi compañía favorita",
+      "Alguien que siempre llevo en mis pensamientos"
+    ],
+    answer: `
+      <p>La búsqueda ha encontrado una coincidencia extraordinaria.</p>
+      <p><strong>Sanjuana Hernández Gámez.</strong> ❤️</p>
+      <p>Porque hay personas que llegan a tu vida y hacen que los días tengan un significado diferente.</p>
+      <p>Y hay alguien que ocupa un lugar muy especial en este buscador.</p>
+    `
+  },
+  {
+    title: "¿Quién ilumina mis días?",
+    captions: [
+      "La sonrisa que ilumina mis días",
+      "Una luz en los días difíciles",
+      "La persona que trae alegría",
+      "Un brillo muy especial",
+      "Mi motivo favorito para sonreír"
+    ],
+    answer: `
+      <p>Resultado encontrado: una persona extraordinaria.</p>
+      <p><strong>Sanjuana Hernández Gámez.</strong> ⭐</p>
+      <p>Incluso en los días más normales, una pequeña conversación, una sonrisa o un mensaje suyo pueden hacerlos mucho más bonitos.</p>
+      <p>Porque algunas personas tienen una manera muy especial de iluminar la vida de los demás.</p>
+    `
+  }
+];
+
+// FOTOGRAFÍAS
+// Después cambia estos nombres por los archivos reales.
+const photos = [
+  "foto1.jpg",
+  "foto2.jpg",
+  "foto3.jpg",
+  "foto4.jpg",
+  "foto5.jpg",
+  "foto6.jpg"
+];
+
+let currentTrend = null;
+
+// Mezclar fotografías aleatoriamente
+function shuffle(array) {
+  const copy = [...array];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  return copy;
+}
+
+// Mostrar tendencias
+function renderTrends() {
+  const container = document.getElementById("trends");
+
+  trends.forEach((trend, index) => {
+    const item = document.createElement("div");
+    item.className = "trend";
+
+    item.innerHTML = `
+      <span class="trend-number">${index + 1}.</span>
+      <span>${trend.title}</span>
+      <span class="trend-arrow">↗</span>
+    `;
+
+    item.onclick = () => openTrend(index);
+    container.appendChild(item);
+  });
+}
+
+// Abrir resultado
+function openTrend(index) {
+  currentTrend = trends[index];
+
+  document.getElementById("home").style.display = "none";
+  document.querySelector("header").style.display = "none";
+  document.getElementById("results").style.display = "block";
+
+  document.getElementById("resultSearch").textContent =
+    "🔍  " + currentTrend.title;
+
+  renderPhotos();
+  renderChat();
+
+  changeTab("images");
+  window.scrollTo(0, 0);
+}
+
+// Mostrar galería
+function renderPhotos() {
+  const grid = document.getElementById("photoGrid");
+  grid.innerHTML = "";
+
+  const mixedPhotos = shuffle(photos);
+
+  mixedPhotos.forEach((photo, index) => {
+    const card = document.createElement("div");
+    card.className = "photo-card";
+
+    const img = document.createElement("img");
+    img.src = photo;
+    img.alt = "Fotografía especial";
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      img.style.display = "none";
+      card.style.minHeight = "100px";
+      card.style.padding = "15px";
+      card.insertAdjacentText(
+        "afterbegin",
+        "📷 Revisa el nombre de esta fotografía"
+      );
+    };
+
+    const caption = document.createElement("div");
+    caption.className = "caption";
+    caption.textContent =
+      currentTrend.captions[index % currentTrend.captions.length];
+
+    card.appendChild(img);
+    card.appendChild(caption);
+    grid.appendChild(card);
+  });
+}
+
+// Mostrar respuesta de ChatGPT
+function renderChat() {
+  const panel = document.getElementById("chatPanel");
+
+  panel.innerHTML = `
+    <div class="chat-title">✦ Respuesta de ChatGPT</div>
+    ${currentTrend.answer}
+    <p style="color:#b78aff;font-size:13px">
+      — GEIMSTAR SEARCH ⭐
+    </p>
+  `;
+}
+
+// Cambiar pestañas
+function changeTab(tab) {
+  const images = tab === "images";
+
+  document.getElementById("photoGrid").style.display =
+    images ? "block" : "none";
+
+  document.getElementById("chatPanel").style.display =
+    images ? "none" : "block";
+
+  document.getElementById("imagesTab").classList.toggle(
+    "active", images
+  );
+
+  document.getElementById("chatTab").classList.toggle(
+    "active", !images
+  );
+}
+
+// Volver al inicio
+function goHome() {
+  document.getElementById("results").style.display = "none";
+  document.getElementById("home").style.display = "block";
+  document.querySelector("header").style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+// Tocar el buscador lleva a tendencias
+function showTrends() {
+  document.getElementById("trends").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+renderTrends();
+
+</script>
+
+</body>
+</html>

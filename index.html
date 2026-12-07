@@ -221,7 +221,7 @@ const surprises = [
  ["❤️","Día 1","¡Comienza NAVIDAD GEIMSTAR! Espero que estos 23 días te hagan sonreír."],
  ["💌","Día 2","Hoy tienes una pequeña carta especial. Gracias por formar parte de mi vida."],
 ["💌","Día 3",""],
- ["📸","Día 4","Un recuerdo bonito merece ser guardado para siempre."],
+ ["📸","Día 4"],
  ["🎵","Día 5","Hoy te dedico una canción especial."],
  ["⭐","Día 6","Eres una persona muy especial para mí."],
  ["🎁","Día 7","¡Primera semana de NAVIDAD GEIMSTAR!"],
@@ -438,6 +438,34 @@ if(day==3){
 
   document.getElementById("giftText").after(media);
 }
+
+if(day===4){
+ const media=document.createElement("div");
+ media.id="giftMedia";
+ media.style.marginTop="18px";
+
+ const instruction=document.createElement("p");
+ instruction.textContent="👆🏽 Toca el boleto para descubrir tu sorpresa";
+ instruction.style.fontSize="16px";
+ instruction.style.marginBottom="12px";
+
+ const img=document.createElement("img");
+ img.src="file_000000009e5481f98fad18bd597b74b9.png";
+ img.style.width="100%";
+ img.style.borderRadius="12px";
+ img.style.display="block";
+ img.style.cursor="pointer";
+
+ img.onclick=()=>{
+  window.open("https://canva.link/chuchuu","_blank");
+ };
+
+ media.appendChild(instruction);
+ media.appendChild(img);
+
+ document.getElementById("giftText").after(media);
+}
+ 
 
 
  document.getElementById("modal").classList.add("show");

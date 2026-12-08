@@ -469,6 +469,38 @@ if(day===4){
   window.location.href = "dia5.html";
   return;
  }
+ 
+if(day===6){
+  const media = document.createElement("div");
+  media.style.marginTop = "18px";
+
+  const img = document.createElement("img");
+  img.src = "grok_1796708327508.jpg";
+  img.style.width = "100%";
+  img.style.borderRadius = "14px";
+  img.style.display = "block";
+
+  const title = document.createElement("p");
+  title.textContent = "🎵 Una canción especial para ti";
+  title.style.textAlign = "center";
+  title.style.fontWeight = "bold";
+  title.style.marginTop = "18px";
+
+  const audio = document.createElement("audio");
+  audio.controls = true;
+  audio.preload = "none";
+  audio.style.width = "100%";
+  audio.style.marginTop = "10px";
+
+  audio.src = "PEGA_AQUI_EL_LINK_DE_TU_AUDIO";
+
+  media.appendChild(img);
+  media.appendChild(title);
+  media.appendChild(audio);
+
+  document.getElementById("giftText").after(media);
+}
+
 
  document.getElementById("modal").classList.add("show");
 confetti();

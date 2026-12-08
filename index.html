@@ -465,8 +465,10 @@ if(day===4){
 
  document.getElementById("giftText").after(media);
 }
- 
-
+ if(day===5){
+  window.location.href = "dia5.html";
+  return;
+ }
 
  document.getElementById("modal").classList.add("show");
 confetti();
@@ -504,10 +506,6 @@ function confetti(){
   setTimeout(()=>piece.remove(),duration);
  }
 }
- if(day===5){
-  window.location.href = "dia5.html";
- }
-
 function closeGift(){
  document.getElementById("modal").classList.remove("show");
 }

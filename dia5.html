@@ -425,7 +425,7 @@ function renderTrends() {
 }
 
 // Abrir resultado
-function openTrend(index) {
+async function openTrend(index) {
   currentTrend = trends[index];
 
   document.getElementById("home").style.display = "none";
@@ -435,7 +435,8 @@ function openTrend(index) {
   document.getElementById("resultSearch").textContent =
     "🔍  " + currentTrend.title;
 
-  renderPhotos();
+  await loadPhotos();
+renderPhotos();
   renderChat();
 
   changeTab("images");

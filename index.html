@@ -224,7 +224,7 @@ const surprises = [
  ["🎁","Día 4",""],
  ["🎵","Día 5","Hoy te dedico una canción especial."],
  ["⭐","Día 6",""],
- ["🎁","Día 7","¡Primera semana de NAVIDAD GEIMSTAR!"],
+ ["","Día 7","¡hay que viajar por el mundo, mi mundo"],
  ["💗","Día 8","Un mensajito para recordarte lo mucho que te aprecio."],
  ["📷","Día 9","Hoy toca recordar un momento bonito."],
  ["🎬","Día 10","Una pequeña sorpresa en video te espera."],
@@ -499,6 +499,40 @@ if(day===6){
   media.appendChild(audio);
 
   document.getElementById("giftText").after(media);
+}
+
+if(day===7){
+  document.getElementById("dia7Contenido")?.remove();
+
+  const contenido = document.createElement("div");
+  contenido.id = "dia7Contenido";
+  contenido.style.marginTop = "18px";
+
+  const boleto = document.createElement("img");
+  boleto.src = "file_00000000f7c481f9956403ea15b038e0.png";
+  boleto.alt = "Boleto GEIMSTAR";
+  boleto.style.width = "100%";
+  boleto.style.borderRadius = "14px";
+  boleto.style.display = "block";
+  boleto.style.cursor = "pointer";
+
+  boleto.onclick = () => {
+    window.open(
+      "https://canva.link/9ym7khg5rsyd93n",
+      "_blank"
+    );
+  };
+
+  const texto = document.createElement("p");
+  texto.textContent = "Toca el boleto para descubrir tu sorpresa";
+  texto.style.textAlign = "center";
+  texto.style.marginTop = "12px";
+  texto.style.fontWeight = "bold";
+
+  contenido.appendChild(boleto);
+  contenido.appendChild(texto);
+
+  document.getElementById("giftText").after(contenido);
 }
 
 

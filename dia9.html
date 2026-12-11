@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEIMSTAR BALLOON POP</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, #442078, #140b2c 75%);
+  overflow-x: hidden;
+}
+
+header {
+  padding: 22px 10px 8px;
+}
+
+h1 {
+  color: #ffd66b;
+  font-size: clamp(27px, 7vw, 42px);
+  margin: 5px;
+  text-shadow: 0 0 15px #c58aff;
+}
+
+.subtitle {
+  color: #e3caff;
+  font-size: 14px;
+}
+
+.game {
+  width: min(95%, 650px);
+  margin: 15px auto;
+  padding: 15px;
+  background: rgba(255,255,255,.07);
+  border: 2px solid #a66bff;
+  border-radius: 22px;
+  box-shadow: 0 0 25px #8c42ff55;
+}
+
+.instructions {
+  color: #ffe6a3;
+  font-size: 14px;
+  margin: 8px;
+}
+
+.wall {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  overflow: hidden;
+  border: 9px solid #7541b8;
+  border-radius: 15px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #28143f 0px,
+      #28143f 35px,
+      #321a4e 36px,
+      #321a4e 70px
+    );
+  box-shadow: inset 0 0 25px #000;
+}
+
+.balloons {
+  position: absolute;
+  inset: 20px 8px 35px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  align-items: center;
+  justify-items: center;
+}
+
+.balloon {
+  position: relative;
+  width: clamp(42px, 12vw, 65px);
+  height: clamp(55px, 15vw, 78px);
+  border-radius: 50% 50% 46% 46%;
+  cursor: crosshair;
+  box-shadow: inset -8px -7px 12px #0004,
+              inset 7px 6px 10px #fff6,
+              0 0 12px currentColor;
+  transition: transform .2s;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 46%;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 9px solid currentColor;
+}
+
+.balloon.popped {
+  transform: scale(0);
+  opacity: 0;
+}
+
+
+.aim {
+  position: absolute;
+  z-index: 5;
+  width: 3px;
+  height: 3px;
+  left: 50px;
+  top: 50px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.aim::before {
+  content: "🎯";
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 32px;
+  left: 0;
+  top: 0;
+}
+
+
+.dart {
+  position: absolute;
+  z-index: 8;
+  font-size: 35px;
+  display: none;
+  pointer-events: none;
+}
+
+.wall.shake {
+  animation: shake .2s;
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.controls {
+  margin-top: 15px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 15px 28px;
+  font-size: 17px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #ffe17c, #ffb62e);
+  color: #321343;
+  cursor: pointer;
+  box-shadow: 0 0 18px #ffcf66;
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+.status {
+  margin: 12px;
+  color: #ffe4a0;
+  min-height: 22px;
+}
+
+.prize {
+  display: none;
+  padding: 22px;
+  margin-top: 15px;
+  border: 2px solid #ffd66b;
+  border-radius: 18px;
+  background: #32164d;
+  animation: appear .5s;
+}
+
+.prize h2 {
+  color: #ffdc77;
+}
+
+@keyframes appear {
+  from { transform: scale(.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.footer {
+  color: #bfa5dd;
+  font-size: 12px;
+  padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⭐ GEIMSTAR ⭐</h1>
+  <div class="subtitle">BALLOON POP · FERIA GEIMSTAR</div>
+</header>
+
+<div class="game">
+
+  <h2>🎈 ¡Revienta los globos!</h2>
+
+  <p class="instructions">
+    Espera a que la mira apunte a un globo y presiona LANZAR.
+  </p>
+
+  <div class="wall" id="wall">
+    <div class="balloons" id="balloons"></div>
+    <div class="aim" id="aim"></div>
+    <div class="dart" id="dart">🎯</div>
+  </div>
+
+  <div class="controls">
+    <button id="launch">🎯 LANZAR DARDO</button>
+    <p class="status" id="status">¡Que comience el juego!</p>
+  </div>
+
+  <div class="prize" id="prize">
+    <h2>⭐ ¡PREMIO GEIMSTAR! ⭐</h2>
+    <p id="prizeText"></p>
+    <button onclick="closePrize()">CONTINUAR</button>
+  </div>
+
+</div>
+
+<div class="footer">
+  HECHO CON 💛 POR GEIMSTAR · 2026
+</div>
+
+<script>
+
+// ==================================
+// CONFIGURACIÓN DE PREMIOS
+// ==================================
+
+const premios = [
+  "💌 Una carta especial para ti.",
+  "💛 Te debo 1000 besitos.",
+  "🎵 Una canción dedicada.",
+  "🌹 Una sorpresa muy especial.",
+  "⭐ Eres mi persona favorita.",
+  "🎟️ Un cupón sorpresa GEIMSTAR.",
+  "💖 Te quiero muchísimo."
+];
+
+// Puedes cambiar los premios cuando quieras.
+
+// ==================================
+// CREAR GLOBOS
+// ==================================
+
+const colores = [
+  "#ff3b5c", "#ffcf36", "#36c8ff",
+  "#a95cff", "#43e58a", "#ff75d5",
+  "#ff8c38"
+];
+
+const balloons = document.getElementById("balloons");
+const aim = document.getElementById("aim");
+const wall = document.getElementById("wall");
+const dart = document.getElementById("dart");
+const launch = document.getElementById("launch");
+
+let globos = [];
+  
+// ==================================
+// MIRA GEIMSTAR: MOVIMIENTO LIBRE
+// ==================================
+
+let x = 50;
+let y = 50;
+
+let vx = 3.5;
+let vy = 2.5;
+
+let jugando = true;
+let disparando = false;
+
+const aim = document.getElementById("aim");
+const wall = document.getElementById("wall");
+
+function moverMira() {
+  if (!jugando || disparando) return;
+
+  const maxX = wall.clientWidth - 5;
+  const maxY = wall.clientHeight - 5;
+
+  x += vx;
+  y += vy;
+
+  // Rebotes horizontales
+  if (x <= 0 || x >= maxX) {
+    vx *= -1;
+  }
+
+  // Rebotes verticales
+  if (y <= 0 || y >= maxY) {
+    vy *= -1;
+  }
+
+  // Cambios inesperados de dirección
+  if (Math.random() < 0.025) {
+    vx = (Math.random() * 8) - 4;
+    vy = (Math.random() * 8) - 4;
+
+    if (Math.abs(vx) < 1.5) vx = 2.5;
+    if (Math.abs(vy) < 1.5) vy = -2.5;
+  }
+
+  aim.style.left = x + "px";
+  aim.style.top = y + "px";
+
+  requestAnimationFrame(moverMira);
+}
+
+moverMira();
+
+let direccion = 1;
+let jugando = true;
+let disparando = false;
+
+for (let i = 0; i < 15; i++) {
+  const balloon = document.createElement("div");
+
+  balloon.className = "balloon";
+  balloon.style.background = colores[i % colores.length];
+  balloon.style.color = colores[i % colores.length];
+
+  balloon.dataset.premio =
+    premios[Math.floor(Math.random() * premios.length)];
+
+  balloons.appendChild(balloon);
+  globos.push(balloon);
+}
+
+// ==================================
+// MOVER LA MIRA
+// ==================================
+
+function moverMira() {
+  if (!jugando || disparando) return;
+
+  posicion += direccion * 2.5;
+
+  const max = wall.clientWidth - 4;
+
+  if (posicion >= max || posicion <= 0) {
+    direccion *= -1;
+  }
+
+  aim.style.left = posicion + "px";
+
+  requestAnimationFrame(moverMira);
+}
+
+moverMira();
+
+// ==================================
+// LANZAR DARDO
+// ==================================
+
+launch.addEventListener("click", () => {
+
+  if (!jugando || disparando) return;
+
+  disparando = true;
+  launch.disabled = true;
+
+  const x = posicion;
+  const rect = wall.getBoundingClientRect();
+
+  const target = globos
+    .filter(g => !g.classList.contains("popped"))
+    .map(g => {
+      const r = g.getBoundingClientRect();
+      return {
+        elemento: g,
+        x: r.left + r.width / 2 - rect.left,
+        y: r.top + r.height / 2 - rect.top
+      };
+    })
+    .sort((a, b) =>
+      Math.abs(a.x - x) - Math.abs(b.x - x)
+    )[0];
+
+  dart.style.display = "block";
+  dart.style.left = x + "px";
+  dart.style.top = "300px";
+
+  document.getElementById("status").textContent =
+    "¡Dardo en camino! 🎯";
+
+  if (!target || Math.abs(target.x - x) > 45) {
+    setTimeout(() => {
+      fallar();
+    }, 550);
+    return;
+  }
+
+  const start = performance.now();
+  const duration = 550;
+
+  const startX = x;
+  const startY = 300;
+
+  function animate(now) {
+    const progress = Math.min((now - start) / duration, 1);
+
+    const currentX = startX + (target.x - startX) * progress;
+    const currentY = startY + (target.y - startY) * progress;
+
+    dart.style.left = currentX + "px";
+    dart.style.top = currentY + "px";
+
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      acertar(target.elemento);
+    }
+  }
+
+  requestAnimationFrame(animate);
+});
+
+function fallar() {
+  dart.style.display = "none";
+  wall.classList.add("shake");
+
+  document.getElementById("status").textContent =
+    "¡Casi! Inténtalo otra vez.";
+
+  setTimeout(() => {
+    wall.classList.remove("shake");
+    disparando = false;
+    launch.disabled = false;
+    moverMira();
+  }, 500);
+}
+
+// ==================================
+// PREMIO
+// ==================================
+
+function acertar(globo) {
+
+  globo.classList.add("popped");
+
+  dart.style.display = "none";
+
+  const texto = globo.dataset.premio;
+
+  document.getElementById("prizeText").textContent = texto;
+
+  document.getElementById("prize").style.display = "block";
+
+  document.getElementById("status").textContent =
+    "¡BOOM! ¡Le diste al globo! 🎈";
+
+  jugando = false;
+}
+
+function closePrize() {
+
+  document.getElementById("prize").style.display = "none";
+
+  // Preparar una nueva ronda
+  globos.forEach(g => g.classList.remove("popped"));
+
+  jugando = true;
+  disparando = false;
+  launch.disabled = false;
+
+  document.getElementById("status").textContent =
+    "¡Otra oportunidad! 💛";
+
+  moverMira();
+}
+
+</script>
+</body>
+</html>

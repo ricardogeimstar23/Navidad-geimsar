@@ -288,12 +288,25 @@ document.getElementById("createBtn").onclick = async () => {
       location = ref(db,"rooms/"+code);
     }
 
-    await set(location,{
-      strokes:{},
-      reference:null
-    });
+await set(location,{
+  owner: user.uid,
+  members: {
+    [user.uid]: true
+  },
+  strokes:{},
+  reference:null
+});
 
-    enterRoom(code);
+    const room = snapshot.val();
+
+if (!room.members || !room.members[user.uid]) {
+  const members = room.members || {};
+  members[user.uid] = true;
+
+  await update(ref(db,"rooms/"+code), {members});
+}
+
+enterRoom(code);
   } catch(error) {
     alert("No se pudo crear la sala: " + error.message);
   }

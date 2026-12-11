@@ -293,18 +293,9 @@ await set(location,{
   members: {
     [user.uid]: true
   },
-  strokes:{},
-  reference:null
+  strokes: {},
+  reference: null
 });
-
-    const room = snapshot.val();
-
-if (!room.members || !room.members[user.uid]) {
-  const members = room.members || {};
-  members[user.uid] = true;
-
-  await update(ref(db,"rooms/"+code), {members});
-}
 
 enterRoom(code);
   } catch(error) {

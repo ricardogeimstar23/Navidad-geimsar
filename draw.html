@@ -323,7 +323,17 @@ document.getElementById("joinBtn").onclick = async () => {
       return alert("No encontramos esa sala.");
     }
 
+    const room = snapshot.val();
+    const members = room.members || {};
+
+    members[user.uid] = true;
+
+    await update(ref(db,"rooms/"+code), {
+      members: members
+    });
+
     enterRoom(code);
+
   } catch(error) {
     alert("No se pudo entrar: " + error.message);
   }

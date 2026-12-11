@@ -52,6 +52,14 @@ h1 {
   margin: 8px;
 }
 
+.ammo {
+  color: #ffd66b;
+  font-weight: bold;
+  font-size: 20px;
+  margin: 15px;
+  text-shadow: 0 0 10px #ffcf66;
+}
+
 .wall {
   position: relative;
   width: 100%;
@@ -110,6 +118,7 @@ h1 {
 }
 
 /* MIRA */
+
 .aim {
   position: absolute;
   z-index: 5;
@@ -130,6 +139,7 @@ h1 {
 }
 
 /* DARDO */
+
 .dart {
   position: absolute;
   z-index: 8;
@@ -166,7 +176,8 @@ button {
 }
 
 button:disabled {
-  opacity: .5;
+  opacity: .4;
+  cursor: not-allowed;
 }
 
 .status {
@@ -214,8 +225,13 @@ button:disabled {
   <h2>🎈 ¡Revienta los globos!</h2>
 
   <p class="instructions">
-    Espera a que la mira apunte a un globo y presiona LANZAR.
+    Apunta con la mira y presiona LANZAR DARDO.
+    ¡Tienes solamente 3 oportunidades!
   </p>
+
+  <div class="ammo" id="ammo">
+    🏹 Lanzamientos restantes: 3
+  </div>
 
   <div class="wall" id="wall">
     <div class="balloons" id="balloons"></div>
@@ -241,6 +257,7 @@ button:disabled {
 </div>
 
 <script>
+
 // ==================================
 // PREMIOS
 // ==================================
@@ -268,6 +285,7 @@ const statusText = document.getElementById("status");
 const prizeBox = document.getElementById("prize");
 const prizeText = document.getElementById("prizeText");
 const continueButton = document.getElementById("continue");
+const ammo = document.getElementById("ammo");
 
 const colores = [
   "#ff3b5c", "#ffcf36", "#36c8ff",
@@ -275,29 +293,13 @@ const colores = [
   "#ff8c38"
 ];
 
+// ==================================
+// VARIABLES DEL JUEGO
+// ==================================
+
 let globos = [];
 
-// ==================================
-// CREAR LOS 15 GLOBOS
-// ==================================
-
-for (let i = 0; i < 15; i++) {
-  const balloon = document.createElement("div");
-
-  balloon.className = "balloon";
-  balloon.style.background = colores[i % colores.length];
-  balloon.style.color = colores[i % colores.length];
-
-  balloon.dataset.premio =
-    premios[Math.floor(Math.random() * premios.length)];
-
-  balloons.appendChild(balloon);
-  globos.push(balloon);
-}
-
-// ==================================
-// MOVIMIENTO LIBRE DE LA MIRA
-// ==================================
+let lanzamientos = 3;
 
 let x = 50;
 let y = 50;
@@ -307,6 +309,45 @@ let vy = 2.5;
 
 let jugando = true;
 let disparando = false;
+
+// ==================================
+// CONTADOR DE LANZAMIENTOS
+// ==================================
+
+function actualizarLanzamientos() {
+
+  ammo.textContent =
+    "🏹 Lanzamientos restantes: " + lanzamientos;
+
+}
+
+// ==================================
+// CREAR LOS 15 GLOBOS
+// ==================================
+
+for (let i = 0; i < 15; i++) {
+
+  const balloon = document.createElement("div");
+
+  balloon.className = "balloon";
+
+  balloon.style.background =
+    colores[i % colores.length];
+
+  balloon.style.color =
+    colores[i % colores.length];
+
+  balloon.dataset.premio =
+    premios[Math.floor(Math.random() * premios.length)];
+
+  balloons.appendChild(balloon);
+
+  globos.push(balloon);
+}
+
+// ==================================
+// MOVIMIENTO LIBRE DE LA MIRA
+// ==================================
 
 function moverMira() {
 
@@ -319,32 +360,40 @@ function moverMira() {
     y += vy;
 
     if (x <= 20 || x >= maxX) {
+
       vx *= -1;
       x = Math.max(20, Math.min(x, maxX));
+
     }
 
     if (y <= 20 || y >= maxY) {
+
       vy *= -1;
       y = Math.max(20, Math.min(y, maxY));
+
     }
 
     // Cambios inesperados de dirección
+
     if (Math.random() < 0.025) {
+
       vx = Math.random() * 8 - 4;
       vy = Math.random() * 8 - 4;
 
       if (Math.abs(vx) < 1.5) vx = 2.5;
       if (Math.abs(vy) < 1.5) vy = -2.5;
+
     }
 
     aim.style.left = x + "px";
     aim.style.top = y + "px";
+
   }
 
   requestAnimationFrame(moverMira);
+
 }
 
-// Solo se inicia una animación
 moverMira();
 
 // ==================================
@@ -353,41 +402,62 @@ moverMira();
 
 launch.addEventListener("click", () => {
 
-  if (!jugando || disparando) return;
+  if (!jugando || disparando || lanzamientos <= 0) {
+    return;
+  }
+
+  // Gastar un lanzamiento inmediatamente
+
+  lanzamientos--;
+  actualizarLanzamientos();
 
   disparando = true;
   launch.disabled = true;
 
-  // Guardar la posición exacta de la mira
+  // Guardar la posición de la mira
+
   const objetivoX = x;
   const objetivoY = y;
 
   const wallRect = wall.getBoundingClientRect();
 
-  // Buscar si la mira está encima de un globo
+  // Buscar el globo apuntado
+
   let globoObjetivo = null;
 
   for (const globo of globos) {
 
-    if (globo.classList.contains("popped")) continue;
+    if (globo.classList.contains("popped")) {
+      continue;
+    }
 
     const rect = globo.getBoundingClientRect();
 
-    const centroX = rect.left + rect.width / 2 - wallRect.left;
-    const centroY = rect.top + rect.height / 2 - wallRect.top;
+    const centroX =
+      rect.left + rect.width / 2 - wallRect.left;
+
+    const centroY =
+      rect.top + rect.height / 2 - wallRect.top;
 
     const distancia = Math.hypot(
       centroX - objetivoX,
       centroY - objetivoY
     );
 
-    if (distancia < Math.max(rect.width, rect.height) * 0.55 + 12) {
+    if (
+      distancia <
+      Math.max(rect.width, rect.height) * 0.55 + 12
+    ) {
+
       globoObjetivo = globo;
       break;
+
     }
+
   }
 
-  // El dardo empieza abajo
+  // Posición inicial del dardo
+
   const inicioX = wall.clientWidth / 2;
   const inicioY = wall.clientHeight - 20;
 
@@ -417,19 +487,29 @@ launch.addEventListener("click", () => {
     dart.style.top = actualY + "px";
 
     if (progreso < 1) {
+
       requestAnimationFrame(animarDardo);
+
     } else {
+
       dart.style.display = "none";
 
       if (globoObjetivo) {
+
         acertar(globoObjetivo);
+
       } else {
+
         fallar();
+
       }
+
     }
+
   }
 
   requestAnimationFrame(animarDardo);
+
 });
 
 // ==================================
@@ -440,14 +520,29 @@ function fallar() {
 
   wall.classList.add("shake");
 
-  statusText.textContent =
-    "¡Casi! No le diste a ningún globo. Inténtalo otra vez.";
+  if (lanzamientos <= 0) {
+
+    statusText.textContent =
+      "¡FIN DE LA PARTIDA! No te quedan lanzamientos. ⭐";
+
+  } else {
+
+    statusText.textContent =
+      "¡Casi! Fallaste. Te quedan " +
+      lanzamientos + " lanzamientos.";
+
+  }
 
   setTimeout(() => {
+
     wall.classList.remove("shake");
+
     disparando = false;
-    launch.disabled = false;
+
+    launch.disabled = lanzamientos <= 0;
+
   }, 500);
+
 }
 
 // ==================================
@@ -459,6 +554,7 @@ function acertar(globo) {
   globo.classList.add("popped");
 
   prizeText.textContent = globo.dataset.premio;
+
   prizeBox.style.display = "block";
 
   statusText.textContent =
@@ -466,27 +562,39 @@ function acertar(globo) {
 
   jugando = false;
   disparando = false;
+
 }
 
 // ==================================
-// CONTINUAR
+// CONTINUAR DESPUÉS DEL PREMIO
 // ==================================
 
 continueButton.addEventListener("click", () => {
 
   prizeBox.style.display = "none";
 
-  // Reiniciar globos para una nueva ronda
-  globos.forEach(globo => {
-    globo.classList.remove("popped");
-  });
+  if (lanzamientos <= 0) {
+
+    jugando = false;
+    disparando = false;
+
+    launch.disabled = true;
+
+    statusText.textContent =
+      "⭐ ¡FIN DE LA PARTIDA! Se acabaron tus 3 lanzamientos.";
+
+    return;
+
+  }
 
   jugando = true;
   disparando = false;
+
   launch.disabled = false;
 
   statusText.textContent =
-    "¡Otra oportunidad! 💛";
+    "¡Todavía tienes lanzamientos! 💛";
+
 });
 
 </script>

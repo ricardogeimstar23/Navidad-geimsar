@@ -349,8 +349,8 @@ function enterRoom(code){
   currentRoom = code;
   roomCodeText.textContent = code;
 
-  entryArea.classList.add("hidden");
-  roomArea.classList.remove("hidden");
+  entryArea.style.display = "none";
+  roomArea.style.display = "block";
 
   roomListener = onValue(
     ref(db,"rooms/"+code),
@@ -358,10 +358,12 @@ function enterRoom(code){
       roomData = snapshot.val() || {};
       drawEverything();
     },
-    error => alert("Error de sala: " + error.message)
+    error => {
+      alert("Error de sala: " + error.message);
+    }
   );
 
-  setTimeout(resizeCanvases,100);
+  setTimeout(resizeCanvases, 300);
 }
 
 document.getElementById("copyBtn").onclick = async () => {

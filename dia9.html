@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -17,8 +16,7 @@ body {
   font-family: Arial, sans-serif;
   color: white;
   text-align: center;
-  background:
-    radial-gradient(circle at top, #442078, #140b2c 75%);
+  background: radial-gradient(circle at top, #442078, #140b2c 75%);
   overflow-x: hidden;
 }
 
@@ -88,11 +86,11 @@ h1 {
   width: clamp(42px, 12vw, 65px);
   height: clamp(55px, 15vw, 78px);
   border-radius: 50% 50% 46% 46%;
-  cursor: crosshair;
-  box-shadow: inset -8px -7px 12px #0004,
-              inset 7px 6px 10px #fff6,
-              0 0 12px currentColor;
-  transition: transform .2s;
+  box-shadow:
+    inset -8px -7px 12px #0004,
+    inset 7px 6px 10px #fff6,
+    0 0 12px currentColor;
+  transition: transform .2s, opacity .2s;
 }
 
 .balloon::after {
@@ -108,36 +106,37 @@ h1 {
 .balloon.popped {
   transform: scale(0);
   opacity: 0;
+  pointer-events: none;
 }
 
-
+/* MIRA */
 .aim {
   position: absolute;
   z-index: 5;
-  width: 3px;
-  height: 3px;
+  width: 32px;
+  height: 32px;
   left: 50px;
   top: 50px;
-  background: transparent;
+  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
 .aim::before {
   content: "🎯";
+  font-size: 30px;
   position: absolute;
-  transform: translate(-50%, -50%);
-  font-size: 32px;
   left: 0;
   top: 0;
 }
 
-
+/* DARDO */
 .dart {
   position: absolute;
   z-index: 8;
-  font-size: 35px;
+  font-size: 30px;
   display: none;
   pointer-events: none;
+  transform: translate(-50%, -50%);
 }
 
 .wall.shake {
@@ -221,7 +220,7 @@ button:disabled {
   <div class="wall" id="wall">
     <div class="balloons" id="balloons"></div>
     <div class="aim" id="aim"></div>
-    <div class="dart" id="dart">🎯</div>
+    <div class="dart" id="dart">🏹</div>
   </div>
 
   <div class="controls">
@@ -232,7 +231,7 @@ button:disabled {
   <div class="prize" id="prize">
     <h2>⭐ ¡PREMIO GEIMSTAR! ⭐</h2>
     <p id="prizeText"></p>
-    <button onclick="closePrize()">CONTINUAR</button>
+    <button id="continue">CONTINUAR</button>
   </div>
 
 </div>
@@ -242,9 +241,8 @@ button:disabled {
 </div>
 
 <script>
-
 // ==================================
-// CONFIGURACIÓN DE PREMIOS
+// PREMIOS
 // ==================================
 
 const premios = [
@@ -257,11 +255,19 @@ const premios = [
   "💖 Te quiero muchísimo."
 ];
 
-// Puedes cambiar los premios cuando quieras.
+// ==================================
+// ELEMENTOS
+// ==================================
 
-// ==================================
-// CREAR GLOBOS
-// ==================================
+const balloons = document.getElementById("balloons");
+const aim = document.getElementById("aim");
+const wall = document.getElementById("wall");
+const dart = document.getElementById("dart");
+const launch = document.getElementById("launch");
+const statusText = document.getElementById("status");
+const prizeBox = document.getElementById("prize");
+const prizeText = document.getElementById("prizeText");
+const continueButton = document.getElementById("continue");
 
 const colores = [
   "#ff3b5c", "#ffcf36", "#36c8ff",
@@ -269,69 +275,11 @@ const colores = [
   "#ff8c38"
 ];
 
-const balloons = document.getElementById("balloons");
-const aim = document.getElementById("aim");
-const wall = document.getElementById("wall");
-const dart = document.getElementById("dart");
-const launch = document.getElementById("launch");
-
 let globos = [];
-  
+
 // ==================================
-// MIRA GEIMSTAR: MOVIMIENTO LIBRE
+// CREAR LOS 15 GLOBOS
 // ==================================
-
-let x = 50;
-let y = 50;
-
-let vx = 3.5;
-let vy = 2.5;
-
-let jugando = true;
-let disparando = false;
-
-const aim = document.getElementById("aim");
-const wall = document.getElementById("wall");
-
-function moverMira() {
-  if (!jugando || disparando) return;
-
-  const maxX = wall.clientWidth - 5;
-  const maxY = wall.clientHeight - 5;
-
-  x += vx;
-  y += vy;
-
-  // Rebotes horizontales
-  if (x <= 0 || x >= maxX) {
-    vx *= -1;
-  }
-
-  // Rebotes verticales
-  if (y <= 0 || y >= maxY) {
-    vy *= -1;
-  }
-
-  // Cambios inesperados de dirección
-  if (Math.random() < 0.025) {
-    vx = (Math.random() * 8) - 4;
-    vy = (Math.random() * 8) - 4;
-
-    if (Math.abs(vx) < 1.5) vx = 2.5;
-    if (Math.abs(vy) < 1.5) vy = -2.5;
-  }
-
-  aim.style.left = x + "px";
-  aim.style.top = y + "px";
-
-  requestAnimationFrame(moverMira);
-}
-
-moverMira();
-
-let direccion = 1;
-let jugando = true;
-let disparando = false;
 
 for (let i = 0; i < 15; i++) {
   const balloon = document.createElement("div");
@@ -348,25 +296,55 @@ for (let i = 0; i < 15; i++) {
 }
 
 // ==================================
-// MOVER LA MIRA
+// MOVIMIENTO LIBRE DE LA MIRA
 // ==================================
 
+let x = 50;
+let y = 50;
+
+let vx = 3.5;
+let vy = 2.5;
+
+let jugando = true;
+let disparando = false;
+
 function moverMira() {
-  if (!jugando || disparando) return;
 
-  posicion += direccion * 2.5;
+  if (jugando && !disparando) {
 
-  const max = wall.clientWidth - 4;
+    const maxX = wall.clientWidth - 25;
+    const maxY = wall.clientHeight - 25;
 
-  if (posicion >= max || posicion <= 0) {
-    direccion *= -1;
+    x += vx;
+    y += vy;
+
+    if (x <= 20 || x >= maxX) {
+      vx *= -1;
+      x = Math.max(20, Math.min(x, maxX));
+    }
+
+    if (y <= 20 || y >= maxY) {
+      vy *= -1;
+      y = Math.max(20, Math.min(y, maxY));
+    }
+
+    // Cambios inesperados de dirección
+    if (Math.random() < 0.025) {
+      vx = Math.random() * 8 - 4;
+      vy = Math.random() * 8 - 4;
+
+      if (Math.abs(vx) < 1.5) vx = 2.5;
+      if (Math.abs(vy) < 1.5) vy = -2.5;
+    }
+
+    aim.style.left = x + "px";
+    aim.style.top = y + "px";
   }
-
-  aim.style.left = posicion + "px";
 
   requestAnimationFrame(moverMira);
 }
 
+// Solo se inicia una animación
 moverMira();
 
 // ==================================
@@ -380,116 +358,138 @@ launch.addEventListener("click", () => {
   disparando = true;
   launch.disabled = true;
 
-  const x = posicion;
-  const rect = wall.getBoundingClientRect();
+  // Guardar la posición exacta de la mira
+  const objetivoX = x;
+  const objetivoY = y;
 
-  const target = globos
-    .filter(g => !g.classList.contains("popped"))
-    .map(g => {
-      const r = g.getBoundingClientRect();
-      return {
-        elemento: g,
-        x: r.left + r.width / 2 - rect.left,
-        y: r.top + r.height / 2 - rect.top
-      };
-    })
-    .sort((a, b) =>
-      Math.abs(a.x - x) - Math.abs(b.x - x)
-    )[0];
+  const wallRect = wall.getBoundingClientRect();
 
-  dart.style.display = "block";
-  dart.style.left = x + "px";
-  dart.style.top = "300px";
+  // Buscar si la mira está encima de un globo
+  let globoObjetivo = null;
 
-  document.getElementById("status").textContent =
-    "¡Dardo en camino! 🎯";
+  for (const globo of globos) {
 
-  if (!target || Math.abs(target.x - x) > 45) {
-    setTimeout(() => {
-      fallar();
-    }, 550);
-    return;
-  }
+    if (globo.classList.contains("popped")) continue;
 
-  const start = performance.now();
-  const duration = 550;
+    const rect = globo.getBoundingClientRect();
 
-  const startX = x;
-  const startY = 300;
+    const centroX = rect.left + rect.width / 2 - wallRect.left;
+    const centroY = rect.top + rect.height / 2 - wallRect.top;
 
-  function animate(now) {
-    const progress = Math.min((now - start) / duration, 1);
+    const distancia = Math.hypot(
+      centroX - objetivoX,
+      centroY - objetivoY
+    );
 
-    const currentX = startX + (target.x - startX) * progress;
-    const currentY = startY + (target.y - startY) * progress;
-
-    dart.style.left = currentX + "px";
-    dart.style.top = currentY + "px";
-
-    if (progress < 1) {
-      requestAnimationFrame(animate);
-    } else {
-      acertar(target.elemento);
+    if (distancia < Math.max(rect.width, rect.height) * 0.55 + 12) {
+      globoObjetivo = globo;
+      break;
     }
   }
 
-  requestAnimationFrame(animate);
+  // El dardo empieza abajo
+  const inicioX = wall.clientWidth / 2;
+  const inicioY = wall.clientHeight - 20;
+
+  dart.style.display = "block";
+  dart.style.left = inicioX + "px";
+  dart.style.top = inicioY + "px";
+
+  statusText.textContent = "¡Dardo en camino! 🏹";
+
+  const inicio = performance.now();
+  const duracion = 550;
+
+  function animarDardo(ahora) {
+
+    const progreso = Math.min(
+      (ahora - inicio) / duracion,
+      1
+    );
+
+    const actualX =
+      inicioX + (objetivoX - inicioX) * progreso;
+
+    const actualY =
+      inicioY + (objetivoY - inicioY) * progreso;
+
+    dart.style.left = actualX + "px";
+    dart.style.top = actualY + "px";
+
+    if (progreso < 1) {
+      requestAnimationFrame(animarDardo);
+    } else {
+      dart.style.display = "none";
+
+      if (globoObjetivo) {
+        acertar(globoObjetivo);
+      } else {
+        fallar();
+      }
+    }
+  }
+
+  requestAnimationFrame(animarDardo);
 });
 
+// ==================================
+// SI FALLA
+// ==================================
+
 function fallar() {
-  dart.style.display = "none";
+
   wall.classList.add("shake");
 
-  document.getElementById("status").textContent =
-    "¡Casi! Inténtalo otra vez.";
+  statusText.textContent =
+    "¡Casi! No le diste a ningún globo. Inténtalo otra vez.";
 
   setTimeout(() => {
     wall.classList.remove("shake");
     disparando = false;
     launch.disabled = false;
-    moverMira();
   }, 500);
 }
 
 // ==================================
-// PREMIO
+// SI ACIERTA
 // ==================================
 
 function acertar(globo) {
 
   globo.classList.add("popped");
 
-  dart.style.display = "none";
+  prizeText.textContent = globo.dataset.premio;
+  prizeBox.style.display = "block";
 
-  const texto = globo.dataset.premio;
-
-  document.getElementById("prizeText").textContent = texto;
-
-  document.getElementById("prize").style.display = "block";
-
-  document.getElementById("status").textContent =
+  statusText.textContent =
     "¡BOOM! ¡Le diste al globo! 🎈";
 
   jugando = false;
+  disparando = false;
 }
 
-function closePrize() {
+// ==================================
+// CONTINUAR
+// ==================================
 
-  document.getElementById("prize").style.display = "none";
+continueButton.addEventListener("click", () => {
 
-  // Preparar una nueva ronda
-  globos.forEach(g => g.classList.remove("popped"));
+  prizeBox.style.display = "none";
+
+  // Reiniciar globos para una nueva ronda
+  globos.forEach(globo => {
+    globo.classList.remove("popped");
+  });
 
   jugando = true;
   disparando = false;
   launch.disabled = false;
 
-  document.getElementById("status").textContent =
+  statusText.textContent =
     "¡Otra oportunidad! 💛";
-
-  moverMira();
-}
+});
 
 </script>
+
 </body>
 </html>

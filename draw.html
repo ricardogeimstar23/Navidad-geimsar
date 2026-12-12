@@ -36,7 +36,12 @@ input,button{
   padding:12px;
   font-size:15px;
 }
-input[type=text]{width:100%;margin:7px 0;background:#fff;color:#222}
+input[type=text]{
+  width:100%;
+  margin:7px 0;
+  background:#fff;
+  color:#222;
+}
 button{
   background:#9b62d5;
   color:white;
@@ -47,7 +52,6 @@ button:active{transform:scale(.98)}
 button.secondary{background:#49365f}
 button.danger{background:#a83d63}
 #status{font-size:13px;color:#d8baff;margin-top:10px}
-#roomArea{display:none}
 .toolbar{
   display:flex;
   flex-wrap:wrap;
@@ -160,8 +164,7 @@ input[type=range]{width:100px}
   </div>
 
   <p class="hint">
-    Los dibujos se sincronizan cuando trazas. La imagen de referencia
-    aparece debajo de los dibujos.
+    Los dibujos se sincronizan cuando trazas. La imagen de referencia aparece debajo.
   </p>
 
   <div class="panel">
@@ -184,6 +187,7 @@ input[type=range]{width:100px}
 </main>
 
 <script type="module">
+
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
@@ -203,9 +207,7 @@ import {
   push
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
 
-// ==================================
-// 1. CONFIGURACIÓN DE FIREBASE
-// ==================================
+// 1. FIREBASE
 
 const firebaseConfig = {
   apiKey: "AIzaSyDoYzWcUwnbGnq_0JGeDT8AsdauCAI26WM",
@@ -222,9 +224,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-// ==================================
 // 2. ELEMENTOS
-// ==================================
 
 const entryArea = document.getElementById("entryArea");
 const roomArea = document.getElementById("roomArea");
@@ -249,11 +249,9 @@ let strokeId = null;
 let lastUpdate = 0;
 let imageObject = null;
 
-// ==================================
-// 3. INICIAR SESIÓN
-// ==================================
-
 let user = null;
+
+// 3. INICIAR SESIÓN
 
 try {
   const result = await signInAnonymously(auth);
@@ -263,18 +261,20 @@ try {
   statusText.textContent = "Error de conexión: " + error.message;
 }
 
-// ==================================
-// 4. CREAR SALA
-// ==================================
+// 4. GENERAR CÓDIGO
 
 function randomCode(){
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let code = "";
+
   for(let i=0;i<8;i++){
     code += chars[Math.floor(Math.random()*chars.length)];
   }
+
   return code;
 }
+
+// 5. CREAR SALA
 
 document.getElementById("createBtn").onclick = async () => {
   if(!user) return alert("Todavía no hay conexión con Firebase.");
@@ -288,24 +288,23 @@ document.getElementById("createBtn").onclick = async () => {
       location = ref(db,"rooms/"+code);
     }
 
-await set(location,{
-  owner: user.uid,
-  members: {
-    [user.uid]: true
-  },
-  strokes: {},
-  reference: null
-});
+    await set(location,{
+      owner: user.uid,
+      members: {
+        [user.uid]: true
+      },
+      strokes: {},
+      reference: null
+    });
 
-enterRoom(code);
+    enterRoom(code);
+
   } catch(error) {
     alert("No se pudo crear la sala: " + error.message);
   }
 };
 
-// ==================================
-// 5. ENTRAR A UNA SALA
-// ==================================
+// 6. ENTRAR A UNA SALA
 
 document.getElementById("joinBtn").onclick = async () => {
   if(!user) return alert("Todavía no hay conexión con Firebase.");
@@ -328,7 +327,7 @@ document.getElementById("joinBtn").onclick = async () => {
 
     members[user.uid] = true;
 
-    await update(ref(db,"rooms/"+code), {
+    await update(ref(db,"rooms/"+code),{
       members: members
     });
 
@@ -339,18 +338,20 @@ document.getElementById("joinBtn").onclick = async () => {
   }
 };
 
-// ==================================
-// 6. CONECTAR SALA
-// ==================================
+// 7. CONECTAR SALA
+// CORREGIDO: quitamos la clase hidden de roomArea.
 
 function enterRoom(code){
+
   if(roomListener) roomListener();
 
   currentRoom = code;
   roomCodeText.textContent = code;
 
-  entryArea.style.display = "none";
-  roomArea.style.display = "block";
+  entryArea.classList.add("hidden");
+  roomArea.classList.remove("hidden");
+
+  imageObject = null;
 
   roomListener = onValue(
     ref(db,"rooms/"+code),
@@ -363,33 +364,43 @@ function enterRoom(code){
     }
   );
 
-  setTimeout(resizeCanvases, 300);
+  setTimeout(resizeCanvases,300);
 }
 
+// 8. COPIAR CÓDIGO
+
 document.getElementById("copyBtn").onclick = async () => {
-  try{
+  try {
     await navigator.clipboard.writeText(currentRoom);
     alert("¡Código copiado!");
-  }catch{
+  } catch {
     alert("Tu código es: " + currentRoom);
   }
 };
 
+// 9. SALIR
+
 document.getElementById("exitBtn").onclick = () => {
+
   if(roomListener) roomListener();
+
   roomListener = null;
   currentRoom = null;
   roomData = {};
+  imageObject = null;
+
   roomArea.classList.add("hidden");
   entryArea.classList.remove("hidden");
 };
 
-// ==================================
-// 7. TAMAÑO DEL LIENZO
-// ==================================
+// 10. TAMAÑO DEL LIENZO
 
 function resizeCanvases(){
+
   const rect = board.getBoundingClientRect();
+
+  if(!rect.width || !rect.height) return;
+
   const dpr = window.devicePixelRatio || 1;
 
   [referenceCanvas,drawingCanvas].forEach(canvas => {
@@ -403,11 +414,10 @@ function resizeCanvases(){
 
 window.addEventListener("resize",resizeCanvases);
 
-// ==================================
-// 8. DIBUJAR IMAGEN DE REFERENCIA
-// ==================================
+// 11. IMAGEN DE REFERENCIA
 
 function drawReference(){
+
   const w = board.clientWidth;
   const h = board.clientHeight;
 
@@ -418,11 +428,15 @@ function drawReference(){
   if(!reference || !reference.data) return;
 
   if(!imageObject || imageObject.src !== reference.data){
+
     imageObject = new Image();
-    imageObject.src = reference.data;
     imageObject.onload = drawReference;
+    imageObject.src = reference.data;
+
     return;
   }
+
+  if(!imageObject.complete || !imageObject.width) return;
 
   const scale = Math.min(
     (w*0.85)/imageObject.width,
@@ -433,6 +447,7 @@ function drawReference(){
   const ih = imageObject.height*scale;
 
   refCtx.globalAlpha = (reference.opacity ?? 35)/100;
+
   refCtx.drawImage(
     imageObject,
     (w-iw)/2,
@@ -440,14 +455,14 @@ function drawReference(){
     iw,
     ih
   );
+
   refCtx.globalAlpha = 1;
 }
 
-// ==================================
-// 9. DIBUJAR TODOS LOS TRAZOS
-// ==================================
+// 12. DIBUJAR TRAZOS
 
 function drawStrokes(){
+
   const w = board.clientWidth;
   const h = board.clientHeight;
 
@@ -456,9 +471,11 @@ function drawStrokes(){
   const strokes = roomData.strokes || {};
 
   Object.values(strokes).forEach(stroke => {
+
     if(!stroke.points || !stroke.points.length) return;
 
     ctx.save();
+
     ctx.globalCompositeOperation =
       stroke.eraser ? "destination-out" : "source-over";
 
@@ -471,11 +488,19 @@ function drawStrokes(){
     const points = stroke.points;
 
     if(points.length === 1){
+
       ctx.beginPath();
-      ctx.arc(points[0].x*w,points[0].y*h,
-        (stroke.width || 5)/2,0,Math.PI*2);
+      ctx.arc(
+        points[0].x*w,
+        points[0].y*h,
+        (stroke.width || 5)/2,
+        0,
+        Math.PI*2
+      );
       ctx.fill();
+
     }else{
+
       ctx.beginPath();
       ctx.moveTo(points[0].x*w,points[0].y*h);
 
@@ -495,11 +520,10 @@ function drawEverything(){
   drawStrokes();
 }
 
-// ==================================
-// 10. DIBUJAR CON EL DEDO O RATÓN
-// ==================================
+// 13. COORDENADAS
 
 function getPoint(event){
+
   const rect = drawingCanvas.getBoundingClientRect();
 
   return {
@@ -508,67 +532,85 @@ function getPoint(event){
   };
 }
 
+// 14. DIBUJAR CON DEDO O RATÓN
+
 drawingCanvas.addEventListener("pointerdown",async event => {
+
   if(!currentRoom) return;
 
   event.preventDefault();
+
   drawing = true;
   drawingCanvas.setPointerCapture(event.pointerId);
 
   currentStroke = {
-    color:document.getElementById("color").value,
-    width:Number(document.getElementById("size").value),
+    color: document.getElementById("color").value,
+    width: Number(document.getElementById("size").value),
     eraser: erasing,
-    points:[getPoint(event)]
+    points: [getPoint(event)]
   };
 
   strokeId = push(ref(db,"rooms/"+currentRoom+"/strokes")).key;
 
-  try{
+  try {
+
     await set(
       ref(db,"rooms/"+currentRoom+"/strokes/"+strokeId),
       currentStroke
     );
-  }catch(error){
+
+  } catch(error) {
+
     drawing = false;
-    alert("No se pudo guardar el trazo: "+error.message);
+    currentStroke = null;
+
+    alert("No se pudo guardar el trazo: " + error.message);
   }
 });
 
 drawingCanvas.addEventListener("pointermove",async event => {
+
   if(!drawing || !currentStroke || !currentRoom) return;
 
   event.preventDefault();
+
   currentStroke.points.push(getPoint(event));
 
   const now = Date.now();
 
   if(now-lastUpdate > 45){
+
     lastUpdate = now;
 
-    try{
+    try {
+
       await set(
         ref(db,"rooms/"+currentRoom+"/strokes/"+strokeId),
         currentStroke
       );
-    }catch(error){
+
+    } catch(error) {
       console.error(error);
     }
   }
 });
 
 async function finishStroke(){
+
   if(!drawing || !currentStroke || !currentRoom) return;
 
   drawing = false;
 
-  try{
+  try {
+
     await set(
       ref(db,"rooms/"+currentRoom+"/strokes/"+strokeId),
       currentStroke
     );
-  }catch(error){
-    alert("No se pudo terminar el trazo: "+error.message);
+
+  } catch(error) {
+
+    alert("No se pudo terminar el trazo: " + error.message);
   }
 
   currentStroke = null;
@@ -579,56 +621,63 @@ drawingCanvas.addEventListener("pointerup",finishStroke);
 drawingCanvas.addEventListener("pointercancel",finishStroke);
 drawingCanvas.addEventListener("lostpointercapture",finishStroke);
 
-// ==================================
-// 11. LÁPIZ Y BORRADOR
-// ==================================
+// 15. LÁPIZ Y BORRADOR
 
 document.getElementById("eraserBtn").onclick = () => {
+
   erasing = true;
+
   document.getElementById("eraserBtn").style.background="#a83d63";
   document.getElementById("penBtn").style.background="#49365f";
 };
 
 document.getElementById("penBtn").onclick = () => {
+
   erasing = false;
+
   document.getElementById("penBtn").style.background="#9b62d5";
   document.getElementById("eraserBtn").style.background="#49365f";
 };
 
-// ==================================
-// 12. SUBIR IMAGEN DE REFERENCIA
-// ==================================
+// 16. COMPRIMIR IMAGEN
 
 async function compressImage(file){
+
   const url = URL.createObjectURL(file);
 
-  try{
+  try {
+
     const img = new Image();
 
     await new Promise((resolve,reject)=>{
-      img.onload=resolve;
-      img.onerror=reject;
-      img.src=url;
+      img.onload = resolve;
+      img.onerror = reject;
+      img.src = url;
     });
 
     const max = 1000;
     const scale = Math.min(1,max/Math.max(img.width,img.height));
 
     const canvas = document.createElement("canvas");
-    canvas.width=Math.round(img.width*scale);
-    canvas.height=Math.round(img.height*scale);
+
+    canvas.width = Math.round(img.width*scale);
+    canvas.height = Math.round(img.height*scale);
 
     canvas.getContext("2d").drawImage(
       img,0,0,canvas.width,canvas.height
     );
 
     return canvas.toDataURL("image/jpeg",0.65);
-  }finally{
+
+  } finally {
     URL.revokeObjectURL(url);
   }
 }
 
+// 17. SUBIR IMAGEN
+
 document.getElementById("imageInput").onchange = async event => {
+
   const file = event.target.files[0];
 
   if(!file || !currentRoom) return;
@@ -637,7 +686,8 @@ document.getElementById("imageInput").onchange = async event => {
     return alert("Selecciona una imagen.");
   }
 
-  try{
+  try {
+
     const data = await compressImage(file);
 
     if(data.length > 850000){
@@ -646,88 +696,100 @@ document.getElementById("imageInput").onchange = async event => {
 
     await set(
       ref(db,"rooms/"+currentRoom+"/reference"),
-      {data,opacity:35}
+      {
+        data,
+        opacity: 35
+      }
     );
 
-    document.getElementById("opacity").value=35;
-    document.getElementById("opacityValue").textContent="35%";
-  }catch(error){
-    alert("No se pudo subir la imagen: "+error.message);
+    document.getElementById("opacity").value = 35;
+    document.getElementById("opacityValue").textContent = "35%";
+
+  } catch(error) {
+
+    alert("No se pudo subir la imagen: " + error.message);
+
   }
 
-  event.target.value="";
+  event.target.value = "";
 };
 
-// ==================================
-// 13. TRANSPARENCIA
-// ==================================
+// 18. TRANSPARENCIA
 
 document.getElementById("opacity").oninput = async event => {
+
   const value = Number(event.target.value);
 
-  document.getElementById("opacityValue").textContent=value+"%";
+  document.getElementById("opacityValue").textContent = value+"%";
 
   if(currentRoom && roomData.reference){
-    try{
+
+    try {
+
       await update(
         ref(db,"rooms/"+currentRoom+"/reference"),
         {opacity:value}
       );
-    }catch(error){
+
+    } catch(error) {
       console.error(error);
     }
   }
 };
 
-// ==================================
-// 14. QUITAR IMAGEN
-// ==================================
+// 19. QUITAR IMAGEN
 
 document.getElementById("removeImageBtn").onclick = async () => {
+
   if(!currentRoom) return;
 
   if(confirm("¿Quitar la imagen de referencia para ambos?")){
+
     await remove(ref(db,"rooms/"+currentRoom+"/reference"));
-    imageObject=null;
+
+    imageObject = null;
     drawEverything();
   }
 };
 
-// ==================================
-// 15. LIMPIAR LIENZO
-// ==================================
+// 20. LIMPIAR DIBUJOS
 
 document.getElementById("clearBtn").onclick = async () => {
+
   if(!currentRoom) return;
 
   if(confirm("¿Borrar todos los dibujos de la sala?")){
+
     await remove(ref(db,"rooms/"+currentRoom+"/strokes"));
   }
 };
 
-// ==================================
-// 16. GUARDAR DIBUJO
-// ==================================
+// 21. GUARDAR DIBUJO
 
 document.getElementById("saveBtn").onclick = () => {
-  const w=board.clientWidth;
-  const h=board.clientHeight;
 
-  const output=document.createElement("canvas");
-  output.width=w*2;
-  output.height=h*2;
+  const w = board.clientWidth;
+  const h = board.clientHeight;
 
-  const out=output.getContext("2d");
+  const output = document.createElement("canvas");
+
+  output.width = w*2;
+  output.height = h*2;
+
+  const out = output.getContext("2d");
+
   out.scale(2,2);
 
-  out.fillStyle="white";
+  out.fillStyle = "white";
   out.fillRect(0,0,w,h);
+
   out.drawImage(referenceCanvas,0,0,w,h);
   out.drawImage(drawingCanvas,0,0,w,h);
 
-  const link=document.createElement("a");
-  link.download="GEIMSTAR-DRAW.png";
-  link.href=output.toDataURL("image/png");
+  const link = document.createElement("a");
+
+  link.download = "GEIMSTAR-DRAW.png";
+  link.href = output.toDataURL("image/png");
   link.click();
 };
 

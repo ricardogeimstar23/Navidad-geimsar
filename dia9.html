@@ -272,7 +272,6 @@ const premios = [
   "🎟️ Un cupón sorpresa GEIMSTAR.",
   "💖 Te quiero muchísimo."
 ];
-
 // ==================================
 // ELEMENTOS
 // ==================================
@@ -395,8 +394,13 @@ for (let i = 0; i < 15; i++) {
   balloon.style.color =
     colores[i % colores.length];
 
+  if (i === 9) {
+  balloon.dataset.premio = "🎁 ¡Tienes una sorpresa especial!";
+  balloon.dataset.link = "https://canva.link/n8s1hw5kpwo60mb";
+} else {
   balloon.dataset.premio =
     premios[Math.floor(Math.random() * premios.length)];
+  }
 
   // Recuperar globos explotados
 
@@ -651,6 +655,15 @@ function acertar(globo) {
   }
 
   premioPendiente = globo.dataset.premio;
+  if (globo.dataset.link) {
+  const enlace = document.createElement("button");
+  enlace.textContent = "🎁 ABRIR MI REGALO";
+  enlace.style.margin = "10px";
+  enlace.onclick = () => {
+    window.location.href = globo.dataset.link;
+  };
+  prizeBox.insertBefore(enlace, continueButton);
+  }
 
   prizeText.textContent = premioPendiente;
 

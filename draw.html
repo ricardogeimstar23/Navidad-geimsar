@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,6 +8,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,sans-serif;
@@ -14,15 +16,19 @@ body{
   color:white;
   min-height:100vh;
 }
+
 header{
   text-align:center;
   padding:18px 10px;
   background:#1b1430;
   border-bottom:1px solid #563b83;
 }
+
 header h1{margin:0;color:#d5a6ff}
 header p{margin:7px 0 0;color:#c9b8dc;font-size:13px}
+
 main{max-width:1000px;margin:auto;padding:15px}
+
 .panel{
   background:#211936;
   border:1px solid #49336a;
@@ -30,28 +36,36 @@ main{max-width:1000px;margin:auto;padding:15px}
   padding:15px;
   margin-bottom:15px;
 }
+
 input,button{
   border:0;
   border-radius:9px;
   padding:12px;
   font-size:15px;
 }
+
 input[type=text]{
   width:100%;
   margin:7px 0;
   background:#fff;
   color:#222;
 }
+
 button{
   background:#9b62d5;
   color:white;
   font-weight:bold;
   cursor:pointer;
 }
+
 button:active{transform:scale(.98)}
 button.secondary{background:#49365f}
 button.danger{background:#a83d63}
+button.active{background:#a83d63;outline:2px solid #e7caff}
+button:disabled{opacity:.4;cursor:not-allowed}
+
 #status{font-size:13px;color:#d8baff;margin-top:10px}
+
 .toolbar{
   display:flex;
   flex-wrap:wrap;
@@ -59,6 +73,7 @@ button.danger{background:#a83d63}
   align-items:center;
   margin-bottom:12px;
 }
+
 .tool{
   background:#302346;
   border:1px solid #614581;
@@ -69,8 +84,10 @@ button.danger{background:#a83d63}
   gap:7px;
   font-size:13px;
 }
+
 input[type=color]{width:42px;height:35px;padding:2px}
 input[type=range]{width:100px}
+
 #board{
   width:100%;
   height:min(65vh,560px);
@@ -80,29 +97,70 @@ input[type=range]{width:100px}
   border-radius:12px;
   overflow:hidden;
   touch-action:none;
+  cursor:grab;
 }
+
+#board.drawing-mode{cursor:crosshair}
+#board.panning{cursor:grabbing}
+
 #referenceCanvas,#drawingCanvas{
   position:absolute;
   inset:0;
   width:100%;
   height:100%;
 }
+
 #referenceCanvas{pointer-events:none}
 #drawingCanvas{touch-action:none}
+
 .hint{
   color:#c9b8dc;
   font-size:12px;
   line-height:1.5;
 }
+
 #roomCode{
   font-size:22px;
   letter-spacing:4px;
   color:#e5c4ff;
   font-weight:bold;
 }
+
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row>*{flex:1}
+
 .hidden{display:none!important}
+
+.zoom-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:10px 0;
+}
+
+.zoom-controls button{
+  min-width:48px;
+}
+
+#zoomValue{
+  color:#e5c4ff;
+  font-weight:bold;
+  min-width:55px;
+  text-align:center;
+}
+
+.section-title{
+  color:#e5c4ff;
+  margin-top:5px;
+}
+
+@media(max-width:500px){
+  .toolbar{gap:6px}
+  .toolbar button{font-size:13px;padding:10px}
+  .tool{font-size:12px}
+  #board{min-height:300px}
+}
 </style>
 </head>
 
@@ -132,18 +190,35 @@ input[type=range]{width:100px}
 </section>
 
 <section class="panel hidden" id="roomArea">
+
   <div class="row" style="align-items:center">
     <div>
       <div class="hint">CÓDIGO DE TU SALA</div>
       <div id="roomCode">--------</div>
     </div>
+
     <button id="copyBtn" class="secondary">Copiar código</button>
     <button id="exitBtn" class="danger">Salir</button>
   </div>
 
   <p class="hint">Comparte este código únicamente con la persona con quien quieras dibujar.</p>
 
+  <h3 class="section-title">🎨 Herramientas</h3>
+
   <div class="toolbar">
+
+    <button id="editorBtn" class="secondary active">
+      🖐️ Editor
+    </button>
+
+    <button id="penBtn" class="secondary">
+      ✏️ Lápiz
+    </button>
+
+    <button id="eraserBtn" class="secondary">
+      🧽 Borrador
+    </button>
+
     <label class="tool">
       Color
       <input type="color" id="color" value="#211936">
@@ -154,21 +229,37 @@ input[type=range]{width:100px}
       <input type="range" id="size" min="1" max="25" value="5">
     </label>
 
-    <button id="eraserBtn" class="secondary">🧽 Borrador</button>
-    <button id="penBtn">✏️ Lápiz</button>
   </div>
 
-  <div id="board">
+  <h3 class="section-title">↩️ Historial</h3>
+
+  <div class="toolbar">
+    <button id="undoBtn" class="secondary">↶ Deshacer</button>
+    <button id="redoBtn" class="secondary">↷ Rehacer</button>
+  </div>
+
+  <h3 class="section-title">🔎 Zoom del lienzo</h3>
+
+  <div class="zoom-controls">
+    <button id="zoomOutBtn" class="secondary">−</button>
+    <span id="zoomValue">100%</span>
+    <button id="zoomInBtn" class="secondary">+</button>
+    <button id="zoomResetBtn" class="secondary">Restablecer</button>
+  </div>
+
+  <div id="board" class="drawing-mode">
     <canvas id="referenceCanvas"></canvas>
     <canvas id="drawingCanvas"></canvas>
   </div>
 
   <p class="hint">
-    Los dibujos se sincronizan cuando trazas. La imagen de referencia aparece debajo.
+    En modo Editor puedes arrastrar el lienzo para moverlo.
+    Usa el zoom para acercar o alejar. Selecciona Lápiz o Borrador para dibujar.
   </p>
 
   <div class="panel">
     <h3>🖼️ Imagen de referencia</h3>
+
     <input type="file" id="imageInput" accept="image/*">
 
     <label class="hint" for="opacity">Transparencia de la imagen</label>
@@ -182,6 +273,7 @@ input[type=range]{width:100px}
   </div>
 
   <button id="saveBtn">📥 Guardar dibujo</button>
+
 </section>
 
 </main>
@@ -239,17 +331,42 @@ const drawingCanvas = document.getElementById("drawingCanvas");
 const refCtx = referenceCanvas.getContext("2d");
 const ctx = drawingCanvas.getContext("2d");
 
+const editorBtn = document.getElementById("editorBtn");
+const penBtn = document.getElementById("penBtn");
+const eraserBtn = document.getElementById("eraserBtn");
+
+const undoBtn = document.getElementById("undoBtn");
+const redoBtn = document.getElementById("redoBtn");
+
+const zoomValue = document.getElementById("zoomValue");
+
 let currentRoom = null;
 let roomListener = null;
 let roomData = {};
+
 let drawing = false;
+let panning = false;
+
 let erasing = false;
+let activeTool = "editor";
+
 let currentStroke = null;
 let strokeId = null;
 let lastUpdate = 0;
-let imageObject = null;
 
+let imageObject = null;
 let user = null;
+
+// Zoom y movimiento del lienzo
+
+let zoom = 1;
+let offsetX = 0;
+let offsetY = 0;
+
+let panStartX = 0;
+let panStartY = 0;
+let panOriginalX = 0;
+let panOriginalY = 0;
 
 // 3. INICIAR SESIÓN
 
@@ -339,7 +456,6 @@ document.getElementById("joinBtn").onclick = async () => {
 };
 
 // 7. CONECTAR SALA
-// CORREGIDO: quitamos la clase hidden de roomArea.
 
 function enterRoom(code){
 
@@ -353,11 +469,21 @@ function enterRoom(code){
 
   imageObject = null;
 
+  // Reiniciar vista
+
+  zoom = 1;
+  offsetX = 0;
+  offsetY = 0;
+  updateZoomText();
+
+  selectTool("editor");
+
   roomListener = onValue(
     ref(db,"rooms/"+code),
     snapshot => {
       roomData = snapshot.val() || {};
       drawEverything();
+      updateHistoryButtons();
     },
     error => {
       alert("Error de sala: " + error.message);
@@ -414,13 +540,26 @@ function resizeCanvases(){
 
 window.addEventListener("resize",resizeCanvases);
 
-// 11. IMAGEN DE REFERENCIA
+// 11. TRANSFORMACIÓN DEL LIENZO
+
+function applyViewTransform(context){
+
+  const dpr = window.devicePixelRatio || 1;
+
+  context.setTransform(dpr,0,0,dpr,0,0);
+  context.translate(offsetX,offsetY);
+  context.scale(zoom,zoom);
+}
+
+// 12. IMAGEN DE REFERENCIA
 
 function drawReference(){
 
   const w = board.clientWidth;
   const h = board.clientHeight;
+  const dpr = window.devicePixelRatio || 1;
 
+  refCtx.setTransform(dpr,0,0,dpr,0,0);
   refCtx.clearRect(0,0,w,h);
 
   const reference = roomData.reference;
@@ -446,6 +585,10 @@ function drawReference(){
   const iw = imageObject.width*scale;
   const ih = imageObject.height*scale;
 
+  refCtx.save();
+
+  applyViewTransform(refCtx);
+
   refCtx.globalAlpha = (reference.opacity ?? 35)/100;
 
   refCtx.drawImage(
@@ -456,22 +599,28 @@ function drawReference(){
     ih
   );
 
-  refCtx.globalAlpha = 1;
+  refCtx.restore();
 }
 
-// 12. DIBUJAR TRAZOS
+// 13. DIBUJAR TRAZOS
 
 function drawStrokes(){
 
   const w = board.clientWidth;
   const h = board.clientHeight;
+  const dpr = window.devicePixelRatio || 1;
 
+  ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,w,h);
+
+  ctx.save();
+  applyViewTransform(ctx);
 
   const strokes = roomData.strokes || {};
 
   Object.values(strokes).forEach(stroke => {
 
+    if(stroke.undone) return;
     if(!stroke.points || !stroke.points.length) return;
 
     ctx.save();
@@ -513,6 +662,8 @@ function drawStrokes(){
 
     ctx.restore();
   });
+
+  ctx.restore();
 }
 
 function drawEverything(){
@@ -520,19 +671,94 @@ function drawEverything(){
   drawStrokes();
 }
 
-// 13. COORDENADAS
+// 14. COORDENADAS
 
 function getPoint(event){
 
   const rect = drawingCanvas.getBoundingClientRect();
 
+  const screenX = event.clientX-rect.left;
+  const screenY = event.clientY-rect.top;
+
+  const worldX = (screenX-offsetX)/zoom;
+  const worldY = (screenY-offsetY)/zoom;
+
   return {
-    x: Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width)),
-    y: Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height))
+    x: Math.max(0,Math.min(1,worldX/board.clientWidth)),
+    y: Math.max(0,Math.min(1,worldY/board.clientHeight))
   };
 }
 
-// 14. DIBUJAR CON DEDO O RATÓN
+// 15. SELECCIONAR HERRAMIENTA
+
+function selectTool(tool){
+
+  activeTool = tool;
+  erasing = tool === "eraser";
+
+  editorBtn.classList.toggle("active",tool === "editor");
+  penBtn.classList.toggle("active",tool === "pen");
+  eraserBtn.classList.toggle("active",tool === "eraser");
+
+  board.classList.toggle("drawing-mode",tool !== "editor");
+  board.classList.remove("panning");
+}
+
+editorBtn.onclick = () => {
+  selectTool(activeTool === "editor" ? "editor" : "editor");
+};
+
+penBtn.onclick = () => {
+  selectTool(activeTool === "pen" ? "editor" : "pen");
+};
+
+eraserBtn.onclick = () => {
+  selectTool(activeTool === "eraser" ? "editor" : "eraser");
+};
+
+// 16. ZOOM
+
+function updateZoomText(){
+  zoomValue.textContent = Math.round(zoom*100)+"%";
+}
+
+function changeZoom(newZoom){
+
+  const oldZoom = zoom;
+
+  newZoom = Math.max(0.5,Math.min(3,newZoom));
+
+  const centerX = board.clientWidth/2;
+  const centerY = board.clientHeight/2;
+
+  offsetX = centerX-(centerX-offsetX)*(newZoom/oldZoom);
+  offsetY = centerY-(centerY-offsetY)*(newZoom/oldZoom);
+
+  zoom = newZoom;
+
+  updateZoomText();
+  drawEverything();
+}
+
+document.getElementById("zoomInBtn").onclick = () => {
+  changeZoom(zoom+0.25);
+};
+
+document.getElementById("zoomOutBtn").onclick = () => {
+  changeZoom(zoom-0.25);
+};
+
+document.getElementById("zoomResetBtn").onclick = () => {
+
+  zoom = 1;
+  offsetX = 0;
+  offsetY = 0;
+
+  updateZoomText();
+  drawEverything();
+};
+
+// 17. DIBUJAR O MOVER LIENZO
 
 drawingCanvas.addEventListener("pointerdown",async event => {
 
@@ -540,13 +766,31 @@ drawingCanvas.addEventListener("pointerdown",async event => {
 
   event.preventDefault();
 
-  drawing = true;
   drawingCanvas.setPointerCapture(event.pointerId);
+
+  if(activeTool === "editor"){
+
+    panning = true;
+
+    panStartX = event.clientX;
+    panStartY = event.clientY;
+
+    panOriginalX = offsetX;
+    panOriginalY = offsetY;
+
+    board.classList.add("panning");
+
+    return;
+  }
+
+  drawing = true;
 
   currentStroke = {
     color: document.getElementById("color").value,
     width: Number(document.getElementById("size").value),
     eraser: erasing,
+    createdAt: Date.now(),
+    undone: false,
     points: [getPoint(event)]
   };
 
@@ -569,6 +813,18 @@ drawingCanvas.addEventListener("pointerdown",async event => {
 });
 
 drawingCanvas.addEventListener("pointermove",async event => {
+
+  if(panning){
+
+    event.preventDefault();
+
+    offsetX = panOriginalX+(event.clientX-panStartX);
+    offsetY = panOriginalY+(event.clientY-panStartY);
+
+    drawEverything();
+
+    return;
+  }
 
   if(!drawing || !currentStroke || !currentRoom) return;
 
@@ -595,7 +851,17 @@ drawingCanvas.addEventListener("pointermove",async event => {
   }
 });
 
-async function finishStroke(){
+// 18. TERMINAR MOVIMIENTO O TRAZO
+
+async function finishPointer(){
+
+  if(panning){
+
+    panning = false;
+    board.classList.remove("panning");
+
+    return;
+  }
 
   if(!drawing || !currentStroke || !currentRoom) return;
 
@@ -615,31 +881,99 @@ async function finishStroke(){
 
   currentStroke = null;
   strokeId = null;
+
+  updateHistoryButtons();
 }
 
-drawingCanvas.addEventListener("pointerup",finishStroke);
-drawingCanvas.addEventListener("pointercancel",finishStroke);
-drawingCanvas.addEventListener("lostpointercapture",finishStroke);
+drawingCanvas.addEventListener("pointerup",finishPointer);
+drawingCanvas.addEventListener("pointercancel",finishPointer);
+drawingCanvas.addEventListener("lostpointercapture",finishPointer);
 
-// 15. LÁPIZ Y BORRADOR
+// 19. DESHACER Y REHACER COMPARTIDOS
 
-document.getElementById("eraserBtn").onclick = () => {
+function getOrderedStrokes(){
 
-  erasing = true;
+  const strokes = roomData.strokes || {};
 
-  document.getElementById("eraserBtn").style.background="#a83d63";
-  document.getElementById("penBtn").style.background="#49365f";
+  return Object.entries(strokes).sort((a,b)=>{
+
+    const timeA = Number(a[1].createdAt) || 0;
+    const timeB = Number(b[1].createdAt) || 0;
+
+    return timeA-timeB;
+  });
+}
+
+function updateHistoryButtons(){
+
+  const ordered = getOrderedStrokes();
+
+  const canUndo = ordered.some(([id,stroke])=>!stroke.undone);
+  const canRedo = ordered.some(([id,stroke])=>stroke.undone);
+
+  undoBtn.disabled = !canUndo;
+  redoBtn.disabled = !canRedo;
+}
+
+undoBtn.onclick = async () => {
+
+  if(!currentRoom) return;
+
+  try {
+
+    const snapshot = await get(ref(db,"rooms/"+currentRoom+"/strokes"));
+    const strokes = snapshot.val() || {};
+
+    const ordered = Object.entries(strokes).sort((a,b)=>{
+      return (Number(a[1].createdAt)||0)-(Number(b[1].createdAt)||0);
+    });
+
+    const lastStroke = ordered.reverse().find(([id,stroke])=>!stroke.undone);
+
+    if(!lastStroke) return;
+
+    const [id] = lastStroke;
+
+    await update(
+      ref(db,"rooms/"+currentRoom+"/strokes/"+id),
+      {undone:true}
+    );
+
+  } catch(error) {
+    alert("No se pudo deshacer: "+error.message);
+  }
 };
 
-document.getElementById("penBtn").onclick = () => {
+redoBtn.onclick = async () => {
 
-  erasing = false;
+  if(!currentRoom) return;
 
-  document.getElementById("penBtn").style.background="#9b62d5";
-  document.getElementById("eraserBtn").style.background="#49365f";
+  try {
+
+    const snapshot = await get(ref(db,"rooms/"+currentRoom+"/strokes"));
+    const strokes = snapshot.val() || {};
+
+    const ordered = Object.entries(strokes).sort((a,b)=>{
+      return (Number(a[1].createdAt)||0)-(Number(b[1].createdAt)||0);
+    });
+
+    const lastUndone = ordered.reverse().find(([id,stroke])=>stroke.undone);
+
+    if(!lastUndone) return;
+
+    const [id] = lastUndone;
+
+    await update(
+      ref(db,"rooms/"+currentRoom+"/strokes/"+id),
+      {undone:false}
+    );
+
+  } catch(error) {
+    alert("No se pudo rehacer: "+error.message);
+  }
 };
 
-// 16. COMPRIMIR IMAGEN
+// 20. COMPRIMIR IMAGEN
 
 async function compressImage(file){
 
@@ -674,7 +1008,7 @@ async function compressImage(file){
   }
 }
 
-// 17. SUBIR IMAGEN
+// 21. SUBIR IMAGEN
 
 document.getElementById("imageInput").onchange = async event => {
 
@@ -714,7 +1048,7 @@ document.getElementById("imageInput").onchange = async event => {
   event.target.value = "";
 };
 
-// 18. TRANSPARENCIA
+// 22. TRANSPARENCIA
 
 document.getElementById("opacity").oninput = async event => {
 
@@ -737,7 +1071,7 @@ document.getElementById("opacity").oninput = async event => {
   }
 };
 
-// 19. QUITAR IMAGEN
+// 23. QUITAR IMAGEN
 
 document.getElementById("removeImageBtn").onclick = async () => {
 
@@ -752,7 +1086,7 @@ document.getElementById("removeImageBtn").onclick = async () => {
   }
 };
 
-// 20. LIMPIAR DIBUJOS
+// 24. LIMPIAR DIBUJOS
 
 document.getElementById("clearBtn").onclick = async () => {
 
@@ -764,7 +1098,7 @@ document.getElementById("clearBtn").onclick = async () => {
   }
 };
 
-// 21. GUARDAR DIBUJO
+// 25. GUARDAR DIBUJO
 
 document.getElementById("saveBtn").onclick = () => {
 
@@ -790,6 +1124,7 @@ document.getElementById("saveBtn").onclick = () => {
 
   link.download = "GEIMSTAR-DRAW.png";
   link.href = output.toDataURL("image/png");
+
   link.click();
 };
 

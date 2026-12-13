@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEIMSTAR RASCA Y DESCUBRE ⭐</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(circle at top,#38205c,#100b1b 70%);
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ padding:22px 14px;
+ overflow-x:hidden;
+}
+
+h1{
+ color:#e6c6ff;
+ font-size:27px;
+ margin:15px 0 8px;
+}
+
+.sub{
+ color:#c8b6d9;
+ font-size:14px;
+}
+
+.game{
+ max-width:480px;
+ margin:28px auto;
+}
+
+.area{
+ position:relative;
+ width:100%;
+ min-height:230px;
+ border:2px solid #a66bdb;
+ border-radius:20px;
+ overflow:hidden;
+ background:#241832;
+ box-shadow:0 0 25px #a44cff55;
+ touch-action:none;
+}
+
+canvas{
+ display:block;
+ width:100%;
+ height:auto;
+ cursor:crosshair;
+ transition:opacity 2s;
+}
+
+.placeholder{
+ padding:80px 15px;
+ color:#cdb8df;
+}
+
+.reveal{
+ position:absolute;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:22px;
+ opacity:0;
+ pointer-events:none;
+ transition:opacity 1.5s;
+ background:#160d22a8;
+}
+
+.reveal.show{
+ opacity:1;
+}
+
+.reveal h2{
+ color:#ffe0a6;
+ font-size:27px;
+ text-shadow:0 2px 15px #000;
+}
+
+.reveal p{
+ font-size:19px;
+ line-height:1.5;
+ font-weight:bold;
+ text-shadow:0 2px 8px #000;
+}
+
+button{
+ border:0;
+ border-radius:12px;
+ padding:12px 19px;
+ background:#a65ce0;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:7px;
+}
+
+.adminButton{
+ position:fixed;
+ right:12px;
+ bottom:12px;
+ background:#30213d;
+ opacity:.7;
+ font-size:12px;
+}
+
+.panel{
+ display:none;
+ max-width:480px;
+ margin:20px auto;
+ padding:20px;
+ background:#21152f;
+ border:1px solid #a66bdb;
+ border-radius:18px;
+ text-align:left;
+}
+
+.panel h2{text-align:center}
+
+.panel label{
+ display:block;
+ margin-top:14px;
+ color:#e5d0fa;
+}
+
+.panel input,.panel textarea{
+ width:100%;
+ padding:11px;
+ margin-top:6px;
+ border-radius:9px;
+ border:1px solid #76538e;
+ background:#120d1b;
+ color:white;
+}
+
+.panel textarea{
+ min-height:85px;
+ resize:vertical;
+}
+
+#milk{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:10;
+ display:none;
+}
+
+.drop{
+ position:absolute;
+ top:-30px;
+ width:13px;
+ height:19px;
+ background:#fffdf5;
+ border-radius:60% 40% 60% 40%;
+ box-shadow:0 0 8px #ffffff99;
+ animation:fall linear forwards;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+
+footer{
+ color:#927da7;
+ font-size:11px;
+ margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>GEIMSTAR RASCA Y DESCUBRE ⭐</h1>
+<p class="sub">Frota la imagen y descubre tu sorpresa 💜</p>
+
+<div class="game">
+ <div class="area" id="area">
+  <div class="placeholder" id="placeholder">
+   <h2>🎁</h2>
+   <p>La sorpresa está esperando...</p>
+  </div>
+
+  <canvas id="canvas" hidden></canvas>
+
+  <div class="reveal" id="reveal">
+   <h2>¡SORPRESA! 💛</h2>
+   <p id="phrase"></p>
+   <p id="message"></p>
+  </div>
+ </div>
+
+ <p id="instruction" class="sub">
+  Frota toda la imagen para descubrir el regalo.
+ </p>
+ <button onclick="location.reload()">Volver a intentar ↻</button>
+</div>
+
+<div id="milk"></div>
+
+<button class="adminButton" onclick="openAdmin()">
+ ⚙️ Admin
+</button>
+
+<div class="panel" id="panel">
+ <h2>⭐ PANEL GEIMSTAR</h2>
+ <p style="font-size:13px;color:#c8b6d9">
+ Configura la sorpresa que verá tu invitada.
+ </p>
+
+ <label>Imagen de la sorpresa</label>
+ <input type="file" id="imageInput" accept="image/*">
+
+ <label>Refrán o dedicatoria</label>
+ <textarea id="phraseInput"
+ placeholder="Escribe aquí tu refrán..."></textarea>
+
+ <label>Mensaje final</label>
+ <textarea id="messageInput"
+ placeholder="Un mensaje adicional..."></textarea>
+
+ <button onclick="publishPage()" style="width:100%">
+ 💾 Generar página para publicar
+ </button>
+
+ <p style="font-size:12px;color:#c8b6d9">
+ Al generar la página se descargará un nuevo index.html
+ con tu imagen y tus mensajes incluidos.
+ </p>
+</div>
+
+<script id="config-data" type="application/json">
+{"image":"","phrase":"Al pan, pan y al vino, vino. ¿Qué te parece si tomamos el mismo camino para tener un amor tan divino?","message":"Te quiero mucho. 💛"}
+</script>
+
+<script>
+const CONFIG=JSON.parse(
+ document.getElementById("config-data").textContent
+);
+
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+const area=document.getElementById("area");
+const placeholder=document.getElementById("placeholder");
+const reveal=document.getElementById("reveal");
+
+let drawing=false;
+let finished=false;
+let imageReady=false;
+
+function loadImage(src){
+ if(!src)return;
+
+ const img=new Image();
+
+ img.onload=()=>{
+  const scale=Math.min(1,900/img.width,900/img.height);
+
+  canvas.width=Math.round(img.width*scale);
+  canvas.height=Math.round(img.height*scale);
+
+  ctx.globalCompositeOperation="source-over";
+  ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+  canvas.hidden=false;
+  placeholder.style.display="none";
+  imageReady=true;
+ };
+
+ img.src=src;
+}
+
+loadImage(CONFIG.image);
+
+function scratch(e){
+ if(!drawing||finished)return;
+
+ const rect=canvas.getBoundingClientRect();
+
+ const x=(e.clientX-rect.left)*canvas.width/rect.width;
+ const y=(e.clientY-rect.top)*canvas.height/rect.height;
+
+ ctx.globalCompositeOperation="destination-out";
+ ctx.beginPath();
+ ctx.arc(x,y,35,0,Math.PI*2);
+ ctx.fill();
+}
+
+canvas.addEventListener("pointerdown",e=>{
+ if(!imageReady||finished)return;
+ drawing=true;
+ canvas.setPointerCapture(e.pointerId);
+ scratch(e);
+});
+
+canvas.addEventListener("pointermove",scratch);
+
+canvas.addEventListener("pointerup",()=>{
+ if(!drawing)return;
+ drawing=false;
+ checkProgress();
+});
+
+canvas.addEventListener("pointercancel",()=>{
+ drawing=false;
+});
+
+function checkProgress(){
+ const pixels=ctx.getImageData(
+  0,0,canvas.width,canvas.height
+ ).data;
+
+ let erased=0;
+ const total=pixels.length/4;
+
+ for(let i=3;i<pixels.length;i+=4){
+  if(pixels[i]<30)erased++;
+ }
+
+ const progress=erased/total;
+
+ if(progress>=0.65){
+  finishGame();
+ }
+}
+
+function finishGame(){
+ if(finished)return;
+ finished=true;
+
+ document.getElementById("instruction").textContent=
+ "¡Descubriste tu sorpresa! 💛";
+
+ canvas.style.opacity="0.18";
+
+ document.getElementById("phrase").textContent=
+ CONFIG.phrase;
+
+ document.getElementById("message").textContent=
+ CONFIG.message;
+
+ setTimeout(()=>{
+  reveal.classList.add("show");
+ },500);
+
+ startMilk();
+}
+
+function startMilk(){
+ const container=document.getElementById("milk");
+ container.style.display="block";
+
+ for(let i=0;i<45;i++){
+  const drop=document.createElement("div");
+  drop.className="drop";
+
+  drop.style.left=Math.random()*100+"%";
+  drop.style.animationDuration=
+   (2+Math.random()*3)+"s";
+  drop.style.animationDelay=
+   (Math.random()*2)+"s";
+
+  container.appendChild(drop);
+ }
+
+ setTimeout(()=>{
+  container.style.display="none";
+  container.innerHTML="";
+ },6500);
+}
+
+function openAdmin(){
+ const password=prompt("Contraseña de GEIMSTAR:");
+
+ if(password!=="GEIMSTAR23"){
+  alert("Contraseña incorrecta.");
+  return;
+ }
+
+ document.getElementById("panel").style.display="block";
+ document.getElementById("phraseInput").value=CONFIG.phrase;
+ document.getElementById("messageInput").value=CONFIG.message;
+
+ document.getElementById("panel").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+document.getElementById("imageInput").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+  CONFIG.image=reader.result;
+  alert("Imagen cargada. Recuerda generar la página para publicarla.");
+ };
+
+ reader.readAsDataURL(file);
+});
+
+function publishPage(){
+ if(!CONFIG.image){
+  alert("Primero selecciona una imagen.");
+  return;
+ }
+
+ CONFIG.phrase=
+  document.getElementById("phraseInput").value;
+
+ CONFIG.message=
+  document.getElementById("messageInput").value;
+
+ const clone=document.documentElement.cloneNode(true);
+
+ const configTag=clone.querySelector("#config-data");
+
+ configTag.textContent=JSON.stringify(CONFIG)
+  .replace(/</g,"\\u003c");
+
+ const html="<!DOCTYPE html>\n"+clone.outerHTML;
+
+ const blob=new Blob([html],{type:"text/html"});
+ const url=URL.createObjectURL(blob);
+
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="index.html";
+ a.click();
+
+ URL.revokeObjectURL(url);
+
+ alert("¡Página generada! Súbela a GitHub Pages para publicar los cambios.");
+}
+</script>
+
+<footer>GEIMSTAR ARCADE ⭐</footer>
+
+</body>
+</html>

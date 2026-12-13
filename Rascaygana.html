@@ -110,6 +110,7 @@ button{
  background:#30213d;
  opacity:.7;
  font-size:12px;
+ z-index:20;
 }
 
 .panel{
@@ -181,10 +182,12 @@ footer{
 <body>
 
 <h1>GEIMSTAR RASCA Y DESCUBRE ⭐</h1>
-<p class="sub">Frota la imagen y descubre tu sorpresa 💜</p>
+<p class="sub">Una sorpresa te espera... 💜</p>
 
 <div class="game">
+
  <div class="area" id="area">
+
   <div class="placeholder" id="placeholder">
    <h2>🎁</h2>
    <p>La sorpresa está esperando...</p>
@@ -197,12 +200,17 @@ footer{
    <p id="phrase"></p>
    <p id="message"></p>
   </div>
+
  </div>
 
  <p id="instruction" class="sub">
-  Frota toda la imagen para descubrir el regalo.
+  FROTA, FROTA... ¡NO TE DETENGAS! 👀
  </p>
- <button onclick="location.reload()">Volver a intentar ↻</button>
+
+ <button onclick="location.reload()">
+  Volver a intentar ↻
+ </button>
+
 </div>
 
 <div id="milk"></div>
@@ -212,9 +220,11 @@ footer{
 </button>
 
 <div class="panel" id="panel">
+
  <h2>⭐ PANEL GEIMSTAR</h2>
+
  <p style="font-size:13px;color:#c8b6d9">
- Configura la sorpresa que verá tu invitada.
+ Configura tu sorpresa.
  </p>
 
  <label>Imagen de la sorpresa</label>
@@ -229,13 +239,14 @@ footer{
  placeholder="Un mensaje adicional..."></textarea>
 
  <button onclick="publishPage()" style="width:100%">
- 💾 Generar página para publicar
+ 💾 Guardar y generar página
  </button>
 
  <p style="font-size:12px;color:#c8b6d9">
- Al generar la página se descargará un nuevo index.html
- con tu imagen y tus mensajes incluidos.
+ Se descargará un archivo Rascaygana.html
+ listo para subir a GitHub.
  </p>
+
 </div>
 
 <script id="config-data" type="application/json">
@@ -243,13 +254,14 @@ footer{
 </script>
 
 <script>
+
 const CONFIG=JSON.parse(
  document.getElementById("config-data").textContent
 );
 
 const canvas=document.getElementById("canvas");
 const ctx=canvas.getContext("2d");
-const area=document.getElementById("area");
+
 const placeholder=document.getElementById("placeholder");
 const reveal=document.getElementById("reveal");
 
@@ -263,22 +275,39 @@ let lastY=null;
 
 const REQUIRED_DISTANCE=4500;
 
+
+// CARGAR IMAGEN
+
 function loadImage(src){
+
  if(!src)return;
 
  const img=new Image();
 
  img.onload=()=>{
-  const scale=Math.min(1,900/img.width,900/img.height);
+
+  const scale=Math.min(
+   1,
+   900/img.width,
+   900/img.height
+  );
 
   canvas.width=Math.round(img.width*scale);
   canvas.height=Math.round(img.height*scale);
 
   ctx.globalCompositeOperation="source-over";
-  ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+  ctx.drawImage(
+   img,
+   0,
+   0,
+   canvas.width,
+   canvas.height
+  );
 
   canvas.hidden=false;
   placeholder.style.display="none";
+
   imageReady=true;
  };
 
@@ -287,17 +316,24 @@ function loadImage(src){
 
 loadImage(CONFIG.image);
 
+
+// FROTAR SIN BORRAR LA IMAGEN
+
 canvas.addEventListener("pointerdown",e=>{
+
  if(!imageReady||finished)return;
 
  drawing=true;
+
  lastX=e.clientX;
  lastY=e.clientY;
 
  canvas.setPointerCapture(e.pointerId);
+
 });
 
 canvas.addEventListener("pointermove",e=>{
+
  if(!drawing||finished)return;
 
  const dx=e.clientX-lastX;
@@ -308,39 +344,51 @@ canvas.addEventListener("pointermove",e=>{
  lastX=e.clientX;
  lastY=e.clientY;
 
- // No se borra ni se modifica la imagen.
- // Solo se cuenta cuánto ha frotado.
+ // La imagen no se modifica.
+ // Solo contamos cuánto ha frotado.
 
  if(rubbedDistance>=REQUIRED_DISTANCE){
   finishGame();
  }
+
 });
 
 function stopRubbing(){
+
  drawing=false;
  lastX=null;
  lastY=null;
+
 }
 
 canvas.addEventListener("pointerup",stopRubbing);
 canvas.addEventListener("pointercancel",stopRubbing);
 
+
+// TERMINAR EL JUEGO
+
 function finishGame(){
+
  if(finished)return;
+
  finished=true;
  drawing=false;
 
  document.getElementById("instruction").textContent=
  "¡LO CONSEGUISTE! ⭐";
 
- // ¡PUM! Desaparece la imagen.
- canvas.style.opacity="0";
+ // La imagen se desvanece un poco.
+
+ canvas.style.opacity="0.15";
 
  // Comienza la lluvia de leche.
+
  startMilk();
 
- // Después aparece el refrán.
+ // Aparece el refrán.
+
  setTimeout(()=>{
+
   document.getElementById("phrase").textContent=
    CONFIG.phrase;
 
@@ -348,71 +396,123 @@ function finishGame(){
    CONFIG.message;
 
   reveal.classList.add("show");
+
  },1800);
+
 }
 
 
- startMilk();
-}
+// LLUVIA DE GOTITAS
 
 function startMilk(){
+
  const container=document.getElementById("milk");
+
  container.style.display="block";
 
- for(let i=0;i<45;i++){
+ for(let i=0;i<65;i++){
+
   const drop=document.createElement("div");
+
   drop.className="drop";
 
   drop.style.left=Math.random()*100+"%";
+
   drop.style.animationDuration=
    (2+Math.random()*3)+"s";
+
   drop.style.animationDelay=
    (Math.random()*2)+"s";
 
   container.appendChild(drop);
+
  }
 
  setTimeout(()=>{
+
   container.style.display="none";
   container.innerHTML="";
+
  },6500);
+
 }
 
+
+// ADMINISTRADOR
+
 function openAdmin(){
- const password=prompt("Contraseña de GEIMSTAR:");
+
+ const password=prompt(
+  "Contraseña de GEIMSTAR:"
+ );
 
  if(password!=="GEIMSTAR23"){
+
   alert("Contraseña incorrecta.");
+
   return;
+
  }
 
  document.getElementById("panel").style.display="block";
- document.getElementById("phraseInput").value=CONFIG.phrase;
- document.getElementById("messageInput").value=CONFIG.message;
+
+ document.getElementById("phraseInput").value=
+  CONFIG.phrase;
+
+ document.getElementById("messageInput").value=
+  CONFIG.message;
 
  document.getElementById("panel").scrollIntoView({
   behavior:"smooth"
  });
+
 }
 
-document.getElementById("imageInput").addEventListener("change",e=>{
+
+// SUBIR IMAGEN
+
+document.getElementById("imageInput")
+.addEventListener("change",e=>{
+
  const file=e.target.files[0];
+
  if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+
+  alert("Selecciona una imagen válida.");
+
+  return;
+
+ }
 
  const reader=new FileReader();
 
  reader.onload=()=>{
+
   CONFIG.image=reader.result;
-  alert("Imagen cargada. Recuerda generar la página para publicarla.");
+
+  alert(
+   "¡Imagen cargada! Ahora guarda y genera tu página."
+  );
+
  };
 
  reader.readAsDataURL(file);
+
 });
 
+
+// GENERAR ARCHIVO PARA GITHUB
+
 function publishPage(){
+
  if(!CONFIG.image){
+
   alert("Primero selecciona una imagen.");
+
   return;
+
  }
 
  CONFIG.phrase=
@@ -420,6 +520,14 @@ function publishPage(){
 
  CONFIG.message=
   document.getElementById("messageInput").value;
+
+ if(!CONFIG.phrase.trim()){
+
+  alert("Escribe un refrán o dedicatoria.");
+
+  return;
+
+ }
 
  const clone=document.documentElement.cloneNode(true);
 
@@ -430,18 +538,32 @@ function publishPage(){
 
  const html="<!DOCTYPE html>\n"+clone.outerHTML;
 
- const blob=new Blob([html],{type:"text/html"});
+ const blob=new Blob(
+  [html],
+  {type:"text/html"}
+ );
+
  const url=URL.createObjectURL(blob);
 
  const a=document.createElement("a");
+
  a.href=url;
- a.download="index.html";
+ a.download="Rascaygana.html";
+
+ document.body.appendChild(a);
  a.click();
+ a.remove();
 
- URL.revokeObjectURL(url);
+ setTimeout(()=>{
+  URL.revokeObjectURL(url);
+ },3000);
 
- alert("¡Página generada! Súbela a GitHub Pages para publicar los cambios.");
+ alert(
+  "¡Página generada! Sube el archivo Rascaygana.html a tu repositorio de GitHub y reemplaza el anterior."
+ );
+
 }
+
 </script>
 
 <footer>GEIMSTAR ARCADE ⭐</footer>

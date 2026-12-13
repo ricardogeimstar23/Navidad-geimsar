@@ -257,6 +257,12 @@ let drawing=false;
 let finished=false;
 let imageReady=false;
 
+let rubbedDistance=0;
+let lastX=null;
+let lastY=null;
+
+const REQUIRED_DISTANCE=4500;
+
 function loadImage(src){
  if(!src)return;
 
@@ -281,76 +287,70 @@ function loadImage(src){
 
 loadImage(CONFIG.image);
 
-function scratch(e){
- if(!drawing||finished)return;
-
- const rect=canvas.getBoundingClientRect();
-
- const x=(e.clientX-rect.left)*canvas.width/rect.width;
- const y=(e.clientY-rect.top)*canvas.height/rect.height;
-
- ctx.globalCompositeOperation="destination-out";
- ctx.beginPath();
- ctx.arc(x,y,35,0,Math.PI*2);
- ctx.fill();
-}
-
 canvas.addEventListener("pointerdown",e=>{
  if(!imageReady||finished)return;
+
  drawing=true;
+ lastX=e.clientX;
+ lastY=e.clientY;
+
  canvas.setPointerCapture(e.pointerId);
- scratch(e);
 });
 
-canvas.addEventListener("pointermove",scratch);
+canvas.addEventListener("pointermove",e=>{
+ if(!drawing||finished)return;
 
-canvas.addEventListener("pointerup",()=>{
- if(!drawing)return;
- drawing=false;
- checkProgress();
-});
+ const dx=e.clientX-lastX;
+ const dy=e.clientY-lastY;
 
-canvas.addEventListener("pointercancel",()=>{
- drawing=false;
-});
+ rubbedDistance+=Math.sqrt(dx*dx+dy*dy);
 
-function checkProgress(){
- const pixels=ctx.getImageData(
-  0,0,canvas.width,canvas.height
- ).data;
+ lastX=e.clientX;
+ lastY=e.clientY;
 
- let erased=0;
- const total=pixels.length/4;
+ // No se borra ni se modifica la imagen.
+ // Solo se cuenta cuánto ha frotado.
 
- for(let i=3;i<pixels.length;i+=4){
-  if(pixels[i]<30)erased++;
- }
-
- const progress=erased/total;
-
- if(progress>=0.65){
+ if(rubbedDistance>=REQUIRED_DISTANCE){
   finishGame();
  }
+});
+
+function stopRubbing(){
+ drawing=false;
+ lastX=null;
+ lastY=null;
 }
+
+canvas.addEventListener("pointerup",stopRubbing);
+canvas.addEventListener("pointercancel",stopRubbing);
 
 function finishGame(){
  if(finished)return;
  finished=true;
+ drawing=false;
 
  document.getElementById("instruction").textContent=
- "¡Descubriste tu sorpresa! 💛";
+ "¡LO CONSEGUISTE! ⭐";
 
- canvas.style.opacity="0.18";
+ // ¡PUM! Desaparece la imagen.
+ canvas.style.opacity="0";
 
- document.getElementById("phrase").textContent=
- CONFIG.phrase;
+ // Comienza la lluvia de leche.
+ startMilk();
 
- document.getElementById("message").textContent=
- CONFIG.message;
-
+ // Después aparece el refrán.
  setTimeout(()=>{
+  document.getElementById("phrase").textContent=
+   CONFIG.phrase;
+
+  document.getElementById("message").textContent=
+   CONFIG.message;
+
   reveal.classList.add("show");
- },500);
+ },1800);
+}
+
 
  startMilk();
 }

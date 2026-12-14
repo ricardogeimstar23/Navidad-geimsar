@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una flor para otla flo 🌼</title>
+
+<style>
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(circle at center,#282116,#080808 75%);
+ color:white;
+ font-family:Georgia,serif;
+ text-align:center;
+ overflow-x:hidden;
+}
+
+header{
+ padding:35px 15px 10px;
+}
+
+h1{
+ color:#ffda55;
+ font-size:clamp(27px,8vw,36px);
+ text-shadow:0 0 18px #ffc40066;
+ margin-bottom:12px;
+}
+
+.subtitle{
+ color:#eee0b5;
+ font-size:15px;
+ line-height:1.7;
+ max-width:340px;
+ margin:auto;
+}
+
+.stage{
+ position:relative;
+ width:min(94vw,430px);
+ aspect-ratio:2/3;
+ margin:10px auto 0;
+ overflow:visible;
+}
+
+#flower{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ display:block;
+}
+
+/* ZONAS DE LOS 5 PÉTALOS */
+
+.petal{
+ position:absolute;
+ border:0;
+ background:transparent;
+ border-radius:50%;
+ cursor:pointer;
+ z-index:4;
+ padding:0;
+ -webkit-tap-highlight-color:transparent;
+}
+
+/* Pétalo superior */
+.p1{
+ left:36%;
+ top:15%;
+ width:30%;
+ height:18%;
+}
+
+/* Pétalo izquierdo */
+.p2{
+ left:10%;
+ top:27%;
+ width:32%;
+ height:21%;
+}
+
+/* Pétalo derecho */
+.p3{
+ left:65%;
+ top:29%;
+ width:31%;
+ height:21%;
+}
+
+/* Pétalo inferior izquierdo */
+.p4{
+ left:19%;
+ top:49%;
+ width:34%;
+ height:20%;
+}
+
+/* Pétalo inferior derecho */
+.p5{
+ left:55%;
+ top:54%;
+ width:34%;
+ height:19%;
+}
+
+/* CENTRO DE LA FLOR */
+
+.center{
+ position:absolute;
+ left:39%;
+ top:40%;
+ width:23%;
+ height:20%;
+ border:0;
+ border-radius:50%;
+ background:transparent;
+ z-index:6;
+ cursor:pointer;
+ padding:0;
+ -webkit-tap-highlight-color:transparent;
+}
+
+/* PÉTALO QUE CAE */
+
+.falling{
+ position:fixed;
+ z-index:100;
+ width:55px;
+ height:75px;
+ background:linear-gradient(
+  120deg,
+  #fff6a1,
+  #ffdc38,
+  #e99a00
+ );
+ border-radius:100% 0 100% 0;
+ pointer-events:none;
+ animation:fall 1.5s ease-in forwards;
+}
+
+@keyframes fall{
+ 0%{
+  transform:translate(0,0) rotate(0deg) scale(1);
+  opacity:1;
+ }
+ 100%{
+  transform:translate(100px,85vh) rotate(650deg) scale(.5);
+  opacity:0;
+ }
+}
+
+/* CENTRO QUE CAE */
+
+.falling-center{
+ position:fixed;
+ z-index:100;
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ background:radial-gradient(circle,#fff5a0,#ffca19,#e98c00);
+ pointer-events:none;
+ animation:fallCenter 1.6s ease-in forwards;
+}
+
+@keyframes fallCenter{
+ 0%{
+  transform:translate(0,0) scale(1);
+  opacity:1;
+ }
+ 100%{
+  transform:translate(-60px,85vh) rotate(360deg) scale(.3);
+  opacity:0;
+ }
+}
+
+/* OCULTAR ZONA TOCADA */
+
+.cover{
+ position:absolute;
+ z-index:3;
+ width:27%;
+ height:17%;
+ border-radius:50%;
+ background:#17130f;
+ opacity:.98;
+ transform:translate(-50%,-50%);
+ pointer-events:none;
+}
+
+.center-cover{
+ width:22%;
+ height:16%;
+ background:#17130f;
+}
+
+.counter{
+ color:#e8d8a5;
+ font-size:15px;
+ margin:0 auto 12px;
+}
+
+.message{
+ color:#ffdf75;
+ font-size:16px;
+ line-height:1.6;
+ min-height:45px;
+ padding:8px 18px;
+ max-width:350px;
+ margin:auto;
+}
+
+footer{
+ color:#aa9b78;
+ font-size:12px;
+ padding:25px 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>🌼 Una flor para ti 🌼</h1>
+
+ <div class="subtitle">
+  Toca cada pétalo y descubre lo que tengo para decirte.
+ </div>
+</header>
+
+<div class="stage" id="stage">
+
+ <img id="flower" src="" alt="Flor amarilla">
+
+ <!-- 5 PÉTALOS -->
+
+ <button class="petal p1"
+ aria-label="Pétalo superior"
+ onclick="removePetal(this,1)"></button>
+
+ <button class="petal p2"
+ aria-label="Pétalo izquierdo"
+ onclick="removePetal(this,2)"></button>
+
+ <button class="petal p3"
+ aria-label="Pétalo derecho"
+ onclick="removePetal(this,3)"></button>
+
+ <button class="petal p4"
+ aria-label="Pétalo inferior izquierdo"
+ onclick="removePetal(this,4)"></button>
+
+ <button class="petal p5"
+ aria-label="Pétalo inferior derecho"
+ onclick="removePetal(this,5)"></button>
+
+ <!-- CENTRO DE LA FLOR -->
+
+ <button class="center"
+ aria-label="Centro de la flor"
+ onclick="removePetal(this,6)"></button>
+
+</div>
+
+<div class="counter" id="counter">
+ 5 pétalos y un secreto en el centro 🌼
+</div>
+
+<div class="message" id="message">
+ Cada pétalo tiene algo que decirte. 💛
+</div>
+
+<audio id="voice" preload="none"></audio>
+
+<footer>
+ Hecho con cariño ⭐ GEIMSTAR © 2026
+</footer>
+
+<script>
+
+// ========================================
+// 🌼 PERSONALIZA AQUÍ TUS ENLACES
+// ========================================
+
+// ENLACE DE LA IMAGEN DE LA ROSA
+const FLOWER_IMAGE = "PEGA_AQUI_EL_LINK_DE_LA_IMAGEN";
+
+// TUS 6 AUDIOS, EN ORDEN
+const AUDIOS = [
+ "PEGA_AQUI_EL_LINK_AUDIO_1",
+ "PEGA_AQUI_EL_LINK_AUDIO_2",
+ "PEGA_AQUI_EL_LINK_AUDIO_3",
+ "PEGA_AQUI_EL_LINK_AUDIO_4",
+ "PEGA_AQUI_EL_LINK_AUDIO_5",
+ "PEGA_AQUI_EL_LINK_AUDIO_6"
+];
+
+// ========================================
+// NO NECESITAS CAMBIAR LO DE ABAJO
+// ========================================
+
+document.getElementById("flower").src=FLOWER_IMAGE;
+
+let removed=0;
+let centerOpened=false;
+
+const messages=[
+ "💛 Un mensajito para ti.",
+ "🌼 Una pequeña sorpresa.",
+ "✨ Tengo algo que decirte.",
+ "💌 Escucha esto.",
+ "❤️ Una última cosita antes del final.",
+ "🌟 ¡El secreto que guardaba el centro de mi flor!"
+];
+
+function removePetal(button,number){
+
+ if(button.dataset.removed==="yes")return;
+
+ button.dataset.removed="yes";
+ button.style.pointerEvents="none";
+
+ const stage=document.getElementById("stage");
+ const stageRect=stage.getBoundingClientRect();
+ const rect=button.getBoundingClientRect();
+
+ // Crear el pétalo que cae
+ const falling=document.createElement("div");
+
+ if(number===6){
+  falling.className="falling-center";
+ }else{
+  falling.className="falling";
+ }
+
+ falling.style.left=(rect.left+rect.width/2-30)+"px";
+ falling.style.top=(rect.top+rect.height/2-35)+"px";
+
+ document.body.appendChild(falling);
+
+ setTimeout(()=>{
+  falling.remove();
+ },1700);
+
+ // Oscurecer la zona que se tocó
+ const cover=document.createElement("div");
+
+ cover.className=number===6
+  ?"cover center-cover"
+  :"cover";
+
+ cover.style.left=
+ (rect.left+rect.width/2-stageRect.left)+"px";
+
+ cover.style.top=
+ (rect.top+rect.height/2-stageRect.top)+"px";
+
+ stage.appendChild(cover);
+
+ // Reproducir el audio correspondiente
+ const voice=document.getElementById("voice");
+
+ voice.pause();
+ voice.currentTime=0;
+
+ const audioLink=AUDIOS[number-1];
+
+ if(audioLink && !audioLink.startsWith("PEGA_AQUI")){
+  voice.src=audioLink;
+
+  voice.play().catch(()=>{
+   document.getElementById("message").textContent=
+   "No se pudo reproducir el audio. Revisa su enlace. 💛";
+  });
+ }
+
+ // Actualizar progreso
+ if(number===6){
+  centerOpened=true;
+ }else{
+  removed++;
+ }
+
+ const remaining=5-removed;
+
+ document.getElementById("counter").textContent=
+ centerOpened
+ ? "¡Has descubierto toda la flor! 🌼"
+ : remaining+" pétalos y un secreto en el centro 🌼";
+
+ document.getElementById("message").textContent=
+ messages[number-1];
+
+ if(centerOpened){
+  document.getElementById("message").textContent=
+  "¡Has descubierto el secreto de mi flor! ❤️";
+ }
+}
+
+</script>
+
+</body>
+</html>

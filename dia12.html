@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Una flor para otla flo 🌼</title>
+<title>Una flor para ti 🌼</title>
 
 <style>
 *{
@@ -43,106 +43,87 @@ h1{
 .stage{
  position:relative;
  width:min(94vw,430px);
- aspect-ratio:2/3;
- margin:10px auto 0;
+ aspect-ratio:1/1;
+ margin:20px auto 10px;
  overflow:visible;
 }
 
-#flower{
+/* IMÁGENES DE LA FLOR */
+
+.piece{
  position:absolute;
- inset:0;
- width:100%;
- height:100%;
- object-fit:contain;
  display:block;
-}
-
-/* ZONAS DE LOS 5 PÉTALOS */
-
-.petal{
- position:absolute;
- border:0;
- background:transparent;
- border-radius:50%;
+ object-fit:contain;
+ user-select:none;
+ -webkit-user-drag:none;
+ touch-action:manipulation;
  cursor:pointer;
- z-index:4;
- padding:0;
- -webkit-tap-highlight-color:transparent;
 }
 
-/* Pétalo superior */
-.p1{
- left:36%;
- top:15%;
- width:30%;
- height:18%;
-}
-
-/* Pétalo izquierdo */
-.p2{
- left:10%;
- top:27%;
- width:32%;
- height:21%;
-}
-
-/* Pétalo derecho */
-.p3{
- left:65%;
- top:29%;
- width:31%;
- height:21%;
-}
-
-/* Pétalo inferior izquierdo */
-.p4{
- left:19%;
- top:49%;
- width:34%;
- height:20%;
-}
-
-/* Pétalo inferior derecho */
-.p5{
- left:55%;
- top:54%;
- width:34%;
- height:19%;
-}
-
-/* CENTRO DE LA FLOR */
+/* CENTRO */
 
 .center{
- position:absolute;
- left:39%;
- top:40%;
- width:23%;
- height:20%;
- border:0;
- border-radius:50%;
- background:transparent;
- z-index:6;
- cursor:pointer;
- padding:0;
- -webkit-tap-highlight-color:transparent;
+ left:35%;
+ top:31%;
+ width:30%;
+ height:38%;
+ z-index:3;
 }
 
-/* PÉTALO QUE CAE */
+/* PETALOS: ORDEN SOLICITADO */
+
+/* Petalo3: arriba */
+.petal3{
+ left:35%;
+ top:2%;
+ width:30%;
+ height:48%;
+ z-index:2;
+}
+
+/* Petalo2: arriba izquierda */
+.petal2{
+ left:5%;
+ top:15%;
+ width:48%;
+ height:48%;
+ z-index:2;
+}
+
+/* Petalo4: arriba derecha */
+.petal4{
+ right:5%;
+ top:15%;
+ width:48%;
+ height:48%;
+ z-index:2;
+}
+
+/* Petalo1: abajo izquierda */
+.petal1{
+ left:8%;
+ top:43%;
+ width:48%;
+ height:48%;
+ z-index:4;
+}
+
+/* Petalo5: abajo derecha */
+.petal5{
+ right:8%;
+ top:43%;
+ width:48%;
+ height:48%;
+ z-index:4;
+}
+
+/* ANIMACIÓN DE CAÍDA */
 
 .falling{
- position:fixed;
- z-index:100;
- width:55px;
- height:75px;
- background:linear-gradient(
-  120deg,
-  #fff6a1,
-  #ffdc38,
-  #e99a00
- );
- border-radius:100% 0 100% 0;
- pointer-events:none;
- animation:fall 1.5s ease-in forwards;
+ position:fixed !important;
+ z-index:9999 !important;
+ pointer-events:none !important;
+ animation:fall 1.7s cubic-bezier(.35,.05,.8,.45) forwards;
 }
 
 @keyframes fall{
@@ -150,60 +131,37 @@ h1{
   transform:translate(0,0) rotate(0deg) scale(1);
   opacity:1;
  }
+ 25%{
+  transform:translate(-15px,15vh) rotate(80deg) scale(.98);
+ }
+ 60%{
+  transform:translate(45px,55vh) rotate(230deg) scale(.8);
+ }
  100%{
-  transform:translate(100px,85vh) rotate(650deg) scale(.5);
+  transform:translate(100px,110vh) rotate(500deg) scale(.55);
   opacity:0;
  }
 }
 
-/* CENTRO QUE CAE */
-
 .falling-center{
- position:fixed;
- z-index:100;
- width:65px;
- height:65px;
- border-radius:50%;
- background:radial-gradient(circle,#fff5a0,#ffca19,#e98c00);
- pointer-events:none;
- animation:fallCenter 1.6s ease-in forwards;
+ animation:fallCenter 1.8s ease-in forwards;
 }
 
 @keyframes fallCenter{
  0%{
-  transform:translate(0,0) scale(1);
+  transform:translate(0,0) rotate(0deg) scale(1);
   opacity:1;
  }
  100%{
-  transform:translate(-60px,85vh) rotate(360deg) scale(.3);
+  transform:translate(-45px,100vh) rotate(300deg) scale(.5);
   opacity:0;
  }
-}
-
-/* OCULTAR ZONA TOCADA */
-
-.cover{
- position:absolute;
- z-index:3;
- width:27%;
- height:17%;
- border-radius:50%;
- background:#17130f;
- opacity:.98;
- transform:translate(-50%,-50%);
- pointer-events:none;
-}
-
-.center-cover{
- width:22%;
- height:16%;
- background:#17130f;
 }
 
 .counter{
  color:#e8d8a5;
  font-size:15px;
- margin:0 auto 12px;
+ margin:10px auto;
 }
 
 .message{
@@ -229,7 +187,6 @@ footer{
 
 <header>
  <h1>🌼 Una flor para ti 🌼</h1>
-
  <div class="subtitle">
   Toca cada pétalo y descubre lo que tengo para decirte.
  </div>
@@ -237,35 +194,59 @@ footer{
 
 <div class="stage" id="stage">
 
- <img id="flower" src="" alt="Flor amarilla">
+ <!-- CENTRO -->
+ <img
+  src="Centro.png"
+  class="piece center"
+  id="center"
+  alt="Centro de la flor"
+  onclick="removePiece(this,6)"
+ >
 
- <!-- 5 PÉTALOS -->
+ <!-- PETALO 3: ARRIBA -->
+ <img
+  src="petalo3.jpg"
+  class="piece petal3"
+  id="petal3"
+  alt="Pétalo superior"
+  onclick="removePiece(this,3)"
+ >
 
- <button class="petal p1"
- aria-label="Pétalo superior"
- onclick="removePetal(this,1)"></button>
+ <!-- PETALO 2: ARRIBA IZQUIERDA -->
+ <img
+  src="petalo2.jpg"
+  class="piece petal2"
+  id="petal2"
+  alt="Pétalo superior izquierdo"
+  onclick="removePiece(this,2)"
+ >
 
- <button class="petal p2"
- aria-label="Pétalo izquierdo"
- onclick="removePetal(this,2)"></button>
+ <!-- PETALO 4: ARRIBA DERECHA -->
+ <img
+  src="petalo4.jpg"
+  class="piece petal4"
+  id="petal4"
+  alt="Pétalo superior derecho"
+  onclick="removePiece(this,4)"
+ >
 
- <button class="petal p3"
- aria-label="Pétalo derecho"
- onclick="removePetal(this,3)"></button>
+ <!-- PETALO 1: ABAJO IZQUIERDA -->
+ <img
+  src="petalo1.jpg"
+  class="piece petal1"
+  id="petal1"
+  alt="Pétalo inferior izquierdo"
+  onclick="removePiece(this,1)"
+ >
 
- <button class="petal p4"
- aria-label="Pétalo inferior izquierdo"
- onclick="removePetal(this,4)"></button>
-
- <button class="petal p5"
- aria-label="Pétalo inferior derecho"
- onclick="removePetal(this,5)"></button>
-
- <!-- CENTRO DE LA FLOR -->
-
- <button class="center"
- aria-label="Centro de la flor"
- onclick="removePetal(this,6)"></button>
+ <!-- PETALO 5: ABAJO DERECHA -->
+ <img
+  src="petalo5.jpg"
+  class="piece petal5"
+  id="petal5"
+  alt="Pétalo inferior derecho"
+  onclick="removePiece(this,5)"
+ >
 
 </div>
 
@@ -286,32 +267,26 @@ footer{
 <script>
 
 // ========================================
-// 🌼 PERSONALIZA AQUÍ TUS ENLACES
+// 🌼 PEGA AQUÍ LOS 6 ENLACES DE TUS AUDIOS
 // ========================================
 
-// ENLACE DE LA IMAGEN DE LA ROSA
-const FLOWER_IMAGE = "flor.webp";
-
-// TUS 6 AUDIOS, EN ORDEN
 const AUDIOS = [
- "PEGA_AQUI_EL_LINK_AUDIO_1",
- "PEGA_AQUI_EL_LINK_AUDIO_2",
- "PEGA_AQUI_EL_LINK_AUDIO_3",
- "PEGA_AQUI_EL_LINK_AUDIO_4",
- "PEGA_AQUI_EL_LINK_AUDIO_5",
- "PEGA_AQUI_EL_LINK_AUDIO_6"
+ "PEGA_AQUI_AUDIO_1",
+ "PEGA_AQUI_AUDIO_2",
+ "PEGA_AQUI_AUDIO_3",
+ "PEGA_AQUI_AUDIO_4",
+ "PEGA_AQUI_AUDIO_5",
+ "PEGA_AQUI_AUDIO_6"
 ];
 
 // ========================================
-// NO NECESITAS CAMBIAR LO DE ABAJO
+// CONFIGURACIÓN
 // ========================================
 
-document.getElementById("flower").src=FLOWER_IMAGE;
+let removed = 0;
+let centerOpened = false;
 
-let removed=0;
-let centerOpened=false;
-
-const messages=[
+const messages = [
  "💛 Un mensajito para ti.",
  "🌼 Una pequeña sorpresa.",
  "✨ Tengo algo que decirte.",
@@ -320,86 +295,79 @@ const messages=[
  "🌟 ¡El secreto que guardaba el centro de mi flor!"
 ];
 
-function removePetal(button,number){
+const voice = document.getElementById("voice");
 
- if(button.dataset.removed==="yes")return;
+// ========================================
+// DESPRENDER PIEZA
+// ========================================
 
- button.dataset.removed="yes";
- button.style.pointerEvents="none";
+function removePiece(piece,number){
 
- const stage=document.getElementById("stage");
- const stageRect=stage.getBoundingClientRect();
- const rect=button.getBoundingClientRect();
+ if(piece.dataset.removed === "yes") return;
 
- // Crear el pétalo que cae
- const falling=document.createElement("div");
-
- if(number===6){
-  falling.className="falling-center";
- }else{
-  falling.className="falling";
+ // El centro solo se puede tocar después
+ // de desprender los cinco pétalos.
+ if(number === 6 && removed < 5){
+  document.getElementById("message").textContent =
+  "Primero descubre los cinco pétalos. 🌼";
+  return;
  }
 
- falling.style.left=(rect.left+rect.width/2-30)+"px";
- falling.style.top=(rect.top+rect.height/2-35)+"px";
+ piece.dataset.removed = "yes";
 
- document.body.appendChild(falling);
+ // Guardar posición y tamaño antes de mover
+ const rect = piece.getBoundingClientRect();
 
- setTimeout(()=>{
-  falling.remove();
- },1700);
+ // Convertir la pieza a posición fija
+ piece.style.position = "fixed";
+ piece.style.left = rect.left + "px";
+ piece.style.top = rect.top + "px";
+ piece.style.width = rect.width + "px";
+ piece.style.height = rect.height + "px";
+ piece.style.margin = "0";
 
- // Oscurecer la zona que se tocó
- const cover=document.createElement("div");
+ piece.classList.add("falling");
 
- cover.className=number===6
-  ?"cover center-cover"
-  :"cover";
-
- cover.style.left=
- (rect.left+rect.width/2-stageRect.left)+"px";
-
- cover.style.top=
- (rect.top+rect.height/2-stageRect.top)+"px";
-
- stage.appendChild(cover);
-
- // Reproducir el audio correspondiente
- const voice=document.getElementById("voice");
-
- voice.pause();
- voice.currentTime=0;
-
- const audioLink=AUDIOS[number-1];
-
- if(audioLink && !audioLink.startsWith("PEGA_AQUI")){
-  voice.src=audioLink;
-
-  voice.play().catch(()=>{
-   document.getElementById("message").textContent=
-   "No se pudo reproducir el audio. Revisa su enlace. 💛";
-  });
- }
-
- // Actualizar progreso
- if(number===6){
-  centerOpened=true;
+ if(number === 6){
+  piece.classList.add("falling-center");
+  centerOpened = true;
  }else{
   removed++;
  }
 
- const remaining=5-removed;
+ // Reproducir audio correspondiente
+ const audioLink = AUDIOS[number-1];
 
- document.getElementById("counter").textContent=
+ voice.pause();
+ voice.currentTime = 0;
+
+ if(audioLink && !audioLink.startsWith("PEGA_AQUI")){
+  voice.src = audioLink;
+
+  voice.play().catch(()=>{
+   document.getElementById("message").textContent =
+   "No se pudo reproducir el audio. Revisa su enlace. 💛";
+  });
+ }
+
+ // Actualizar texto
+ const remaining = 5 - removed;
+
+ document.getElementById("counter").textContent =
  centerOpened
  ? "¡Has descubierto toda la flor! 🌼"
- : remaining+" pétalos y un secreto en el centro 🌼";
+ : remaining + " pétalos por descubrir 🌼";
 
- document.getElementById("message").textContent=
+ document.getElementById("message").textContent =
  messages[number-1];
 
+ // Eliminar la pieza cuando termine la caída
+ setTimeout(()=>{
+  piece.remove();
+ },1900);
+
  if(centerOpened){
-  document.getElementById("message").textContent=
+  document.getElementById("message").textContent =
   "¡Has descubierto el secreto de mi flor! ❤️";
  }
 }

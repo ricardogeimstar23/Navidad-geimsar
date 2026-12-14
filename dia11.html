@@ -242,13 +242,17 @@ let gameConfig=config;
 async function loadConfig(){
  try{
   const response=await fetch("config.json?time="+Date.now());
+
   if(response.ok){
    const data=await response.json();
    config=data;
+   gameConfig=config;
   }
+
  }catch(error){
-  console.log("Todavía no hay config.json");
+  console.log("Error cargando config.json:",error);
  }
+
  document.querySelector("header h1").textContent=config.name+" ⭐";
 }
 

@@ -553,6 +553,31 @@ if(day===10){
   window.location.href = "https://ricardogeimstar23.github.io/Navidad-geimsar/dia11.html";
   return;
  }
+ 
+if(day===13){
+  const media = document.createElement("div");
+  media.id = "giftMedia";
+  media.style.marginTop = "18px";
+
+  const img = document.createElement("img");
+  img.src = "You%20was.png";
+  img.style.width = "100%";
+  img.style.borderRadius = "14px";
+  img.style.display = "block";
+
+  const audio = document.createElement("audio");
+  audio.src = "DODODO.m4a";
+  audio.controls = true;
+  audio.preload = "none";
+  audio.style.width = "100%";
+  audio.style.marginTop = "15px";
+
+  media.appendChild(img);
+  media.appendChild(audio);
+
+  document.getElementById("giftText").after(media);
+}
+
 
  document.getElementById("modal").classList.add("show");
 confetti();

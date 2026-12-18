@@ -11,7 +11,7 @@
 body{
  margin:0;
  min-height:100vh;
- background:radial-gradient(circle,#49301f,#160f12 75%);
+ background:radial-gradient(circle at center,#49301f,#160f12 80%);
  color:white;
  font-family:Arial,sans-serif;
  text-align:center;
@@ -24,38 +24,49 @@ h1{
  margin:10px 0;
 }
 
-.subtitle{color:#e8d4b4}
+.subtitle{color:#e8d4b4;line-height:1.5}
 
-#menu,#game,#finish{max-width:520px;margin:auto}
+#menu,#game,#finish{
+ max-width:520px;
+ margin:auto;
+}
 
 .drawings{
  display:grid;
  grid-template-columns:repeat(2,1fr);
- gap:12px;
+ gap:13px;
  margin-top:25px;
 }
 
 .drawing{
- background:#2c211d;
+ background:linear-gradient(145deg,#38271f,#241713);
  border:2px solid #8c6439;
- border-radius:15px;
- padding:10px;
+ border-radius:16px;
+ padding:15px 8px;
  color:white;
  font-size:16px;
  cursor:pointer;
+ min-height:130px;
 }
 
-.drawing img{
- width:100%;
- height:115px;
- object-fit:contain;
- background:white;
- border-radius:9px;
-}
+.drawing:active{transform:scale(.97)}
 
-.drawing span{
+.preview{
+ font-size:49px;
  display:block;
- padding-top:8px;
+ margin-bottom:8px;
+}
+
+.drawing span:last-child{
+ display:block;
+ font-weight:bold;
+}
+
+.done-label{
+ color:#ffda55;
+ font-size:12px;
+ display:block;
+ margin-top:6px;
 }
 
 #game{display:none}
@@ -68,15 +79,13 @@ h1{
  margin:15px 0;
 }
 
-button{
- cursor:pointer;
-}
+button{cursor:pointer}
 
 .back{
  background:#69422e;
  color:white;
  border:0;
- padding:10px 15px;
+ padding:11px 16px;
  border-radius:10px;
 }
 
@@ -87,18 +96,18 @@ button{
 
 #artTitle{
  color:#ffdc62;
- font-size:22px;
+ font-size:23px;
 }
 
 #grid{
  display:grid;
- grid-template-columns:repeat(28,1fr);
- width:min(94vw,420px);
- margin:15px auto;
- gap:1px;
- background:#19120e;
+ width:min(96vw,430px);
+ margin:18px auto;
+ gap:2px;
+ background:#17100e;
  border:3px solid #8a643b;
- border-radius:5px;
+ border-radius:7px;
+ padding:5px;
  overflow:hidden;
 }
 
@@ -106,10 +115,11 @@ button{
  aspect-ratio:1;
  min-width:0;
  border:0;
+ border-radius:2px;
  padding:0;
  background:#fff;
- color:#111;
- font-size:clamp(5px,1.8vw,10px);
+ color:#17100e;
+ font-size:clamp(7px,2.1vw,12px);
  font-weight:bold;
  display:flex;
  justify-content:center;
@@ -117,7 +127,7 @@ button{
 }
 
 .cell.empty{
- background:#171717;
+ background:transparent;
  pointer-events:none;
 }
 
@@ -126,7 +136,8 @@ button{
 }
 
 .cell.target{
- outline:2px solid #fff;
+ filter:brightness(.62);
+ outline:2px solid white;
  outline-offset:-2px;
  z-index:1;
 }
@@ -135,45 +146,55 @@ button{
  display:flex;
  justify-content:center;
  flex-wrap:wrap;
- gap:9px;
- margin:18px auto;
+ gap:10px;
+ margin:20px auto;
 }
 
 .color{
- width:52px;
- height:55px;
+ width:53px;
+ height:57px;
  border:3px solid #aaa;
- border-radius:12px;
+ border-radius:13px;
  color:white;
  font-weight:bold;
- font-size:17px;
+ font-size:19px;
+ position:relative;
 }
 
 .color.selected{
  border:4px solid white;
  transform:scale(1.1);
- box-shadow:0 0 12px #fff8;
+ box-shadow:0 0 13px #fff9;
+}
+
+.color:disabled{
+ opacity:.65;
+}
+
+.check{
+ font-size:21px;
+ font-weight:bold;
 }
 
 #hint{
  color:#f5dca4;
  font-size:14px;
- min-height:20px;
+ min-height:22px;
 }
 
 #finish{
  display:none;
- padding-top:50px;
+ padding-top:55px;
 }
 
 #finish h2{
  color:#ffda55;
- font-size:30px;
+ font-size:29px;
 }
 
 #finish p{
- font-size:19px;
- line-height:1.5;
+ font-size:18px;
+ line-height:1.6;
 }
 
 .mainButton{
@@ -188,8 +209,8 @@ button{
 }
 
 @media(max-width:350px){
- #grid{width:98vw}
- .cell{font-size:5px}
+ #grid{width:98vw;gap:1px}
+ .cell{font-size:6px}
 }
 </style>
 </head>
@@ -197,7 +218,9 @@ button{
 <body>
 
 <div id="menu">
+
  <h1>🎨 Pixel Art 💛</h1>
+
  <p class="subtitle">
  ¡Pinta los cinco dibujos y descubre una sorpresa!
  </p>
@@ -205,29 +228,35 @@ button{
  <div class="drawings">
 
   <button class="drawing" onclick="startGame(0)">
-   <img src="AISelect_20261218_021915_ChatGPT.jpg">
-   <span>💛 Corazón</span>
+   <span class="preview">💛🤎</span>
+   <span>Corazón</span>
+   <span class="done-label" id="done0"></span>
   </button>
 
   <button class="drawing" onclick="startGame(1)">
-   <img src="AISelect_20261218_021933_ChatGPT.jpg">
-   <span>🌻 Girasol</span>
+   <span class="preview">🌻</span>
+   <span>Girasol</span>
+   <span class="done-label" id="done1"></span>
   </button>
 
   <button class="drawing" onclick="startGame(2)">
-   <img src="AISelect_20261218_021945_ChatGPT.jpg">
-   <span>⭐ Estrella</span>
+   <span class="preview">⭐</span>
+   <span>Estrella</span>
+   <span class="done-label" id="done2"></span>
   </button>
 
   <button class="drawing" onclick="startGame(3)">
-   <img src="AISelect_20261218_021955_ChatGPT.jpg">
-   <span>🎮 Control</span>
+   <span class="preview">🎮</span>
+   <span>Control</span>
+   <span class="done-label" id="done3"></span>
   </button>
 
-  <button class="drawing" style="grid-column:1/3"
+  <button class="drawing"
+   style="grid-column:1/3"
    onclick="startGame(4)">
-   <img src="file_00000000dbf481f99d4cbf366c1c47c2.png">
-   <span>💛 TEAMO 🤎</span>
+   <span class="preview">💛 TEAMO 🤎</span>
+   <span>TEAMO</span>
+   <span class="done-label" id="done4"></span>
   </button>
 
  </div>
@@ -243,103 +272,213 @@ button{
  <h2 id="artTitle"></h2>
 
  <p class="subtitle">
- Selecciona un número y pinta los cuadritos correspondientes.
+ Selecciona un número y pinta todos sus cuadritos.
  </p>
 
  <div id="grid"></div>
 
  <h3 style="color:#ffda55">Paleta de colores</h3>
+
  <div id="palette"></div>
 
  <p id="hint">Selecciona un color para comenzar 💛</p>
+
 </div>
 
 <div id="finish">
+
  <h1>¡LO LOGRASTE! 🎉</h1>
+
  <h2>¡Completaste los cinco dibujos!</h2>
+
  <p>
  Cada cuadrito fue pintado con cariño.
- Y cada dibujo es un pequeño recordatorio
- de lo especial que eres. 💛🤎
+ Cada dibujo representa un pedacito
+ de todo lo que quiero expresarte.
  </p>
- <div style="font-size:45px">🌻 💛 ⭐ 🎮</div>
+
+ <div style="font-size:45px">
+ 🌻 💛 ⭐ 🎮 🤎
+ </div>
+
+ <p style="color:#ffda55;font-weight:bold">
+ TEAMO 💛
+ </p>
+
  <button class="mainButton" onclick="backMenu()">
  Ver mis dibujos
  </button>
+
 </div>
 
 <script>
+
+// COLORES
+const colors={
+ Y:{hex:"#ffda32",name:"Amarillo"},
+ B:{hex:"#70452e",name:"Café"},
+ G:{hex:"#e9a91d",name:"Dorado"},
+ V:{hex:"#596b24",name:"Verde"},
+ K:{hex:"#211a19",name:"Oscuro"}
+};
+
+// DIBUJOS HECHOS A MANO EN PIXELES
 const drawings=[
+
+ // CORAZÓN: MITAD AMARILLA Y MITAD CAFÉ
  {
   name:"Un corazón para ti 💛",
-  file:"AISelect_20261218_021915_ChatGPT.jpg"
+  rows:[
+   "...YYYYYBBBBB...",
+   "..YYYYYYYBBBBBB.",
+   ".YYYYYYYYYBBBBBB",
+   "YYYYYYYYYYBBBBBB",
+   "YYYYYYYYYYBBBBBB",
+   "YYYYYYYYYYBBBBBB",
+   ".YYYYYYYYYBBBBB.",
+   "..YYYYYYYYBBBBB..",
+   "...YYYYYYYBBBB...",
+   "....YYYYYYBBB....",
+   ".....YYYYYBB.....",
+   "......YYYB.......",
+   ".......Y........."
+  ]
  },
+
+ // GIRASOL
  {
-  name:"Un girasol 🌻",
-  file:"AISelect_20261218_021933_ChatGPT.jpg"
+  name:"Un girasol para ti 🌻",
+  rows:[
+   "......YYYYY......",
+   "...YYYYYYYYYYY...",
+   "..YYYYYYYYYYYYY..",
+   ".YYYYYGGGGGYYYYY.",
+   "YYYYYGGGGGGGYYYYY",
+   "YYYYGGGGGGGGGYYYY",
+   "YYYYGGGBGGGGGYYYY",
+   "YYYYGGGBGGGGGYYYY",
+   "YYYYGGGGGGGGGYYYY",
+   ".YYYYYGGGGGYYYYY.",
+   "..YYYYYYYYYYYYY..",
+   "...YYYYYYYYYYY...",
+   "......YYYYY......",
+   "........V........",
+   "........V........",
+   "......VVVVV......",
+   ".......VV........",
+   ".......VV........",
+   "......VVVV......."
+  ]
  },
+
+ // ESTRELLA
  {
-  name:"Una estrella ⭐",
-  file:"AISelect_20261218_021945_ChatGPT.jpg"
+  name:"Una estrella para ti ⭐",
+  rows:[
+   "........Y........",
+   "........Y........",
+   ".......YYY.......",
+   ".......YYY.......",
+   "......YYYYY......",
+   "......YYYYY......",
+   "YYYYYYYYYYYYYYYYY",
+   ".YYYYYYYYYYYYYYY.",
+   "..YYYYYYYYYYYYY..",
+   "...YYYYYYYYYYY...",
+   "....YYYYYYYYY....",
+   "....YYYYYYYYY....",
+   "...YYY...YYY.....",
+   "..YYY.....YYY....",
+   ".YYY.......YYY...",
+   "YYY.........YYY..",
+   "................."
+  ]
  },
+
+ // CONTROL DE CONSOLA
  {
   name:"Nuestro control 🎮",
-  file:"AISelect_20261218_021955_ChatGPT.jpg"
+  rows:[
+   "....BBBBBBBBB....",
+   "..BBBBBBBBBBBBB..",
+   ".BBBBBBBBBBBBBBB.",
+   "BBBBBBBBBBBBBBBBB",
+   "BBBBBBBBBBBBBBBBB",
+   "BBBBBBBBBBBBBBBBB",
+   "BBBBBBBBBBBBBBBBB",
+   ".BBBBBBBBBBBBBBB.",
+   "..BBBBBBBBBBBBB..",
+   "...BBBBBBBBBBB...",
+   "....BBBBBBBBB....",
+   ".....BBBBBBB.....",
+   "......BBBBB......"
+  ],
+  overlay:"controller"
  },
+
+ // TEAMO: LETRAS GRANDES Y ALTERNADAS
  {
   name:"TEAMO 💛",
-  file:"file_00000000dbf481f99d4cbf366c1c47c2.png"
+  letters:[
+   ["YYYYY","..Y..","..Y..","..Y..","..Y..","..Y..","..Y.."],
+   ["BBBBB","B....","B....","BBBB.","B....","B....","BBBBB"],
+   ["YYYYY","Y...Y","Y...Y","YYYYY","Y....","Y....","Y...."],
+   ["BBBBB","B...B","BB.BB","B.B.B","B...B","B...B","B...B"],
+   ["YYYYY","Y...Y","Y...Y","Y...Y","Y...Y","Y...Y","YYYYY"]
+  ]
  }
+
 ];
 
-const colors=[
- {hex:"#171717",name:"Negro"},
- {hex:"#ffda32",name:"Amarillo"},
- {hex:"#70452e",name:"Café"},
- {hex:"#e9a91d",name:"Dorado"},
- {hex:"#4b501b",name:"Verde"}
-];
-
-const COLS=28;
-const ROWS=22;
+const COLS=29;
 
 let current=0;
 let selected=-1;
 let cells=[];
 let painted=0;
 let total=0;
-let completed=new Set();
+let colorButtons=[];
+let completed=new Set(
+ JSON.parse(localStorage.getItem("pixel15_done")||"[]")
+);
 
 const grid=document.getElementById("grid");
 const palette=document.getElementById("palette");
 
-function nearestColor(r,g,b){
- let best=0;
- let distance=Infinity;
+function progressKey(){
+ return "pixel15_drawing_"+current;
+}
 
- colors.forEach((color,i)=>{
-  const hex=color.hex;
-  const cr=parseInt(hex.slice(1,3),16);
-  const cg=parseInt(hex.slice(3,5),16);
-  const cb=parseInt(hex.slice(5,7),16);
+// CREAR DIBUJO
+function getPattern(index){
 
-  const d=(r-cr)**2+(g-cg)**2+(b-cb)**2;
+ if(index!==4){
+  return drawings[index].rows;
+ }
 
-  if(d<distance){
-   distance=d;
-   best=i;
-  }
- });
+ const letters=drawings[4].letters;
+ const result=[];
 
- return best;
+ for(let y=0;y<7;y++){
+  let row="";
+
+  letters.forEach(letter=>{
+   row+=letter[y]+".";
+  });
+
+  result.push(row);
+ }
+
+ return result;
 }
 
 function startGame(index){
+
  current=index;
  selected=-1;
  painted=0;
- cells=[];
  total=0;
+ cells=[];
 
  document.getElementById("menu").style.display="none";
  document.getElementById("finish").style.display="none";
@@ -348,77 +487,60 @@ function startGame(index){
  document.getElementById("artTitle").textContent=
  drawings[index].name;
 
- grid.innerHTML="Cargando dibujo...";
+ grid.innerHTML="Cargando...";
  palette.innerHTML="";
 
- const img=new Image();
-
- img.onload=()=>{
-  createGrid(img);
-  createPalette();
- };
-
- img.onerror=()=>{
-  grid.innerHTML=
-   "No se pudo cargar la imagen. Revisa el nombre del archivo.";
- };
-
- img.src=drawings[index].file;
+ createGrid();
+ createPalette();
+ updateProgress();
 }
 
-function createGrid(img){
- const canvas=document.createElement("canvas");
- canvas.width=COLS;
- canvas.height=ROWS;
+// CREAR CUADRÍCULA
+function createGrid(){
 
- const ctx=canvas.getContext("2d");
-
- ctx.fillStyle="white";
- ctx.fillRect(0,0,COLS,ROWS);
-
- const scale=Math.min(COLS/img.width,ROWS/img.height);
- const w=img.width*scale;
- const h=img.height*scale;
-
- ctx.drawImage(
-  img,
-  (COLS-w)/2,
-  (ROWS-h)/2,
-  w,h
- );
-
- const data=ctx.getImageData(0,0,COLS,ROWS).data;
+ const pattern=getPattern(current);
+ const rows=pattern.length;
+ const cols=Math.max(...pattern.map(r=>r.length));
 
  grid.innerHTML="";
- cells=[];
+ grid.style.gridTemplateColumns=`repeat(${cols},1fr)`;
 
- for(let y=0;y<ROWS;y++){
-  for(let x=0;x<COLS;x++){
-   const pos=(y*COLS+x)*4;
+ const saved=JSON.parse(
+  localStorage.getItem(progressKey())||"[]"
+ );
 
-   const r=data[pos];
-   const g=data[pos+1];
-   const b=data[pos+2];
+ for(let y=0;y<rows;y++){
 
+  for(let x=0;x<cols;x++){
+
+   const symbol=pattern[y][x]||".";
    const cell=document.createElement("button");
 
    cell.className="cell";
 
-   // Ignorar el fondo blanco.
-   if(r>235 && g>235 && b>235){
+   if(symbol==="."){
+
     cell.classList.add("empty");
     cell.disabled=true;
     cells.push(null);
+
    }else{
-    const color=nearestColor(r,g,b);
 
     const item={
-     color:color,
-     painted:false,
-     element:cell
+     color:symbol,
+     painted:saved.includes(y*cols+x),
+     element:cell,
+     index:y*cols+x
     };
 
-    cell.textContent=color+1;
+    if(item.painted){
+     cell.style.background=colors[symbol].hex;
+     cell.classList.add("painted");
+     painted++;
+    }else{
+     cell.textContent=colorNumber(symbol);
+    }
+
     cell.onclick=()=>paintCell(item);
 
     cells.push(item);
@@ -428,14 +550,20 @@ function createGrid(img){
    grid.appendChild(cell);
   }
  }
-
- updateProgress();
 }
 
-function createPalette(){
- palette.innerHTML="";
+function colorNumber(symbol){
+ return Object.keys(colors).indexOf(symbol)+1;
+}
 
- colors.forEach((color,i)=>{
+// PALETA
+function createPalette(){
+
+ palette.innerHTML="";
+ colorButtons=[];
+
+ Object.entries(colors).forEach(([key,color],i)=>{
+
   const btn=document.createElement("button");
 
   btn.className="color";
@@ -443,47 +571,107 @@ function createPalette(){
   btn.textContent=i+1;
   btn.title=color.name;
 
-  btn.onclick=()=>{
-   selected=i;
-
-   document.querySelectorAll(".color").forEach(b=>
-    b.classList.remove("selected")
-   );
-
-   btn.classList.add("selected");
-
-   cells.forEach(item=>{
-    if(!item || item.painted)return;
-
-    item.element.classList.toggle(
-     "target",item.color===selected
-    );
-   });
-
-   document.getElementById("hint").textContent=
-    "Color "+(i+1)+": "+color.name;
-  };
+  btn.onclick=()=>selectColor(key);
 
   palette.appendChild(btn);
+  colorButtons.push({key,button:btn});
+ });
+
+ refreshPalette();
+
+ const first=Object.keys(colors).find(key=>
+  cells.some(item=>item && item.color===key && !item.painted)
+ );
+
+ if(first)selectColor(first);
+}
+
+// ACTUALIZAR PALETA
+function refreshPalette(){
+
+ colorButtons.forEach(({key,button})=>{
+
+  const remaining=cells.filter(item=>
+   item && item.color===key && !item.painted
+  ).length;
+
+  const exists=cells.some(item=>item && item.color===key);
+
+  if(!exists || remaining===0){
+   button.innerHTML='<span class="check">✓</span>';
+   button.disabled=true;
+   button.classList.remove("selected");
+  }else{
+   button.textContent=colorNumber(key);
+   button.disabled=false;
+  }
  });
 }
 
-function paintCell(item){
- if(selected===-1){
-  document.getElementById("hint").textContent=
-   "¡Primero selecciona un color!";
-  return;
- }
+// SELECCIONAR COLOR
+function selectColor(key){
 
+ const entry=colorButtons.find(item=>item.key===key);
+
+ if(!entry || entry.button.disabled)return;
+
+ selected=key;
+
+ colorButtons.forEach(item=>
+  item.button.classList.remove("selected")
+ );
+
+ entry.button.classList.add("selected");
+
+ cells.forEach(item=>{
+
+  if(!item || item.painted)return;
+
+  item.element.classList.toggle(
+   "target",item.color===selected
+  );
+
+ });
+
+ document.getElementById("hint").textContent=
+  "Color "+colorNumber(key)+": "+colors[key].name;
+}
+
+// SIGUIENTE COLOR AUTOMÁTICO
+function selectNextColor(){
+
+ const keys=Object.keys(colors);
+ const start=keys.indexOf(selected);
+
+ for(let step=1;step<=keys.length;step++){
+
+  const key=keys[(start+step)%keys.length];
+
+  const remaining=cells.some(item=>
+   item && item.color===key && !item.painted
+  );
+
+  if(remaining){
+   selectColor(key);
+   return;
+  }
+ }
+}
+
+// PINTAR
+function paintCell(item){
+
+ if(selected===-1)return;
  if(item.painted)return;
 
  if(item.color!==selected){
   document.getElementById("hint").textContent=
-   "Ese cuadrito necesita otro color 😋";
+   "¡Ese cuadrito necesita otro color! 😋";
   return;
  }
 
  item.painted=true;
+
  item.element.style.background=colors[selected].hex;
  item.element.textContent="";
  item.element.classList.add("painted");
@@ -491,10 +679,38 @@ function paintCell(item){
 
  painted++;
 
- updateProgress();
+ // GUARDADO AUTOMÁTICO
+ const indices=[];
 
+ cells.forEach(cell=>{
+  if(cell && cell.painted)indices.push(cell.index);
+ });
+
+ localStorage.setItem(progressKey(),JSON.stringify(indices));
+
+ updateProgress();
+ refreshPalette();
+
+ const remainingColor=cells.some(cell=>
+  cell && cell.color===selected && !cell.painted
+ );
+
+ if(!remainingColor){
+  document.getElementById("hint").textContent=
+   "¡Color completado! ✓";
+
+  selectNextColor();
+ }
+
+ // DIBUJO COMPLETADO
  if(painted===total){
+
   completed.add(current);
+
+  localStorage.setItem(
+   "pixel15_done",
+   JSON.stringify([...completed])
+  );
 
   document.getElementById("hint").textContent=
    "¡Dibujo terminado! 🎉";
@@ -506,11 +722,13 @@ function paintCell(item){
     document.getElementById("menu").style.display="none";
     document.getElementById("finish").style.display="block";
    }
-  },800);
+  },900);
  }
 }
 
+// PROGRESO
 function updateProgress(){
+
  const percent=total?
   Math.floor(painted/total*100):0;
 
@@ -518,11 +736,30 @@ function updateProgress(){
   percent+"% completado";
 }
 
+// VOLVER AL MENÚ
 function backMenu(){
+
  document.getElementById("game").style.display="none";
  document.getElementById("finish").style.display="none";
  document.getElementById("menu").style.display="block";
+
+ completed.forEach(index=>{
+  const label=document.getElementById("done"+index);
+  if(label)label.textContent="✓ COMPLETADO";
+ });
+
+ if(completed.size===5){
+  document.getElementById("menu").style.display="none";
+  document.getElementById("finish").style.display="block";
+ }
 }
+
+// MOSTRAR PROGRESO AL ABRIR
+completed.forEach(index=>{
+ const label=document.getElementById("done"+index);
+ if(label)label.textContent="✓ COMPLETADO";
+});
+
 </script>
 
 </body>

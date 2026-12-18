@@ -228,10 +228,10 @@ const surprises = [
  ["💗","Día 8","Un mensajito para recordarte lo mucho que te aprecio."],
  ["📷","Día 9","Hoy toca recordar un momento bonito."],
  ["🎬","Día 10","Una pequeña sorpresa en video te espera."],
- ["🌹","Día 11","Una flor virtual para ti."],
- ["💌","Día 12","una cancion pala ute."],
- ["🎄","Día 13","¡Ya estamos a mitad de camino!"],
- ["✨","Día 14","Que nunca te falten motivos para sonreír."],
+ ["🌹","Día 11",""],
+ ["💌","Día 12","una flower"],
+ ["🎄","Día 13","una cancion pala ute"],
+ ["✨","Día 14","pide uno deseo"],
  ["🎶","Día 15","Una canción para acompañar tu día."],
  ["📸","Día 16","Otro recuerdo que quiero compartir contigo."],
  ["❤️","Día 17","Gracias por tantos momentos bonitos."],
@@ -577,7 +577,10 @@ if(day===13){
 
   document.getElementById("giftText").after(media);
 }
-
+ if(day===14){
+  window.location.href = "https://ricardogeimstar23.github.io/Navidad-geimsar/dia14.html";
+  return;
+ }
 
  document.getElementById("modal").classList.add("show");
 confetti();

@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una sorpresa para ti 💜</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 35%, #51321f, #1b1022 75%);
+  color: white;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  padding: 25px 18px;
+}
+
+h1 {
+  color: #f5d36b;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #ead8f6;
+  font-size: 15px;
+}
+
+.cake-area {
+  position: relative;
+  height: 310px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin: 25px auto;
+}
+
+.plate {
+  position: absolute;
+  bottom: 15px;
+  width: 290px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(#fff4d6, #c6a66c);
+  box-shadow: 0 8px 20px #0008;
+}
+
+.cake {
+  position: absolute;
+  bottom: 32px;
+  width: 245px;
+  height: 145px;
+  border-radius: 18px 18px 35px 35px;
+  background: linear-gradient(90deg, #4b2118, #85452a, #492016);
+  box-shadow: inset 0 -12px 0 #32140f, 0 8px 15px #0007;
+}
+
+.cake::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: -5px;
+  width: 255px;
+  height: 43px;
+  border-radius: 50%;
+  background: #9b61b9;
+  box-shadow: inset 0 -8px 0 #75418e;
+}
+
+.drip {
+  position: absolute;
+  top: 5px;
+  left: 20px;
+  width: 22px;
+  height: 35px;
+  background: #8b50a7;
+  border-radius: 0 0 15px 15px;
+  z-index: 2;
+}
+
+.drip:nth-child(2) {
+  left: 85px;
+  height: 25px;
+}
+
+.drip:nth-child(3) {
+  left: 165px;
+  height: 40px;
+}
+
+.drip:nth-child(4) {
+  left: 215px;
+  height: 27px;
+}
+
+.cake-decoration {
+  position: absolute;
+  z-index: 3;
+  top: 40px;
+  left: 0;
+  width: 100%;
+  color: #f7d76c;
+  font-size: 20px;
+  letter-spacing: 12px;
+}
+
+.candles {
+  position: absolute;
+  bottom: 177px;
+  display: flex;
+  gap: 22px;
+  z-index: 5;
+}
+
+.candle {
+  position: relative;
+  width: 13px;
+  height: 65px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(
+    135deg,
+    #f7d76c 0px,
+    #f7d76c 6px,
+    #a45fc0 6px,
+    #a45fc0 12px
+  );
+  box-shadow: 0 0 5px #0008;
+}
+
+.flame {
+  position: absolute;
+  top: -25px;
+  left: 1px;
+  width: 11px;
+  height: 22px;
+  background: radial-gradient(ellipse, #fff8b5 5%, #ffbd35 55%, #ff6a00 100%);
+  border-radius: 50% 50% 45% 45%;
+  transform-origin: bottom;
+  animation: flicker .16s infinite alternate;
+  filter: drop-shadow(0 0 8px #ffb52e);
+}
+
+.flame.off {
+  display: none;
+}
+
+@keyframes flicker {
+  from { transform: rotate(-5deg) scale(1); }
+  to { transform: rotate(5deg) scale(1.12); }
+}
+
+button {
+  border: none;
+  border-radius: 25px;
+  padding: 13px 22px;
+  margin: 7px;
+  font-size: 15px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #f5d36b, #d9a83d);
+  color: #351b24;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #0005;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+#manual {
+  background: #75418e;
+  color: white;
+}
+
+#status {
+  color: #ead8f6;
+  font-size: 14px;
+  min-height: 22px;
+}
+
+#celebration {
+  display: none;
+  animation: appear 1s ease forwards;
+}
+
+#celebration h2 {
+  color: #f7d76c;
+  font-size: 27px;
+  text-shadow: 0 0 15px #b47bd0;
+}
+
+#celebration p {
+  font-size: 17px;
+  color: #f4e5ff;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px) scale(.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.heart {
+  position: fixed;
+  top: -30px;
+  color: #e8b5ff;
+  font-size: 22px;
+  animation: fall 4s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Un deseo especial para ti 💜</h1>
+  <p class="subtitle">Cierra tus ojitos, pide un deseo y sopla...</p>
+
+  <div class="cake-area" id="cakeArea">
+
+    <div class="plate"></div>
+
+    <div class="cake">
+      <div class="drip"></div>
+      <div class="drip"></div>
+      <div class="drip"></div>
+      <div class="drip"></div>
+      <div class="cake-decoration">✦ ✧ ✦</div>
+    </div>
+
+    <div class="candles" id="candles">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+
+  </div>
+
+  <div id="controls">
+    <button onclick="startMic()">🎤 Soplar las velitas</button>
+    <button id="manual" onclick="blowCandles()">Apagarlas manualmente</button>
+    <p id="status">Cuando estés lista, sopla hacia tu celular 💨</p>
+  </div>
+
+  <div id="celebration">
+    <h2>¡FELICIDADES! 🎂💜</h2>
+    <p>Felicidades por ser la mejor novia que existe.</p>
+    <p>Espero que todos tus deseos se hagan realidad. ✨</p>
+    <div style="font-size:35px">💜 🌟 💛 🌟 💜</div>
+  </div>
+
+</div>
+
+<script>
+let audioContext;
+let analyser;
+let microphone;
+let stream;
+let detecting = false;
+let blowStart = 0;
+
+async function startMic() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: true
+    });
+
+    audioContext = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 1024;
+
+    microphone = audioContext.createMediaStreamSource(stream);
+    microphone.connect(analyser);
+
+    detecting = true;
+
+    document.getElementById("status").textContent =
+      "¡Ahora sí! Sopla hacia el micrófono 💨";
+
+    detectBlow();
+
+  } catch (error) {
+    document.getElementById("status").textContent =
+      "No se pudo activar el micrófono. Puedes usar el botón manual 💜";
+  }
+}
+
+function detectBlow() {
+  if (!detecting) return;
+
+  const data = new Uint8Array(analyser.fftSize);
+
+  analyser.getByteTimeDomainData(data);
+
+  let sum = 0;
+
+  for (let i = 0; i < data.length; i++) {
+    const value = (data[i] - 128) / 128;
+    sum += value * value;
+  }
+
+  const volume = Math.sqrt(sum / data.length);
+
+  // El umbral puede variar según el micrófono.
+  if (volume > 0.18) {
+    if (!blowStart) {
+      blowStart = Date.now();
+    }
+
+    if (Date.now() - blowStart > 450) {
+      blowCandles();
+      return;
+    }
+  } else {
+    blowStart = 0;
+  }
+
+  requestAnimationFrame(detectBlow);
+}
+
+function blowCandles() {
+  if (document.getElementById("celebration").style.display === "block") {
+    return;
+  }
+
+  detecting = false;
+
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+  }
+
+  document.querySelectorAll(".flame").forEach(flame => {
+    flame.classList.add("off");
+  });
+
+  document.getElementById("controls").style.display = "none";
+  document.getElementById("celebration").style.display = "block";
+
+  document.querySelector(".subtitle").textContent =
+    "¡Deseo concedido! ✨";
+
+  createHearts();
+}
+
+function createHearts() {
+  const symbols = ["💜", "💛", "✨", "⭐", "💖"];
+
+  for (let i = 0; i < 35; i++) {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDelay = Math.random() * 2 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6500);
+  }
+}
+</script>
+
+</body>
+</html>

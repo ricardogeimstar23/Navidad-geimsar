@@ -243,6 +243,7 @@ button:disabled {
   <div class="prize" id="prize">
     <h2>⭐ ¡PREMIO GEIMSTAR! ⭐</h2>
     <p id="prizeText"></p>
+    <div id="prizeLinks"></div>
     <button id="continue">CONTINUAR</button>
   </div>
 
@@ -255,30 +256,150 @@ button:disabled {
 <script>
 
 // ==================================
-// MODO DE PRUEBA
+// CONFIGURACIÓN
 // ==================================
 
 const MODO_PRUEBA = true;
 
 // ==================================
-// PREMIOS
+// ENLACES DE LOS REGALOS
 // ==================================
 
-const premios = [
-  "💌 Una carta especial para ti.",
-  "💛 Te debo 1000 besitos.",
-  "🎵 Una canción dedicada.",
-  "🌹 Una sorpresa muy especial.",
-  "⭐ Eres mi persona favorita.",
-  "🎟️ Un cupón sorpresa GEIMSTAR.",
-  "💖 Te quiero muchísimo."
+const LINKS = {
+  canva: "https://canva.link/n8s1hw5kpwo60mb",
+
+  rasca: "",
+  imagen: "",
+  audio: ""
+};
+
+// ==================================
+// LOS 6 REGALOS ESPECIALES
+// ==================================
+
+const regalos = [
+
+  {
+    nombre: "💋 CUPÓN DE 23,000 BESITOS",
+    descripcion:
+      "¡Has ganado un cupón especial de 23,000 besitos! 💗",
+    link: ""
+  },
+
+  {
+    nombre: "👑 UN DÍA COMO LA REINA QUE ERES",
+    descripcion:
+      "Un día consintiéndote como la reina que eres. ¡Te lo mereces! 💜",
+    link: ""
+  },
+
+  {
+    nombre: "🎟️ GEIMSTAR RASCA Y DESCUBRE",
+    descripcion:
+      "¡Tienes un boleto especial! Descubre qué sorpresa te espera.",
+    link: LINKS.rasca
+  },
+
+  {
+    nombre: "🎁 SORPRESA ESPECIAL DE CANVA",
+    descripcion:
+      "¡Has encontrado una sorpresa preparada especialmente para ti!",
+    link: LINKS.canva
+  },
+
+  {
+    nombre: "💬 MENSAJE ESPECIAL",
+    descripcion:
+      "¡ESTÁS BIEN ERMOSOTA MIAMOOORRRR! 😂",
+    link: LINKS.imagen
+  },
+
+  {
+    nombre: "🎙️ AUDIO SORPRESA GEIMSTAR",
+    descripcion:
+      "¡Has desbloqueado un audio especial para ti! 💛",
+    link: LINKS.audio
+  }
+
 ];
 
-const PREMIO_GLOBO_10 =
-  "🎁 ¡Tienes una sorpresa especial!";
+// ==================================
+// 9 PREMIOS EXTRA
+// ==================================
 
-const LINK_GLOBO_10 =
-  "https://canva.link/n8s1hw5kpwo60mb";
+const extras = [
+
+  {
+    nombre: "💌 CARTA ESPECIAL",
+    descripcion: "Una carta especial para ti. 💌"
+  },
+
+  {
+    nombre: "💛 1000 BESITOS",
+    descripcion: "¡Te debo 1000 besitos! 💛"
+  },
+
+  {
+    nombre: "🎵 CANCIÓN DEDICADA",
+    descripcion: "Una canción dedicada especialmente para ti."
+  },
+
+  {
+    nombre: "🌹 UNA SORPRESA",
+    descripcion: "Una sorpresa muy especial. 🌹"
+  },
+
+  {
+    nombre: "⭐ MI PERSONA FAVORITA",
+    descripcion: "Eres una persona muy especial para mí. ⭐"
+  },
+
+  {
+    nombre: "🎟️ CUPÓN GEIMSTAR",
+    descripcion: "¡Has ganado un cupón sorpresa GEIMSTAR!"
+  },
+
+  {
+    nombre: "💖 MUCHO CARIÑO",
+    descripcion: "¡Te quiero muchísimo! 💖"
+  },
+
+  {
+    nombre: "✨ ESTRELLA GEIMSTAR",
+    descripcion: "Una estrella especial para ti. ✨"
+  },
+
+  {
+    nombre: "🎀 REGALO SORPRESA",
+    descripcion: "¡Todavía hay muchas sorpresas para ti!"
+  }
+
+];
+
+// ==================================
+// MEZCLAR LOS 15 PREMIOS
+// ==================================
+
+function mezclar(array) {
+
+  const copia = [...array];
+
+  for (let i = copia.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+
+  }
+
+  return copia;
+
+}
+
+const premios = mezclar([
+  ...regalos,
+  ...extras
+]);
 
 // ==================================
 // ELEMENTOS
@@ -292,6 +413,7 @@ const launch = document.getElementById("launch");
 const statusText = document.getElementById("status");
 const prizeBox = document.getElementById("prize");
 const prizeText = document.getElementById("prizeText");
+const prizeLinks = document.getElementById("prizeLinks");
 const continueButton = document.getElementById("continue");
 const ammo = document.getElementById("ammo");
 
@@ -305,7 +427,7 @@ const colores = [
 // PROGRESO
 // ==================================
 
-const STORAGE_KEY = "geimstarBalloonPop_v1";
+const STORAGE_KEY = "geimstarBalloonPop_v2";
 
 let guardado = {};
 
@@ -335,9 +457,7 @@ let globosExplotados = MODO_PRUEBA
 
 let premioPendiente = MODO_PRUEBA
   ? null
-  : (typeof guardado.premioPendiente === "string"
-      ? guardado.premioPendiente
-      : null);
+  : (guardado.premioPendiente || null);
 
 let terminado = MODO_PRUEBA
   ? false
@@ -352,20 +472,23 @@ function guardarProgreso() {
   if (MODO_PRUEBA) return;
 
   try {
+
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       usados: lanzamientosUsados,
       explotados: globosExplotados,
       premioPendiente: premioPendiente,
-      terminado: terminado
+      terminado: terminado,
+      premios: premios
     }));
+
   } catch (e) {
-    console.error("No se pudo guardar el progreso:", e);
+    console.error("No se pudo guardar:", e);
   }
 
 }
 
 // ==================================
-// VARIABLES DEL JUEGO
+// VARIABLES
 // ==================================
 
 let globos = [];
@@ -401,19 +524,12 @@ for (let i = 0; i < 15; i++) {
 
   balloon.className = "balloon";
 
-  balloon.style.background =
-    colores[i % colores.length];
+  balloon.style.background = colores[i % colores.length];
+  balloon.style.color = colores[i % colores.length];
 
-  balloon.style.color =
-    colores[i % colores.length];
-
-  if (i === 9) {
-    balloon.dataset.premio = PREMIO_GLOBO_10;
-    balloon.dataset.link = LINK_GLOBO_10;
-  } else {
-    balloon.dataset.premio =
-      premios[Math.floor(Math.random() * premios.length)];
-  }
+  balloon.dataset.premio = premios[i].nombre;
+  balloon.dataset.descripcion = premios[i].descripcion;
+  balloon.dataset.link = premios[i].link || "";
 
   if (globosExplotados.includes(i)) {
     balloon.classList.add("popped");
@@ -434,10 +550,6 @@ if (premioPendiente) {
 
   prizeBox.style.display = "block";
   prizeText.textContent = premioPendiente;
-
-  statusText.textContent =
-    "¡BOOM! ¡Le diste al globo! 🎈";
-
   launch.disabled = true;
 
 } else if (terminado) {
@@ -510,11 +622,13 @@ launch.addEventListener("click", () => {
   }
 
   if (!MODO_PRUEBA) {
+
     lanzamientosUsados++;
     lanzamientos--;
 
     guardarProgreso();
     actualizarLanzamientos();
+
   }
 
   disparando = true;
@@ -529,9 +643,7 @@ launch.addEventListener("click", () => {
 
   for (const globo of globos) {
 
-    if (globo.classList.contains("popped")) {
-      continue;
-    }
+    if (globo.classList.contains("popped")) continue;
 
     const rect = globo.getBoundingClientRect();
 
@@ -550,8 +662,10 @@ launch.addEventListener("click", () => {
       distancia <
       Math.max(rect.width, rect.height) * 0.55 + 12
     ) {
+
       globoObjetivo = globo;
       break;
+
     }
 
   }
@@ -575,14 +689,11 @@ launch.addEventListener("click", () => {
       1
     );
 
-    const actualX =
-      inicioX + (objetivoX - inicioX) * progreso;
+    dart.style.left =
+      inicioX + (objetivoX - inicioX) * progreso + "px";
 
-    const actualY =
-      inicioY + (objetivoY - inicioY) * progreso;
-
-    dart.style.left = actualX + "px";
-    dart.style.top = actualY + "px";
+    dart.style.top =
+      inicioY + (objetivoY - inicioY) * progreso + "px";
 
     if (progreso < 1) {
 
@@ -630,15 +741,13 @@ function fallar() {
 
     statusText.textContent = MODO_PRUEBA
       ? "¡Casi! Fallaste. ¡Inténtalo otra vez! 🎯"
-      : "¡Casi! Fallaste. Te quedan " +
-        lanzamientos + " lanzamientos.";
+      : "¡Casi! Fallaste. Te quedan " + lanzamientos + " lanzamientos.";
 
   }
 
   setTimeout(() => {
 
     wall.classList.remove("shake");
-
     launch.disabled = lanzamientos <= 0;
 
   }, 500);
@@ -646,7 +755,7 @@ function fallar() {
 }
 
 // ==================================
-// SI ACIERTA
+// MOSTRAR PREMIO
 // ==================================
 
 function acertar(globo) {
@@ -659,27 +768,27 @@ function acertar(globo) {
     globosExplotados.push(indice);
   }
 
-  premioPendiente = globo.dataset.premio;
+  const nombre = globo.dataset.premio;
+  const descripcion = globo.dataset.descripcion;
+  const link = globo.dataset.link;
 
-  // Limpiar un posible botón anterior
-  const enlaceAnterior = document.getElementById("enlaceRegalo");
-  if (enlaceAnterior) enlaceAnterior.remove();
+  premioPendiente = nombre;
 
-  prizeText.textContent = premioPendiente;
+  prizeText.textContent = descripcion;
 
-  // RECOMPENSA ESPECIAL DEL GLOBO 10
-  if (globo.dataset.link) {
+  prizeLinks.innerHTML = "";
+
+  if (link) {
 
     const enlace = document.createElement("a");
 
-    enlace.id = "enlaceRegalo";
     enlace.className = "prize-link";
     enlace.textContent = "🎁 ABRIR MI REGALO";
-    enlace.href = globo.dataset.link;
+    enlace.href = link;
     enlace.target = "_blank";
     enlace.rel = "noopener noreferrer";
 
-    prizeBox.insertBefore(enlace, continueButton);
+    prizeLinks.appendChild(enlace);
 
   }
 
@@ -696,7 +805,7 @@ function acertar(globo) {
 }
 
 // ==================================
-// CONTINUAR DESPUÉS DEL PREMIO
+// CONTINUAR
 // ==================================
 
 continueButton.addEventListener("click", () => {

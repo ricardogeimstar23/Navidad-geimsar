@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Día 17 ⭐ GEIMSTAR</title>
+
+<style>
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Georgia,serif;
+ color:white;
+ text-align:center;
+ background:
+ linear-gradient(#10101b99,#10101bcc),
+ url("file_000000003e9481f9bd9964e2be4905f8.png");
+ background-size:cover;
+ background-position:center;
+ background-attachment:fixed;
+ padding:25px 15px;
+}
+
+header{
+ padding:25px 10px;
+}
+
+h1{
+ color:#ffdf91;
+ font-size:38px;
+ text-shadow:0 3px 12px #000;
+ margin:10px;
+}
+
+.subtitle{
+ font-size:16px;
+ line-height:1.7;
+}
+
+.container{
+ max-width:450px;
+ margin:auto;
+}
+
+.card{
+ background:#211c2bd9;
+ border:1px solid #e5c779;
+ border-radius:20px;
+ padding:22px 17px;
+ margin:18px 0;
+ box-shadow:0 8px 25px #0008;
+}
+
+.message{
+ font-size:20px;
+ line-height:1.7;
+}
+
+.word{
+ color:#ffe29a;
+ font-size:29px;
+ letter-spacing:7px;
+ font-weight:bold;
+ margin:25px 0;
+}
+
+.keyboard{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:7px;
+ max-width:330px;
+ margin:20px auto;
+}
+
+.keyboard button{
+ border:1px solid #f4d58a;
+ border-radius:9px;
+ background:#704d83;
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ padding:11px 0;
+ cursor:pointer;
+}
+
+.keyboard button:disabled{
+ background:#444;
+ opacity:.4;
+ cursor:not-allowed;
+}
+
+.status{
+ color:#ffdf91;
+ min-height:25px;
+ font-size:15px;
+}
+
+.success{
+ color:#aaffbb;
+ font-size:18px;
+ font-weight:bold;
+}
+
+.normal-word{
+ display:inline-block;
+ padding:10px 17px;
+ margin:5px;
+ background:#704d83;
+ border:1px solid #e5c779;
+ border-radius:20px;
+ font-size:17px;
+}
+
+footer{
+ padding:30px 10px;
+ color:#ffdfb0;
+ font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+ <div style="font-size:35px">⭐ 💛 ⭐</div>
+ <h1>DÍA 17</h1>
+ <div class="subtitle">
+  Un pequeño juego para ti...<br>
+  ¿Qué tanto conoces nuestras palabritas?
+ </div>
+</header>
+
+<main class="container" id="contenido"></main>
+
+<footer>
+ Hecho con musho lobe 💛<br>
+ GEIMSTAR © 2026
+</footer>
+
+<script>
+
+// ===================================
+// AGREGA TUS PALABRAS AQUÍ
+// ===================================
+
+const palabras = [
+
+ {
+  tipo:"texto",
+  contenido:"Eres una personita muy especial para mí 💛"
+ },
+
+ {
+  tipo:"juego",
+  respuesta:"GEIMSTAR",
+  pista:"nuestlo name"
+ },
+
+ {
+  tipo:"texto",
+  contenido:"Te amoooo mushysymo 💛"
+ },
+
+ {
+  tipo:"juego",
+  respuesta:"SANJUANA",
+  pista:"¿a kien amo mash k a mi bida?"
+ },
+
+ {
+  tipo:"texto",
+  contenido:"Ojalá podamos crear muchísimos recuerdos juntos."
+ },
+
+ {
+  tipo:"juego",
+  respuesta:"ANIVELSARIO",
+  pista:"el mejol day del año"
+ },
+ {
+  tipo:"texto",
+   contenido:"AAAHHHH COMO TEAMO."
+ },
+  {
+  tipo:"juego",
+  respuesta:"LISHI",
+  pista:"Quien te ama mushysysymo?🤭"
+ },
+  {
+  tipo:"texto",
+   contenido:"FELICIDADEES MI LOBA"
+ },
+];
+
+// ===================================
+// NO NECESITAS MODIFICAR LO DE ABAJO
+// ===================================
+
+const contenido=document.getElementById("contenido");
+
+palabras.forEach((item,index)=>{
+
+ const card=document.createElement("div");
+ card.className="card";
+
+ if(item.tipo==="texto"){
+
+  const texto=document.createElement("div");
+  texto.className="message";
+  texto.textContent=item.contenido;
+
+  card.appendChild(texto);
+
+ }
+
+ if(item.tipo==="juego"){
+
+  let respuesta=item.respuesta.toUpperCase();
+  let letras=[];
+  let errores=0;
+  let terminado=false;
+
+  const titulo=document.createElement("h2");
+  titulo.style.color="#ffdf91";
+  titulo.textContent="⭐ Descubre la palabra ⭐";
+
+  const pista=document.createElement("p");
+  pista.textContent=item.pista;
+
+  const palabra=document.createElement("div");
+  palabra.className="word";
+
+  const estado=document.createElement("div");
+  estado.className="status";
+
+  const teclado=document.createElement("div");
+  teclado.className="keyboard";
+
+  const fallos=document.createElement("p");
+  fallos.style.fontSize="14px";
+
+  function actualizar(){
+
+   palabra.textContent=[...respuesta]
+    .map(letra=>letras.includes(letra)?letra:"_")
+    .join(" ");
+
+   fallos.textContent="Errores: "+errores+" / 6";
+
+   if([...respuesta].every(letra=>letras.includes(letra))){
+    terminado=true;
+    estado.className="success";
+    estado.textContent="¡LO LOGRASTE! 🎉💛";
+   }
+
+   if(errores>=6){
+    terminado=true;
+    estado.className="status";
+    estado.textContent="¡Inténtalo otra vez! 💛";
+   }
+  }
+
+  "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("").forEach(letra=>{
+
+   const boton=document.createElement("button");
+   boton.textContent=letra;
+
+   boton.onclick=()=>{
+
+    if(terminado)return;
+
+    boton.disabled=true;
+
+    if(respuesta.includes(letra)){
+     letras.push(letra);
+    }else{
+     errores++;
+    }
+
+    actualizar();
+
+   };
+
+   teclado.appendChild(boton);
+
+  });
+
+  card.appendChild(titulo);
+  card.appendChild(pista);
+  card.appendChild(palabra);
+  card.appendChild(fallos);
+  card.appendChild(teclado);
+  card.appendChild(estado);
+
+  actualizar();
+
+ }
+
+ contenido.appendChild(card);
+
+});
+
+</script>
+
+</body>
+</html>

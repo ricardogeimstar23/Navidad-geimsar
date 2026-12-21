@@ -233,7 +233,7 @@ const surprises = [
  ["🎄","Día 13","una cancion pala ute"],
  ["✨","Día 14","pide uno deseo"],
  ["🎶","Día 15","Una canción para acompañar tu día."],
- ["📸","Día 16","Otro recuerdo que quiero compartir contigo."],
+ ["📱","","revisal wasa le lishi?."],
  ["❤️","Día 17","Gracias por tantos momentos bonitos."],
  ["🎁","Día 18","¡Una sorpresa inesperada!"],
  ["🌟","Día 19","Cada día estamos más cerca de Navidad."],
@@ -584,7 +584,29 @@ if(day===13){
   window.location.href = "https://ricardogeimstar23.github.io/Navidad-geimsar/dia14.html";
   return;
  }
+if(day===16){
+  const media = document.createElement("div");
+  media.id = "giftMedia";
+  media.style.marginTop = "18px";
 
+  const img = document.createElement("img");
+  img.src = "file_00000000df0881f98f9b4338450f4518.png";
+  img.alt = "Fon de lishi";
+  img.style.width = "100%";
+  img.style.borderRadius = "14px";
+  img.style.display = "block";
+  img.style.cursor = "pointer";
+
+  img.onclick = () => {
+    window.open(
+      "https://canva.link/lu2bim3a0tzil84",
+      "_blank"
+    );
+  };
+
+  media.appendChild(img);
+  document.getElementById("giftText").after(media);
+}
  document.getElementById("modal").classList.add("show");
 confetti();
  if(!opened.includes(day)){

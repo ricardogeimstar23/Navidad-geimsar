@@ -482,74 +482,132 @@ function crearRuleta(){
 }
 
 /* TECLADO */
+
 function crearTeclado(){
  prizeContent.innerHTML=`
   <p>Pulsa las teclas 💗</p>
   <div class="key-output" id="keyOutput"></div>
   <p>Teclas: <strong id="keyCount">0</strong></p>
-  <input id="secretInput" type="text" autocomplete="off"
+  <input id="secretInput" type="text"
+   autocomplete="off"
    placeholder="Escribe aquí"
-   style="width:100%;padding:12px;border-radius:10px">`;
+   style="width:100%;padding:12px;border-radius:10px">
+ `;
+
  let total=0;
  const frase="Lishi me ama mucho, lishi me ama musho";
  const input=document.getElementById("secretInput");
- input.addEventListener("keydown",e=>{
-  if(e.key.length!==1)return;
-  total++;
+
+ input.addEventListener("input",()=>{
+  total+=input.value.length;
   document.getElementById("keyCount").textContent=total;
-  document.getElementById("keyOutput").textContent=frase.slice(0,Math.min(total,frase.length));
+  document.getElementById("keyOutput").textContent=
+   frase.slice(0,Math.min(total,frase.length));
+  input.value="";
  });
- input.addEventListener("input",()=>{input.value=""});
 }
 
 /* CORAZÓN INQUEBRANTABLE */
+
 function crearKatana(){
  prizeContent.innerHTML=`
   <div class="heart-stage" id="heartStage">
    <div class="big-heart" id="bigHeart">❤️</div>
-   <canvas class="heart-canvas" id="heartCanvas"></canvas>
    <div class="sword-cursor" id="swordCursor">🗡️</div>
   </div>
-  <p id="katanaText"></p>`;
+  <p id="katanaText"></p>
+ `;
+
  const stage=document.getElementById("heartStage");
- const canvas=document.getElementById("heartCanvas");
- const ctx=canvas.getContext("2d");
+ const heart=document.getElementById("bigHeart");
  const sword=document.getElementById("swordCursor");
- let trazos=0,dibujando=false;
- function ajustarCanvas(){
-  const rect=stage.getBoundingClientRect();
-  canvas.width=rect.width*devicePixelRatio;
-  canvas.height=rect.height*devicePixelRatio;
-  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
-  ctx.strokeStyle="#ffdc77";ctx.lineWidth=5;
-  ctx.lineCap="round";ctx.lineJoin="round";
- }
- ajustarCanvas();
- canvas.addEventListener("pointerdown",e=>{
-  dibujando=true;trazos++;
-  canvas.setPointerCapture(e.pointerId);
-  const r=canvas.getBoundingClientRect();
-  const px=e.clientX-r.left,py=e.clientY-r.top;
-  ctx.beginPath();ctx.moveTo(px,py);
+
+ let cortes=0;
+ let dibujando=false;
+ let linea=null;
+
+ stage.addEventListener("pointerdown",e=>{
+  dibujando=true;
+  cortes++;
+
+  const r=stage.getBoundingClientRect();
+  const x=e.clientX-r.left;
+  const y=e.clientY-r.top;
+
   sword.style.display="block";
-  sword.style.left=px+"px";sword.style.top=py+"px";
+  sword.style.left=x+"px";
+  sword.style.top=y+"px";
+
+  linea=document.createElement("div");
+  linea.style.position="absolute";
+  linea.style.height="4px";
+  linea.style.width="0px";
+  linea.style.background="#ffdc77";
+  linea.style.borderRadius="10px";
+  linea.style.pointerEvents="none";
+  linea.style.left=x+"px";
+  linea.style.top=y+"px";
+  stage.appendChild(linea);
+
+  heart.animate([
+   {transform:"scale(1,1) rotate(0deg)"},
+   {transform:"scale(1.18,.78) rotate(9deg)"},
+   {transform:"scale(.82,1.15) rotate(-9deg)"},
+   {transform:"scale(1.08,.92) rotate(5deg)"},
+   {transform:"scale(1,1) rotate(0deg)"}
+  ],{
+   duration:650,
+   easing:"ease-out"
+  });
+
+  stage.setPointerCapture(e.pointerId);
  });
- canvas.addEventListener("pointermove",e=>{
-  const r=canvas.getBoundingClientRect();
-  const px=e.clientX-r.left,py=e.clientY-r.top;
-  sword.style.left=px+"px";sword.style.top=py+"px";
-  if(dibujando){ctx.lineTo(px,py);ctx.stroke()}
+
+ stage.addEventListener("pointermove",e=>{
+  if(!dibujando)return;
+
+  const r=stage.getBoundingClientRect();
+  const x=e.clientX-r.left;
+  const y=e.clientY-r.top;
+
+  sword.style.left=x+"px";
+  sword.style.top=y+"px";
+
+  if(linea){
+   const inicioX=parseFloat(linea.style.left);
+   const inicioY=parseFloat(linea.style.top);
+   const dx=x-inicioX;
+   const dy=y-inicioY;
+   const largo=Math.hypot(dx,dy);
+
+   linea.style.width=largo+"px";
+   linea.style.transform=
+    `rotate(${Math.atan2(dy,dx)}rad)`;
+   linea.style.transformOrigin="left center";
+  }
  });
+
  function terminar(){
   if(!dibujando)return;
-  dibujando=false;sword.style.display="none";
-  if(trazos>=5){
-   document.getElementById("katanaText").textContent="asy de inquebrantable es nuestro love,";
+  dibujando=false;
+
+  sword.style.display="none";
+
+  if(linea){
+   linea.remove();
+   linea=null;
+  }
+
+  if(cortes>=5){
+   document.getElementById("katanaText").textContent=
+   "asy de inquebrantable es nuestro love,";
   }
  }
- canvas.addEventListener("pointerup",terminar);
- canvas.addEventListener("pointercancel",terminar);
+
+ stage.addEventListener("pointerup",terminar);
+ stage.addEventListener("pointercancel",terminar);
 }
+
 
 /* BLOQUE MINECRAFT */
 function crearMinecraft(){
@@ -568,7 +626,7 @@ function crearMinecraft(){
   golpes++;
   img.classList.remove("shake");void img.offsetWidth;img.classList.add("shake");
   info.textContent=golpes+" / 9";
-  if(golpes%3===0&&golpes<9)img.src="Bloque"+(golpes/3+1)+".jpg";
+  if(golpes%3===0)img.src="Bloque"+(golpes/3+1)+".jpg";
   if(golpes===9){
    btn.disabled=true;info.textContent="¡BLOQUE ROTO! 💛";
    message.textContent="vez hasta en pixeles teamo,";

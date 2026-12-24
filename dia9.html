@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,850 +6,344 @@
 <title>GEIMSTAR BALLOON POP</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: white;
-  text-align: center;
-  background: radial-gradient(circle at top, #442078, #140b2c 75%);
-  overflow-x: hidden;
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;font-family:Arial,sans-serif;
+  color:white;text-align:center;
+  background:radial-gradient(circle at top,#442078,#140b2c 75%);
 }
-
-header { padding: 22px 10px 8px; }
-
-h1 {
-  color: #ffd66b;
-  font-size: clamp(27px, 7vw, 42px);
-  margin: 5px;
-  text-shadow: 0 0 15px #c58aff;
-}
-
-.subtitle { color: #e3caff; font-size: 14px; }
-
-.game {
-  width: min(95%, 650px);
-  margin: 15px auto;
-  padding: 15px;
-  background: rgba(255,255,255,.07);
-  border: 2px solid #a66bff;
-  border-radius: 22px;
-  box-shadow: 0 0 25px #8c42ff55;
-}
-
-.instructions {
-  color: #ffe6a3;
-  font-size: 14px;
-  margin: 8px;
-}
-
-.ammo {
-  color: #ffd66b;
-  font-weight: bold;
-  font-size: 20px;
-  margin: 15px;
-  text-shadow: 0 0 10px #ffcf66;
-}
-
-.wall {
-  position: relative;
-  width: 100%;
-  height: 340px;
-  overflow: hidden;
-  border: 9px solid #7541b8;
-  border-radius: 15px;
-  background: repeating-linear-gradient(
-    90deg,
-    #28143f 0px,
-    #28143f 35px,
-    #321a4e 36px,
-    #321a4e 70px
-  );
-  box-shadow: inset 0 0 25px #000;
-}
-
-.balloons {
-  position: absolute;
-  inset: 20px 8px 35px;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: repeat(3, 1fr);
-  gap: 8px;
-  align-items: center;
-  justify-items: center;
-}
-
-.balloon {
-  position: relative;
-  width: clamp(42px, 12vw, 65px);
-  height: clamp(55px, 15vw, 78px);
-  border-radius: 50% 50% 46% 46%;
-  box-shadow:
-    inset -8px -7px 12px #0004,
-    inset 7px 6px 10px #fff6,
-    0 0 12px currentColor;
-  transition: transform .2s, opacity .2s;
-}
-
-.balloon::after {
-  content: "";
-  position: absolute;
-  bottom: -8px;
-  left: 46%;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-top: 9px solid currentColor;
-}
-
-.balloon.popped {
-  transform: scale(0);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.aim {
-  position: absolute;
-  z-index: 5;
-  width: 32px;
-  height: 32px;
-  left: 50px;
-  top: 50px;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.aim::before {
-  content: "🎯";
-  font-size: 30px;
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-
-.dart {
-  position: absolute;
-  z-index: 8;
-  font-size: 30px;
-  display: none;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-}
-
-.wall.shake { animation: shake .2s; }
-
-@keyframes shake {
-  0%,100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
-}
-
-.controls { margin-top: 15px; }
-
-button {
-  border: none;
-  border-radius: 30px;
-  padding: 15px 28px;
-  font-size: 17px;
-  font-weight: bold;
-  background: linear-gradient(135deg, #ffe17c, #ffb62e);
-  color: #321343;
-  cursor: pointer;
-  box-shadow: 0 0 18px #ffcf66;
-}
-
-button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
-
-.status {
-  margin: 12px;
-  color: #ffe4a0;
-  min-height: 22px;
-}
-
-.prize {
-  display: none;
-  padding: 22px;
-  margin-top: 15px;
-  border: 2px solid #ffd66b;
-  border-radius: 18px;
-  background: #32164d;
-  animation: appear .5s;
-}
-
-.prize h2 { color: #ffdc77; }
-
-.prize-link {
-  display: inline-block;
-  margin: 12px auto;
-  text-decoration: none;
-  border-radius: 30px;
-  padding: 15px 22px;
-  font-size: 16px;
-  font-weight: bold;
-  background: linear-gradient(135deg, #ffe17c, #ffb62e);
-  color: #321343;
-  box-shadow: 0 0 18px #ffcf66;
-}
-
-@keyframes appear {
-  from { transform: scale(.7); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-.footer {
-  color: #bfa5dd;
-  font-size: 12px;
-  padding: 15px;
-}
+header{padding:22px 10px 8px}
+h1{color:#ffd66b;font-size:clamp(27px,7vw,42px);margin:5px;text-shadow:0 0 15px #c58aff}
+.subtitle{color:#e3caff;font-size:14px}
+.game{width:min(95%,650px);margin:15px auto;padding:15px;background:#ffffff12;border:2px solid #a66bff;border-radius:22px}
+.instructions{color:#ffe6a3;font-size:14px}
+.wall{position:relative;width:100%;height:390px;overflow:hidden;border:9px solid #7541b8;border-radius:15px;background:#28143f}
+.balloons{position:absolute;inset:15px 7px 30px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:5px;align-items:center;justify-items:center}
+.balloon{width:clamp(43px,15vw,68px);height:clamp(55px,18vw,82px);border-radius:50%;box-shadow:inset -8px -7px 12px #0004,inset 7px 6px 10px #fff6,0 0 12px currentColor;transition:.2s}
+.balloon.popped{transform:scale(0);opacity:0;pointer-events:none}
+.aim{position:absolute;z-index:5;width:32px;height:32px;left:50px;top:50px;transform:translate(-50%,-50%);pointer-events:none}
+.aim:before{content:"🎯";font-size:30px}
+.dart{position:absolute;z-index:8;font-size:30px;display:none;pointer-events:none;transform:translate(-50%,-50%)}
+button{border:0;border-radius:30px;padding:13px 21px;margin:5px;font-size:16px;font-weight:bold;background:linear-gradient(135deg,#ffe17c,#ffb62e);color:#321343;cursor:pointer}
+button:disabled{opacity:.4}
+.status{color:#ffe4a0;min-height:22px}
+.prize{display:none;padding:18px;margin-top:15px;border:2px solid #ffd66b;border-radius:18px;background:#32164d}
+.prize h2{color:#ffdc77}
+.prize-content{line-height:1.55;overflow-wrap:anywhere}
+.prize-content img,.prize-content video{display:block;max-width:100%;max-height:360px;margin:12px auto;border-radius:12px}
+.prize-link{display:inline-block;margin:12px auto;padding:14px 20px;border-radius:30px;background:#ffe17c;color:#321343;text-decoration:none;font-weight:bold}
+.heart-rain{font-size:25px;line-height:2}
+.big-heart{font-size:90px}
+.key-output{min-height:38px;padding:10px;background:#180d2a;border-radius:10px;font-size:20px}
+.roulette{width:240px;height:240px;border-radius:50%;margin:15px auto;background:conic-gradient(#ff76a8 0 75%,#ffe17c 75%);border:8px solid #fff0c2;display:grid;place-items:center}
+.roulette span{background:#32164d;border-radius:50%;padding:25px;font-weight:bold}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>⭐ GEIMSTAR ⭐</h1>
-  <div class="subtitle">BALLOON POP · FERIA GEIMSTAR</div>
+<h1>⭐ GEIMSTAR ⭐</h1>
+<div class="subtitle">BALLOON POP · FERIA GEIMSTAR</div>
 </header>
 
 <div class="game">
+<h2>🎈 ¡Revienta los globos!</h2>
+<p class="instructions">Apunta con la mira y presiona LANZAR DARDO. ¡Tienes lanzamientos infinitos!</p>
+<div>🏹 Lanzamientos restantes: ∞</div>
 
-  <h2>🎈 ¡Revienta los globos!</h2>
-
-  <p class="instructions">
-    Apunta con la mira y presiona LANZAR DARDO.
-    ¡Tienes lanzamientos infinitos en modo de prueba!
-  </p>
-
-  <div class="ammo" id="ammo">
-    🏹 Lanzamientos restantes: ∞
-  </div>
-
-  <div class="wall" id="wall">
-    <div class="balloons" id="balloons"></div>
-    <div class="aim" id="aim"></div>
-    <div class="dart" id="dart">🏹</div>
-  </div>
-
-  <div class="controls">
-    <button id="launch">🎯 LANZAR DARDO</button>
-    <p class="status" id="status">¡Que comience el juego!</p>
-  </div>
-
-  <div class="prize" id="prize">
-    <h2>⭐ ¡PREMIO GEIMSTAR! ⭐</h2>
-    <p id="prizeText"></p>
-    <div id="prizeLinks"></div>
-    <button id="continue">CONTINUAR</button>
-  </div>
-
+<div class="wall" id="wall">
+<div class="balloons" id="balloons"></div>
+<div class="aim" id="aim"></div>
+<div class="dart" id="dart">🏹</div>
 </div>
 
-<div class="footer">
-  HECHO CON 💛 POR GEIMSTAR · 2026
+<button id="launch">🎯 LANZAR DARDO</button>
+<p class="status" id="status">¡Que comience el juego!</p>
+
+<div class="prize" id="prize">
+<h2 id="prizeTitle">⭐ ¡PREMIO GEIMSTAR! ⭐</h2>
+<div class="prize-content" id="prizeContent"></div>
+<button id="continue">CONTINUAR</button>
+</div>
+</div>
+
+<div style="color:#bfa5dd;font-size:12px;padding:15px">
+HECHO CON 💛 POR GEIMSTAR · 2026
 </div>
 
 <script>
-
-// ==================================
-// CONFIGURACIÓN
-// ==================================
-
-const MODO_PRUEBA = true;
-
-// ==================================
-// ENLACES DE LOS REGALOS
-// ==================================
-
-const LINKS = {
-  canva: "https://canva.link/n8s1hw5kpwo60mb",
-
-  rasca: "",
-  imagen: "",
-  audio: ""
-};
-
-// ==================================
-// LOS 6 REGALOS ESPECIALES
-// ==================================
-
-const regalos = [
-
-  {
-    nombre: "💋 CUPÓN DE 23,000 BESITOS",
-    descripcion:
-      "¡Has ganado un cupón especial de 23,000 besitos! 💗",
-    link: ""
-  },
-
-  {
-    nombre: "",
-    descripcion:
-      " 💜",
-    link: "file_0000000016f881f98134f52cb39669d2.png"
-  },
-
-  {
-    nombre: "🎟️ GEIMSTAR RASCA Y DESCUBRE",
-    descripcion:
-      "¡Tienes un boleto especial! Descubre qué sorpresa te espera.",
-    link: LINKS.rasca
-  },
-
-  {
-    nombre: "🎁 SORPRESA ESPECIAL DE CANVA",
-    descripcion:
-      "¡Has encontrado una sorpresa preparada especialmente para ti!",
-    link: LINKS.canva
-  },
-
-  {
-    nombre: "💬 MENSAJE ESPECIAL",
-    descripcion:
-      "¡ESTÁS BIEN ERMOSOTA MIAMOOORRRR! 😂",
-    link: LINKS.imagen
-  },
-
-  {
-    nombre: "🎙️ AUDIO SORPRESA GEIMSTAR",
-    descripcion:
-      "¡Has desbloqueado un audio especial para ti! 💛",
-    link: LINKS.audio
-  }
-
+const premios = [
+{nombre:"💗 LLUVIA DE CORAZONES",tipo:"corazones"},
+{nombre:"🌷 ERMOSOTA",tipo:"imagen",archivo:"Ermosota.png",texto:"Mi vida es maravillosa<br>Desde que llegaste<br>Y ute que es la mas presyosa<br>Quielo k sepas k plometo siemple amalte"},
+{nombre:"🎬 VIDEO SORPRESA",tipo:"video",archivo:"GLGLGLGLGL.mp4"},
+{nombre:"💛 UN MENSAJITO",tipo:"texto",texto:"TEAMOMIAMOR, aaaauuuu 4👄"},
+{nombre:"⭐ BRILLAS MI VIDA",tipo:"brillo"},
+{nombre:"🎡 RULETA GEIMSTAR",tipo:"ruleta"},
+{nombre:"💋 23,000 BESITOS",tipo:"imagen",archivo:"23milbesos.png",texto:"¡Has ganado un cupón especial de 23,000 besitos! 💗"},
+{nombre:"😂 EL CHAVO DEL OCHO",tipo:"imagen",archivo:"8.png",texto:"ia se k ño soi el chavo del osho<br>No soi humilde cm el tal vez<br>Pero sy kieles te kuelo hace rei kada vez<br>Y te podria decir: eso eso eso eso,<br>O decirle churrumino a las moskas, pelo cm<br>Ñu te gusta el chavo del 8, os simplemente sere io"},
+{nombre:"⌨️ MENSAJE SECRETO",tipo:"teclado"},
+{nombre:"🎁 SORPRESA DE CANVA",tipo:"link",url:"https://canva.link/n8s1hw5kpwo60mb",texto:"¡Has encontrado una sorpresa preparada especialmente para ti!"},
+{nombre:"💗 CORAZÓN INQUEBRANTABLE",tipo:"katana"},
+{nombre:"🎟️ GEIMSTAR RASCA Y DESCUBRE",tipo:"link",url:"https://ricardogeimstar23.github.io/Navidad-geimsar/Rascaygana.html",texto:"¡Tienes un boleto especial! Descubre qué sorpresa te espera."},
+{nombre:"💜 CUATRO MOMENTOS",tipo:"imagen",archivo:"2y3.png"},
+{nombre:"⛏️ BLOQUE GEIMSTAR",tipo:"minecraft"},
+{nombre:"👑 PARA MI PRINCESA",tipo:"imagen",archivo:"Princesa.png",texto:"Un día consintiéndote como la reina que eres. 👑💜"},
+{nombre:"✨ ÚLTIMA SORPRESA",tipo:"link",url:"https://canva.link/uyvxpck9szdp890",texto:"¡Una última sorpresa especial para ti! 💛"}
 ];
 
-// ==================================
-// 9 PREMIOS EXTRA
-// ==================================
+const colores=["#ff3b5c","#ffcf36","#36c8ff","#a95cff","#43e58a","#ff75d5","#ff8c38"];
+const balloons=document.getElementById("balloons");
+const wall=document.getElementById("wall");
+const aim=document.getElementById("aim");
+const dart=document.getElementById("dart");
+const launch=document.getElementById("launch");
+const statusText=document.getElementById("status");
+const prize=document.getElementById("prize");
+const prizeTitle=document.getElementById("prizeTitle");
+const prizeContent=document.getElementById("prizeContent");
+const continueButton=document.getElementById("continue");
 
-const extras = [
+let globos=[],x=50,y=50,vx=3.5,vy=2.5;
+let jugando=true,disparando=false;
 
-  {
-    nombre: "💌 CARTA ESPECIAL",
-    descripcion: "Una carta especial para ti. 💌"
-  },
-
-  {
-    nombre: "💛 1000 BESITOS",
-    descripcion: "¡Te debo 1000 besitos! 💛"
-  },
-
-  {
-    nombre: "🎵 CANCIÓN DEDICADA",
-    descripcion: "Una canción dedicada especialmente para ti."
-  },
-
-  {
-    nombre: "🌹 UNA SORPRESA",
-    descripcion: "Una sorpresa muy especial. 🌹"
-  },
-
-  {
-    nombre: "⭐ MI PERSONA FAVORITA",
-    descripcion: "Eres una persona muy especial para mí. ⭐"
-  },
-
-  {
-    nombre: "🎟️ CUPÓN GEIMSTAR",
-    descripcion: "¡Has ganado un cupón sorpresa GEIMSTAR!"
-  },
-
-  {
-    nombre: "💖 MUCHO CARIÑO",
-    descripcion: "¡Te quiero muchísimo! 💖"
-  },
-
-  {
-    nombre: "✨ ESTRELLA GEIMSTAR",
-    descripcion: "Una estrella especial para ti. ✨"
-  },
-
-  {
-    nombre: "🎀 REGALO SORPRESA",
-    descripcion: "¡Todavía hay muchas sorpresas para ti!"
-  }
-
-];
-
-// ==================================
-// MEZCLAR LOS 15 PREMIOS
-// ==================================
-
-function mezclar(array) {
-
-  const copia = [...array];
-
-  for (let i = copia.length - 1; i > 0; i--) {
-
-    const j = Math.floor(Math.random() * (i + 1));
-
-    [copia[i], copia[j]] = [copia[j], copia[i]];
-
-  }
-
-  return copia;
-
+for(let i=0;i<16;i++){
+ const b=document.createElement("div");
+ b.className="balloon";
+ b.style.background=colores[i%colores.length];
+ b.style.color=colores[i%colores.length];
+ b.dataset.index=i;
+ balloons.appendChild(b);
+ globos.push(b);
 }
 
-const premios = mezclar([
-  ...regalos,
-  ...extras
-]);
-
-// ==================================
-// ELEMENTOS
-// ==================================
-
-const balloons = document.getElementById("balloons");
-const aim = document.getElementById("aim");
-const wall = document.getElementById("wall");
-const dart = document.getElementById("dart");
-const launch = document.getElementById("launch");
-const statusText = document.getElementById("status");
-const prizeBox = document.getElementById("prize");
-const prizeText = document.getElementById("prizeText");
-const prizeLinks = document.getElementById("prizeLinks");
-const continueButton = document.getElementById("continue");
-const ammo = document.getElementById("ammo");
-
-const colores = [
-  "#ff3b5c", "#ffcf36", "#36c8ff",
-  "#a95cff", "#43e58a", "#ff75d5",
-  "#ff8c38"
-];
-
-// ==================================
-// PROGRESO
-// ==================================
-
-const STORAGE_KEY = "geimstarBalloonPop_v2";
-
-let guardado = {};
-
-try {
-  guardado = JSON.parse(
-    localStorage.getItem(STORAGE_KEY)
-  ) || {};
-} catch (e) {
-  guardado = {};
+function moverMira(){
+ if(jugando&&!disparando){
+  const maxX=wall.clientWidth-25,maxY=wall.clientHeight-25;
+  x+=vx;y+=vy;
+  if(x<=20||x>=maxX){vx*=-1;x=Math.max(20,Math.min(x,maxX))}
+  if(y<=20||y>=maxY){vy*=-1;y=Math.max(20,Math.min(y,maxY))}
+  aim.style.left=x+"px";aim.style.top=y+"px";
+ }
+ requestAnimationFrame(moverMira);
 }
-
-let lanzamientosUsados = MODO_PRUEBA
-  ? 0
-  : Math.min(3, Math.max(0, Number(guardado.usados) || 0));
-
-let lanzamientos = MODO_PRUEBA
-  ? Infinity
-  : 3 - lanzamientosUsados;
-
-let globosExplotados = MODO_PRUEBA
-  ? []
-  : (Array.isArray(guardado.explotados)
-      ? guardado.explotados.filter(
-          i => Number.isInteger(i) && i >= 0 && i < 15
-        )
-      : []);
-
-let premioPendiente = MODO_PRUEBA
-  ? null
-  : (guardado.premioPendiente || null);
-
-let terminado = MODO_PRUEBA
-  ? false
-  : guardado.terminado === true;
-
-if (lanzamientos <= 0 && !premioPendiente) {
-  terminado = true;
-}
-
-function guardarProgreso() {
-
-  if (MODO_PRUEBA) return;
-
-  try {
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      usados: lanzamientosUsados,
-      explotados: globosExplotados,
-      premioPendiente: premioPendiente,
-      terminado: terminado,
-      premios: premios
-    }));
-
-  } catch (e) {
-    console.error("No se pudo guardar:", e);
-  }
-
-}
-
-// ==================================
-// VARIABLES
-// ==================================
-
-let globos = [];
-
-let x = 50;
-let y = 50;
-
-let vx = 3.5;
-let vy = 2.5;
-
-let jugando = !terminado && !premioPendiente;
-let disparando = false;
-
-// ==================================
-// CONTADOR
-// ==================================
-
-function actualizarLanzamientos() {
-
-  ammo.textContent = MODO_PRUEBA
-    ? "🏹 Lanzamientos restantes: ∞"
-    : "🏹 Lanzamientos restantes: " + lanzamientos;
-
-}
-
-// ==================================
-// CREAR LOS 15 GLOBOS
-// ==================================
-
-for (let i = 0; i < 15; i++) {
-
-  const balloon = document.createElement("div");
-
-  balloon.className = "balloon";
-
-  balloon.style.background = colores[i % colores.length];
-  balloon.style.color = colores[i % colores.length];
-
-  balloon.dataset.premio = premios[i].nombre;
-  balloon.dataset.descripcion = premios[i].descripcion;
-  balloon.dataset.link = premios[i].link || "";
-
-  if (globosExplotados.includes(i)) {
-    balloon.classList.add("popped");
-  }
-
-  balloons.appendChild(balloon);
-  globos.push(balloon);
-
-}
-
-// ==================================
-// RECUPERAR ESTADO
-// ==================================
-
-actualizarLanzamientos();
-
-if (premioPendiente) {
-
-  prizeBox.style.display = "block";
-  prizeText.textContent = premioPendiente;
-  launch.disabled = true;
-
-} else if (terminado) {
-
-  launch.disabled = true;
-
-  statusText.textContent =
-    "⭐ ¡FIN DE LA PARTIDA! Ya utilizaste tus 3 lanzamientos.";
-
-} else if (lanzamientosUsados > 0) {
-
-  statusText.textContent =
-    "¡Bienvenida de nuevo! Tus lanzamientos se conservaron. 💛";
-
-}
-
-// ==================================
-// MOVIMIENTO DE LA MIRA
-// ==================================
-
-function moverMira() {
-
-  if (jugando && !disparando) {
-
-    const maxX = wall.clientWidth - 25;
-    const maxY = wall.clientHeight - 25;
-
-    x += vx;
-    y += vy;
-
-    if (x <= 20 || x >= maxX) {
-      vx *= -1;
-      x = Math.max(20, Math.min(x, maxX));
-    }
-
-    if (y <= 20 || y >= maxY) {
-      vy *= -1;
-      y = Math.max(20, Math.min(y, maxY));
-    }
-
-    if (Math.random() < 0.025) {
-
-      vx = Math.random() * 8 - 4;
-      vy = Math.random() * 8 - 4;
-
-      if (Math.abs(vx) < 1.5) vx = 2.5;
-      if (Math.abs(vy) < 1.5) vy = -2.5;
-
-    }
-
-    aim.style.left = x + "px";
-    aim.style.top = y + "px";
-
-  }
-
-  requestAnimationFrame(moverMira);
-
-}
-
 moverMira();
 
-// ==================================
-// LANZAR DARDO
-// ==================================
+launch.addEventListener("click",()=>{
+ if(!jugando||disparando)return;
+ disparando=true;launch.disabled=true;
+ const tx=x,ty=y,wr=wall.getBoundingClientRect();
+ let objetivo=null;
 
-launch.addEventListener("click", () => {
-
-  if (!jugando || disparando || lanzamientos <= 0 || terminado) {
-    return;
+ for(const b of globos){
+  if(b.classList.contains("popped"))continue;
+  const r=b.getBoundingClientRect();
+  const cx=r.left+r.width/2-wr.left;
+  const cy=r.top+r.height/2-wr.top;
+  if(Math.hypot(cx-tx,cy-ty)<Math.max(r.width,r.height)*.55+12){
+   objetivo=b;break;
   }
+ }
 
-  if (!MODO_PRUEBA) {
+ const sx=wall.clientWidth/2,sy=wall.clientHeight-20;
+ const inicio=performance.now();
+ dart.style.display="block";
 
-    lanzamientosUsados++;
-    lanzamientos--;
-
-    guardarProgreso();
-    actualizarLanzamientos();
-
+ function animar(ahora){
+  const p=Math.min((ahora-inicio)/550,1);
+  dart.style.left=sx+(tx-sx)*p+"px";
+  dart.style.top=sy+(ty-sy)*p+"px";
+  if(p<1)requestAnimationFrame(animar);
+  else{
+   dart.style.display="none";
+   if(objetivo)acertar(objetivo);
+   else fallar();
   }
-
-  disparando = true;
-  launch.disabled = true;
-
-  const objetivoX = x;
-  const objetivoY = y;
-
-  const wallRect = wall.getBoundingClientRect();
-
-  let globoObjetivo = null;
-
-  for (const globo of globos) {
-
-    if (globo.classList.contains("popped")) continue;
-
-    const rect = globo.getBoundingClientRect();
-
-    const centroX =
-      rect.left + rect.width / 2 - wallRect.left;
-
-    const centroY =
-      rect.top + rect.height / 2 - wallRect.top;
-
-    const distancia = Math.hypot(
-      centroX - objetivoX,
-      centroY - objetivoY
-    );
-
-    if (
-      distancia <
-      Math.max(rect.width, rect.height) * 0.55 + 12
-    ) {
-
-      globoObjetivo = globo;
-      break;
-
-    }
-
-  }
-
-  const inicioX = wall.clientWidth / 2;
-  const inicioY = wall.clientHeight - 20;
-
-  dart.style.display = "block";
-  dart.style.left = inicioX + "px";
-  dart.style.top = inicioY + "px";
-
-  statusText.textContent = "¡Dardo en camino! 🏹";
-
-  const inicio = performance.now();
-  const duracion = 550;
-
-  function animarDardo(ahora) {
-
-    const progreso = Math.min(
-      (ahora - inicio) / duracion,
-      1
-    );
-
-    dart.style.left =
-      inicioX + (objetivoX - inicioX) * progreso + "px";
-
-    dart.style.top =
-      inicioY + (objetivoY - inicioY) * progreso + "px";
-
-    if (progreso < 1) {
-
-      requestAnimationFrame(animarDardo);
-
-    } else {
-
-      dart.style.display = "none";
-
-      if (globoObjetivo) {
-        acertar(globoObjetivo);
-      } else {
-        fallar();
-      }
-
-    }
-
-  }
-
-  requestAnimationFrame(animarDardo);
-
+ }
+ requestAnimationFrame(animar);
 });
 
-// ==================================
-// SI FALLA
-// ==================================
-
-function fallar() {
-
-  wall.classList.add("shake");
-
-  disparando = false;
-
-  if (lanzamientos <= 0) {
-
-    terminado = true;
-    jugando = false;
-
-    guardarProgreso();
-
-    statusText.textContent =
-      "¡FIN DE LA PARTIDA! No te quedan lanzamientos. ⭐";
-
-  } else {
-
-    statusText.textContent = MODO_PRUEBA
-      ? "¡Casi! Fallaste. ¡Inténtalo otra vez! 🎯"
-      : "¡Casi! Fallaste. Te quedan " + lanzamientos + " lanzamientos.";
-
-  }
-
-  setTimeout(() => {
-
-    wall.classList.remove("shake");
-    launch.disabled = lanzamientos <= 0;
-
-  }, 500);
-
+function fallar(){
+ disparando=false;
+ wall.classList.add("shake");
+ statusText.textContent="¡Casi! ¡Inténtalo otra vez! 🎯";
+ setTimeout(()=>{
+  wall.classList.remove("shake");
+  launch.disabled=false;
+ },450);
 }
 
-// ==================================
-// MOSTRAR PREMIO
-// ==================================
-
-function acertar(globo) {
-
-  globo.classList.add("popped");
-
-  const indice = globos.indexOf(globo);
-
-  if (!globosExplotados.includes(indice)) {
-    globosExplotados.push(indice);
-  }
-
-  const nombre = globo.dataset.premio;
-  const descripcion = globo.dataset.descripcion;
-  const link = globo.dataset.link;
-
-  premioPendiente = nombre;
-
-  prizeText.textContent = descripcion;
-
-  prizeLinks.innerHTML = "";
-
-  if (link) {
-
-    const enlace = document.createElement("a");
-
-    enlace.className = "prize-link";
-    enlace.textContent = "🎁 ABRIR MI REGALO";
-    enlace.href = link;
-    enlace.target = "_blank";
-    enlace.rel = "noopener noreferrer";
-
-    prizeLinks.appendChild(enlace);
-
-  }
-
-  prizeBox.style.display = "block";
-
-  statusText.textContent =
-    "¡BOOM! ¡Le diste al globo! 🎈";
-
-  jugando = false;
-  disparando = false;
-
-  guardarProgreso();
-
+function imagen(archivo){
+ const img=document.createElement("img");
+ img.src=archivo;
+ img.alt=archivo;
+ img.onerror=()=>{img.alt="No se encontró "+archivo+"; comprueba que esté junto al HTML."};
+ prizeContent.appendChild(img);
 }
 
-// ==================================
-// CONTINUAR
-// ==================================
+function enlace(url){
+ const a=document.createElement("a");
+ a.className="prize-link";
+ a.href=url;
+ a.target="_blank";
+ a.rel="noopener noreferrer";
+ a.textContent="🎁 ABRIR MI REGALO";
+ prizeContent.appendChild(a);
+}
 
-continueButton.addEventListener("click", () => {
+function acertar(globo){
+ globo.classList.add("popped");
+ const i=Number(globo.dataset.index);
+ const p=premios[i];
+ jugando=false;disparando=false;launch.disabled=true;
+ prizeTitle.textContent="⭐ "+p.nombre+" ⭐";
+ mostrarPremio(p);
+ prize.style.display="block";
+ statusText.textContent="¡BOOM! ¡Descubriste el regalo "+(i+1)+" de 16! 🎈";
+}
 
-  prizeBox.style.display = "none";
+function mostrarPremio(p){
+ prizeContent.innerHTML="";
+ if(p.text){
+  const t=document.createElement("p");
+  t.innerHTML=p.text;
+  prizeContent.appendChild(t);
+ }
 
-  premioPendiente = null;
+ switch(p.tipo){
+ case"corazones":{
+  const d=document.createElement("div");
+  d.className="heart-rain";
+  d.textContent="❤️ TE AMO ❤️ TE AMO ❤️ TE AMO ❤️ TE AMO ❤️";
+  prizeContent.appendChild(d);
+  break;
+ }
+ case"imagen":imagen(p.archivo);break;
+ case"video":{
+  const v=document.createElement("video");
+  v.src=p.archivo;v.controls=true;v.playsInline=true;
+  prizeContent.appendChild(v);
+  break;
+ }
+ case"link":enlace(p.url);break;
+ case"texto":break;
 
-  if (lanzamientos <= 0) {
+ case"brillo":{
+  const m=document.createElement("p");
+  m.textContent="Primero, sube el brillo de tu celular al máximo.";
+  prizeContent.appendChild(m);
+  const btn=document.createElement("button");
+  btn.textContent="YA LO SUBÍ";
+  btn.onclick=()=>{
+   prizeContent.innerHTML="";
+   imagen("Brillo.png");
+   const t=document.createElement("p");
+   t.textContent="asy de mucho iluminas mi vida, mi bida";
+   prizeContent.appendChild(t);
+  };
+  prizeContent.appendChild(btn);
+  break;
+ }
 
-    terminado = true;
-    jugando = false;
-    disparando = false;
+ case"ruleta":{
+  const d=document.createElement("div");
+  d.className="roulette";
+  d.innerHTML="<span>¿QUÉ SALDRÁ?</span>";
+  prizeContent.appendChild(d);
+  const btn=document.createElement("button");
+  btn.textContent="GIRAR RULETA";
+  btn.onclick=()=>{
+   btn.disabled=true;
+   d.animate([{transform:"rotate(0deg)"},{transform:"rotate(1440deg)"}],{duration:1800,easing:"ease-out"});
+   setTimeout(()=>{
+    d.innerHTML="<span>¡TE AMO! 💛</span>";
+   },1800);
+  };
+  prizeContent.appendChild(btn);
+  break;
+ }
 
-    launch.disabled = true;
+ case"teclado":{
+  const note=document.createElement("p");
+  note.textContent="Pulsa las teclas. No se mostrará lo que escribas.";
+  prizeContent.appendChild(note);
+  const out=document.createElement("div");
+  out.className="key-output";
+  prizeContent.appendChild(out);
+  const input=document.createElement("input");
+  input.placeholder="Pulsa aquí y escribe";
+  input.autocomplete="off";
+  input.style.cssText="width:100%;padding:12px;border-radius:10px;margin-top:10px";
+  input.addEventListener("input",()=>{
+   const n=(out.dataset.count||0)*1+input.value.length;
+   out.dataset.count=n;
+   const frase="Lishi me ama mucho lishi me ama musho ";
+   out.textContent=frase.slice(0,n);
+   input.value="";
+  });
+  prizeContent.appendChild(input);
+  break;
+ }
 
-    statusText.textContent =
-      "⭐ ¡FIN DE LA PARTIDA! Se acabaron tus 3 lanzamientos.";
+ case"katana":{
+  const h=document.createElement("div");
+  h.className="big-heart";h.textContent="❤️";
+  prizeContent.appendChild(h);
+  const btn=document.createElement("button");
+  btn.textContent="⚔️ INTENTAR PARTIR";
+  let intentos=0;
+  btn.onclick=()=>{
+   intentos++;
+   h.animate([
+    {transform:"scale(1)"},
+    {transform:"scale(1.25,.75) rotate(12deg)"},
+    {transform:"scale(.8,1.2) rotate(-10deg)"},
+    {transform:"scale(1)"}
+   ],{duration:450});
+   if(intentos>=4){
+    btn.disabled=true;
+    const t=document.createElement("p");
+    t.textContent="asy de inquebrantable es nuestro love,";
+    prizeContent.appendChild(t);
+   }
+  };
+  prizeContent.appendChild(btn);
+  break;
+ }
 
-    guardarProgreso();
+ case"minecraft":{
+  let etapa=1,golpes=0;
+  const img=document.createElement("img");
+  img.src="Bloque1.jpg";img.className="block-img";
+  prizeContent.appendChild(img);
+  const info=document.createElement("p");
+  info.textContent="¡Toca el bloque 3 veces para romperlo!";
+  prizeContent.appendChild(info);
+  const btn=document.createElement("button");
+  btn.textContent="⛏️ GOLPEAR BLOQUE";
+  btn.onclick=()=>{
+   golpes++;
+   if(golpes%3===0&&etapa<4){
+    etapa++;img.src="Bloque"+etapa+".jpg";
+    info.textContent=etapa===4?"¡Bloque roto!":"¡Sigue golpeando!";
+   }
+   if(etapa===4){
+    btn.disabled=true;
+    info.textContent="vez hasta en pixeles teamo,";
+   }
+  };
+  prizeContent.appendChild(btn);
+  break;
+ }
+ }
+}
 
-    return;
-
-  }
-
-  jugando = true;
-  disparando = false;
-
-  launch.disabled = false;
-
-  statusText.textContent = MODO_PRUEBA
-    ? "¡Sigue probando! Tienes dardos infinitos. 💛"
-    : "¡Todavía tienes lanzamientos! 💛";
-
-  guardarProgreso();
-
+continueButton.addEventListener("click",()=>{
+ prize.style.display="none";
+ jugando=true;disparando=false;
+ launch.disabled=false;
+ statusText.textContent="¡Sigue descubriendo las sorpresas! 💛";
 });
-
-// ==================================
-// GUARDAR ESTADO INICIAL
-// ==================================
-
-guardarProgreso();
-
 </script>
-
 </body>
 </html>

@@ -485,28 +485,30 @@ function crearRuleta(){
 
 function crearTeclado(){
  prizeContent.innerHTML=`
-  <p>Pulsa las teclas 💗</p>
-  <div class="key-output" id="keyOutput"></div>
-  <p>Teclas: <strong id="keyCount">0</strong></p>
-  <input id="secretInput" type="text"
+  <p>Escribe esta frase todas las veces que quieras 💗</p>
+
+  <input
+   id="secretInput"
+   type="text"
    autocomplete="off"
-   placeholder="Escribe aquí"
-   style="width:100%;padding:12px;border-radius:10px">
+   placeholder="Lishi te ama musho..."
+   style="
+    width:100%;
+    box-sizing:border-box;
+    padding:18px;
+    border-radius:15px;
+    font-size:20px;
+    text-align:center;
+    color:#35164d;
+    background:white;
+    border:3px solid #ffdc77;
+   ">
+
+  <p style="margin-top:12px;color:#ffe69a">
+   Lishi te ama musho 💗
+  </p>
  `;
-
- let total=0;
- const frase="Lishi me ama mucho, lishi me ama musho";
- const input=document.getElementById("secretInput");
-
- input.addEventListener("input",()=>{
-  total+=input.value.length;
-  document.getElementById("keyCount").textContent=total;
-  document.getElementById("keyOutput").textContent=
-   frase.slice(0,Math.min(total,frase.length));
-  input.value="";
- });
 }
-
 /* CORAZÓN INQUEBRANTABLE */
 
 function crearKatana(){

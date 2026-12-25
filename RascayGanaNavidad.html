@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEIMSTAR - Rasca y Gana</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top, #a43b43, transparent 55%),
+    linear-gradient(145deg, #420d1b, #851e32, #3d0b1b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+  color: white;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: clamp(27px, 7vw, 38px);
+  color: #ffdf8a;
+  text-shadow: 0 3px 12px #0008;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #ffe8c1;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: linear-gradient(145deg, #fff1c5, #e8bd65);
+  padding: 13px;
+  border-radius: 25px;
+  box-shadow: 0 12px 35px #0008;
+  border: 3px solid #ffdc8b;
+}
+
+.card-inner {
+  background: #fff9e9;
+  border-radius: 17px;
+  padding: 20px 13px;
+  position: relative;
+  overflow: hidden;
+}
+
+.decoration {
+  color: #a66a23;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.scratch-area {
+  width: 100%;
+  height: 280px;
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  touch-action: none;
+  background: #fff4d7;
+  border: 2px solid #d7a94c;
+}
+
+.hidden-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 18px;
+  background:
+    radial-gradient(circle, #fff8e4, #ffe7ad);
+  color: #9a2635;
+  text-align: center;
+}
+
+.message {
+  font-family: Arial Black, Arial, sans-serif;
+  font-weight: 900;
+  font-size: clamp(23px, 6vw, 31px);
+  line-height: 1.5;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+  text-shadow: 1px 2px 0 #f4d28a;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.instruction {
+  margin-top: 17px;
+  color: #8b5520;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.footer {
+  margin-top: 22px;
+  color: #ffe1a1;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.heart {
+  position: fixed;
+  top: -40px;
+  z-index: 10;
+  pointer-events: none;
+  animation: fall linear forwards;
+  color: #ffd76c;
+  text-shadow: 0 0 12px #ffb700;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(115vh) rotate(600deg);
+    opacity: 0;
+  }
+}
+
+#complete {
+  display: none;
+  margin-top: 16px;
+  color: #ffe5a5;
+  font-size: 17px;
+  font-weight: bold;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>✨ ¡UNA SORPRESITA! ✨</h1>
+
+  <div class="subtitle">
+    Tengo un mensajito especial para ti... 💛
+  </div>
+
+  <div class="card">
+    <div class="card-inner">
+
+      <div class="decoration">🎄 ✨ 🎁 ✨ 🎄</div>
+
+      <div class="scratch-area" id="scratchArea">
+
+        <div class="hidden-message">
+          <div style="font-size:30px;margin-bottom:12px;">
+            💛 🎄 💛
+          </div>
+
+          <div class="message">
+            FELIIIIII NAVIDAAAA MIAMOOOOORRR Y PLOSPERO AÑO NUEVOOOO!!💛💛
+          </div>
+
+          <div style="font-size:30px;margin-top:12px;">
+            ✨ 💛 ✨
+          </div>
+        </div>
+
+        <canvas id="scratchCanvas"></canvas>
+
+      </div>
+
+      <div class="instruction">
+        👆 ¡RASCA AQUÍ PARA DESCUBRIRLO!
+      </div>
+
+    </div>
+  </div>
+
+  <div id="complete">
+    ¡FELIZ NAVIDAD! 💛🎄✨
+  </div>
+
+  <div class="footer">
+    HECHO CON MUCHO CARIÑO · GEIMSTAR ⭐
+  </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("scratchCanvas");
+const ctx = canvas.getContext("2d");
+const area = document.getElementById("scratchArea");
+
+let scratching = false;
+let finished = false;
+let lastPoint = null;
+
+function setupCanvas() {
+  const rect = area.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const gradient = ctx.createLinearGradient(
+    0, 0, rect.width, rect.height
+  );
+
+  gradient.addColorStop(0, "#f6d77d");
+  gradient.addColorStop(.35, "#bd842d");
+  gradient.addColorStop(.7, "#f5d477");
+  gradient.addColorStop(1, "#a96b24");
+
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, rect.width, rect.height);
+
+  // Decoración de la capa
+  for (let i = 0; i < 100; i++) {
+    ctx.beginPath();
+    ctx.arc(
+      Math.random() * rect.width,
+      Math.random() * rect.height,
+      Math.random() * 2 + .5,
+      0,
+      Math.PI * 2
+    );
+    ctx.fillStyle = "rgba(255,255,220,.6)";
+    ctx.fill();
+  }
+
+  ctx.fillStyle = "#fff1c3";
+  ctx.font = "bold 22px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("✨ RASCA AQUÍ ✨", rect.width / 2, rect.height / 2);
+
+  ctx.font = "30px Arial";
+  ctx.fillText("🎁", rect.width / 2, rect.height / 2 + 45);
+
+  ctx.globalCompositeOperation = "destination-out";
+}
+
+function getPosition(e) {
+  const rect = canvas.getBoundingClientRect();
+
+  return {
+    x: e.clientX - rect.left,
+    y: e.clientY - rect.top
+  };
+}
+
+function erase(e) {
+  if (!scratching || finished) return;
+
+  const p = getPosition(e);
+
+  ctx.lineWidth = 38;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  ctx.beginPath();
+
+  if (lastPoint) {
+    ctx.moveTo(lastPoint.x, lastPoint.y);
+  } else {
+    ctx.moveTo(p.x, p.y);
+  }
+
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+
+  lastPoint = p;
+}
+
+function startScratch(e) {
+  if (finished) return;
+
+  scratching = true;
+  lastPoint = getPosition(e);
+
+  try {
+    canvas.setPointerCapture(e.pointerId);
+  } catch(err) {}
+
+  erase(e);
+}
+
+function stopScratch() {
+  scratching = false;
+  lastPoint = null;
+  checkProgress();
+}
+
+canvas.addEventListener("pointerdown", startScratch);
+canvas.addEventListener("pointermove", erase);
+canvas.addEventListener("pointerup", stopScratch);
+canvas.addEventListener("pointercancel", stopScratch);
+
+function checkProgress() {
+  if (finished) return;
+
+  const pixels = ctx.getImageData(
+    0, 0, canvas.width, canvas.height
+  ).data;
+
+  let erased = 0;
+  let total = 0;
+
+  // Revisar píxeles de la capa
+  for (let i = 3; i < pixels.length; i += 4) {
+    total++;
+
+    if (pixels[i] < 80) {
+      erased++;
+    }
+  }
+
+  const percentage = erased / total;
+
+  if (percentage >= 0.48) {
+    finished = true;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    document.getElementById("complete").style.display = "block";
+
+    heartRain();
+  }
+}
+
+function heartRain() {
+  let count = 0;
+
+  const interval = setInterval(() => {
+    for (let i = 0; i < 5; i++) {
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+      heart.textContent = ["💛", "💖", "✨", "💛", "❤️"][
+        Math.floor(Math.random() * 5)
+      ];
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (18 + Math.random() * 25) + "px";
+      heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7500);
+    }
+
+    count++;
+
+    if (count >= 12) {
+      clearInterval(interval);
+    }
+  }, 180);
+}
+
+setupCanvas();
+
+window.addEventListener("resize", () => {
+  if (!finished) setupCanvas();
+});
+</script>
+
+</body>
+</html>

@@ -1015,6 +1015,7 @@ function comprobarCodigo(){
    SALA DE REGALOS
 ================================= */
 
+
 function crearGaleria(){
  galleryGrid.innerHTML="";
 
@@ -1042,6 +1043,29 @@ function crearGaleria(){
 
   galleryGrid.appendChild(card);
  });
+
+ // BOTÓN PARA REINICIAR
+ const restart=document.createElement("button");
+ restart.className="restartButton";
+ restart.textContent="🔄 REINICIAR TODA LA PARTIDA";
+ restart.style.cssText="display:block;margin:25px auto;padding:16px;border-radius:15px;cursor:pointer;";
+
+ restart.onclick=reiniciarPartida;
+
+ galleryGrid.appendChild(restart);
+}
+
+function reiniciarPartida(){
+ const confirmar=confirm(
+  "¿Quieres reiniciar toda la partida? Se perderá el progreso de los 16 globos."
+ );
+
+ if(!confirmar) return;
+
+ localStorage.removeItem("geimstar_balloon_pop_progress_v3");
+ localStorage.removeItem("geimstar_unlocked_round_v3");
+
+ location.reload();
 }
 
 function roundPanelHide(){
@@ -1059,6 +1083,7 @@ function mostrarGaleria(){
  crearGaleria();
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 
 /* =================================
    CONTINUAR

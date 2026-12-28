@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GEIMSTAR BALLOON POP</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -34,7 +36,7 @@ h1{color:#ffd66b;font-size:clamp(27px,7vw,42px);margin:5px;text-shadow:0 0 15px 
  height:clamp(55px,18vw,82px);
  border-radius:50%;
  box-shadow:inset -8px -7px 12px #0004,inset 7px 6px 10px #fff6,0 0 12px currentColor;
- transition:.2s;cursor:default
+ transition:.2s;
 }
 .balloon.popped{transform:scale(0);opacity:0;pointer-events:none}
 .aim{
@@ -85,43 +87,18 @@ button:disabled{opacity:.4}
  85%{opacity:1}
  100%{transform:translateY(115vh) rotate(400deg);opacity:0}
 }
-.big-heart{font-size:90px}
 .heart-stage{
- position:relative;
- width:min(280px,85vw);
- height:250px;
- margin:15px auto;
- touch-action:none;
- user-select:none;
+ position:relative;width:min(280px,85vw);height:250px;
+ margin:15px auto;touch-action:none;user-select:none
 }
 .heart-stage .big-heart{
- position:absolute;
- inset:0;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:145px;
- pointer-events:none;
-}
-.heart-canvas{
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
- touch-action:none;
- cursor:crosshair;
+ position:absolute;inset:0;display:flex;
+ align-items:center;justify-content:center;
+ font-size:145px;pointer-events:none
 }
 .sword-cursor{
- position:absolute;
- display:none;
- pointer-events:none;
- font-size:35px;
- z-index:5;
- transform:translate(-20%,-80%);
-}
-.key-output{
- min-height:38px;padding:10px;background:#180d2a;
- border-radius:10px;font-size:20px
+ position:absolute;display:none;pointer-events:none;
+ font-size:35px;z-index:5;transform:translate(-20%,-80%)
 }
 .roulette-wrap{
  width:min(75vw,270px);aspect-ratio:1;
@@ -129,34 +106,24 @@ button:disabled{opacity:.4}
 }
 .roulette-wheel{
  position:absolute;inset:0;border-radius:50%;
- background:conic-gradient(from -45deg,
- #ff76a8 0deg 90deg,
- #ffe17c 90deg 360deg);
+ background:conic-gradient(from -45deg,#ff76a8 0deg 90deg,#ffe17c 90deg 360deg);
  border:8px solid #fff0c2;
- box-shadow:0 0 18px #ff9bc9;
- overflow:hidden
+ box-shadow:0 0 18px #ff9bc9;overflow:hidden
 }
-.roulette-wheel.spinning{
- animation:wheelSpin 3.4s cubic-bezier(.12,.75,.15,1) forwards
-}
-@keyframes wheelSpin{
- to{transform:rotate(1440deg)}
-}
+.roulette-wheel.spinning{animation:wheelSpin 3.4s cubic-bezier(.12,.75,.15,1) forwards}
+@keyframes wheelSpin{to{transform:rotate(1440deg)}}
 .wheel-label{
  position:absolute;font-weight:900;color:#54214e;
- font-size:clamp(13px,4vw,18px);
- pointer-events:none
+ font-size:clamp(13px,4vw,18px);pointer-events:none
 }
 .wheel-love{top:13%;left:50%;transform:translateX(-50%)}
 .wheel-no{bottom:19%;left:50%;transform:translateX(-50%)}
 .roulette-pointer{
  position:absolute;z-index:4;top:-12px;left:50%;
- transform:translateX(-50%);
- width:0;height:0;
+ transform:translateX(-50%);width:0;height:0;
  border-left:17px solid transparent;
  border-right:17px solid transparent;
- border-top:34px solid #ff354f;
- filter:drop-shadow(0 2px 3px #0008)
+ border-top:34px solid #ff354f
 }
 .roulette-center{
  position:absolute;z-index:5;top:50%;left:50%;
@@ -164,8 +131,7 @@ button:disabled{opacity:.4}
  width:78px;height:78px;border-radius:50%;
  background:#32164d;border:5px solid #fff0c2;
  display:flex;align-items:center;justify-content:center;
- font-weight:bold;font-size:11px;line-height:1.3;
- pointer-events:none
+ font-weight:bold;font-size:11px;pointer-events:none
 }
 #rouletteResult{font-size:25px;color:#ffe58a;font-weight:bold}
 .shake{animation:shake .35s}
@@ -182,16 +148,13 @@ button:disabled{opacity:.4}
 }
 .gift-card{
  background:#ffffff16;border:1px solid #d6aaff;
- border-radius:15px;padding:15px 7px;
- min-height:100px;color:white;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- gap:7px;cursor:pointer
+ border-radius:15px;padding:15px 7px;min-height:100px;
+ color:white;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:7px;cursor:pointer
 }
 .gift-card:active{transform:scale(.97)}
 .gift-card strong{font-size:15px}
 .gift-card small{color:#ffe6a3}
-.gallery-note{color:#e3caff;font-size:14px}
 .special-message{
  font-size:clamp(25px,7vw,40px);
  color:#ffe58a;text-shadow:0 0 15px #ff6cbd;
@@ -200,6 +163,44 @@ button:disabled{opacity:.4}
 @keyframes pulse{
  to{transform:scale(1.06);text-shadow:0 0 28px #ff9ed7}
 }
+
+/* PANEL DE CÓDIGOS */
+.code-panel{
+ display:none;
+ padding:22px 15px;
+ margin-top:16px;
+ border:2px solid #ffd66b;
+ border-radius:18px;
+ background:#32164d;
+}
+.code-panel h2{color:#ffe17c}
+.code-panel p{color:#e3caff;font-size:14px}
+.code-input{
+ width:min(100%,260px);
+ padding:17px;
+ border:3px solid #ffd66b;
+ border-radius:13px;
+ background:#fff;
+ color:#321343;
+ text-align:center;
+ font-size:28px;
+ font-weight:bold;
+ letter-spacing:10px;
+ outline:none;
+}
+.code-error{color:#ff829c!important;min-height:20px}
+.round-progress{
+ display:flex;justify-content:center;gap:9px;
+ margin:15px 0;
+}
+.round-dot{
+ width:38px;height:38px;border-radius:50%;
+ display:flex;align-items:center;justify-content:center;
+ background:#50346e;color:#d9c1f4;font-weight:bold;
+ border:2px solid #a66bff;
+}
+.round-dot.active{background:#ffe17c;color:#321343;border-color:white}
+.round-dot.done{background:#43c985;color:#152d23;border-color:#a5ffcf}
 @media(max-width:380px){
  .wall{height:350px}
  .balloon{width:42px;height:55px}
@@ -208,27 +209,62 @@ button:disabled{opacity:.4}
 </head>
 
 <body>
+
 <header>
 <h1>⭐ GEIMSTAR ⭐</h1>
 <div class="subtitle">BALLOON POP · FERIA GEIMSTAR</div>
 </header>
 
 <div class="game" id="game">
+
 <h2>🎈 ¡Revienta los globos!</h2>
 <p class="instructions">Apunta con la mira y presiona LANZAR DARDO.</p>
-<div>🏹 Globos restantes: <span id="remaining">16</span> / 16</div>
+
+<div class="round-progress" id="roundProgress">
+ <div class="round-dot active">1</div>
+ <div class="round-dot">2</div>
+ <div class="round-dot">3</div>
+ <div class="round-dot">4</div>
+</div>
+
+<div>🏹 Globos reventados: <span id="totalPopped">0</span> / 16</div>
+<div>🎯 Disparos disponibles: <span id="shotsLeft">4</span> / 4</div>
+
 <div class="wall" id="wall">
  <div class="balloons" id="balloons"></div>
  <div class="aim" id="aim"></div>
  <div class="dart" id="dart">🏹</div>
 </div>
+
 <button id="launch">🎯 LANZAR DARDO</button>
 <p class="status" id="status">¡Que comience el juego!</p>
+
+<!-- PANEL PARA INGRESAR CÓDIGOS -->
+<div class="code-panel" id="codePanel">
+ <h2 id="codeTitle">🔐 ¡OTROS 4 DISPAROS!</h2>
+ <p id="codeDescription">Ingresa el código para continuar.</p>
+
+ <input
+  class="code-input"
+  id="codeInput"
+  type="text"
+  inputmode="numeric"
+  maxlength="4"
+  placeholder="0000"
+  autocomplete="off"
+ >
+
+ <br>
+ <button id="verifyCode">DESBLOQUEAR 🎈</button>
+ <p class="code-error" id="codeError"></p>
+</div>
+
 <div class="prize" id="prize">
  <h2 id="prizeTitle"></h2>
  <div class="prize-content" id="prizeContent"></div>
  <button id="continue">CONTINUAR</button>
 </div>
+
 </div>
 
 <div class="gallery" id="gallery">
@@ -241,26 +277,74 @@ HECHO CON 💛 POR GEIMSTAR · 2026
 </div>
 
 <script>
-const premios = [
-{nombre:"LLUVIA DE CORAZONES",tipo:"corazones"},
-{nombre:"ERMOSOTA",tipo:"imagen",archivo:"Ermosota.png",texto:"Mi vida es maravillosa<br>Desde que llegaste<br>Y ute que es la mas presyosa<br>Quielo k sepas k plometo siemple amalte"},
-{nombre:"VIDEO",tipo:"video",archivo:"GLGLGLGLGL.mp4"},
-{nombre:"MENSAJITO",tipo:"texto"},
-{nombre:"BRILLO",tipo:"brillo"},
-{nombre:"RULETA",tipo:"ruleta"},
-{nombre:"BESITOS",tipo:"imagen",archivo:"23milbesos.png"},
-{nombre:"EL CHAVO DEL OCHO",tipo:"imagen",archivo:"8.png",texto:"ia se k ño soi el chavo del osho<br>No soi humilde cm el tal vez<br>Pero sy kieles te kuelo hace rei kada vez<br>Y te podria decir: eso eso eso eso,<br>O decirle churrumino a las moskas, pelo cm<br>Ñu te gusta el chavo del 8, os simplemente sere io"},
-{nombre:"MENSAJE SECRETO",tipo:"teclado"},
-{nombre:"SORPRESA",tipo:"link",url:"https://canva.link/n8s1hw5kpwo60mb"},
-{nombre:"CORAZÓN INQUEBRANTABLE",tipo:"katana"},
-{nombre:"RASCA Y DESCUBRE",tipo:"link",url:"https://ricardogeimstar23.github.io/Navidad-geimsar/Rascaygana.html"},
-{nombre:"CUATRO MOMENTOS",tipo:"imagen",archivo:"2y3.png"},
-{nombre:"BLOQUE GEIMSTAR",tipo:"minecraft"},
-{nombre:"PARA MI PRINCESA",tipo:"imagen",archivo:"Princesa.png"},
-{nombre:"ÚLTIMA SORPRESA",tipo:"link",url:"https://canva.link/uyvxpck9szdp890"}
+
+/* =================================
+   CONFIGURACIÓN
+================================= */
+
+const SAVE_KEY="geimstar_balloon_pop_progress_v3";
+const OLD_SAVE_KEY="geimstar_balloon_pop_progress_v1";
+const ROUND_KEY="geimstar_unlocked_round_v3";
+
+const CODIGOS={
+ 2:"4827",
+ 3:"1936",
+ 4:"7052"
+};
+
+const colores=[
+ "#ff3b5c","#ffcf36","#36c8ff","#a95cff",
+ "#43e58a","#ff75d5","#ff8c38"
 ];
 
-const colores=["#ff3b5c","#ffcf36","#36c8ff","#a95cff","#43e58a","#ff75d5","#ff8c38"];
+/* =================================
+   GUARDADO DEL PROGRESO
+================================= */
+
+function cargarProgreso(){
+ try{
+  let datos=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
+
+  if(!Array.isArray(datos)){
+   datos=JSON.parse(localStorage.getItem(OLD_SAVE_KEY)||"[]");
+  }
+
+  if(!Array.isArray(datos))return new Set();
+
+  return new Set(
+   datos.filter(i=>Number.isInteger(i)&&i>=0&&i<16)
+  );
+ }catch(e){
+  return new Set();
+ }
+}
+
+const globosExplotados=cargarProgreso();
+
+function cargarRonda(){
+ try{
+  return Math.max(1,Math.min(4,
+   Number(localStorage.getItem(ROUND_KEY))||1
+  ));
+ }catch(e){return 1}
+}
+
+let rondaDesbloqueada=cargarRonda();
+
+function guardarProgreso(){
+ try{
+  localStorage.setItem(
+   SAVE_KEY,
+   JSON.stringify([...globosExplotados])
+  );
+  localStorage.setItem(ROUND_KEY,String(rondaDesbloqueada));
+ }catch(e){}
+}
+
+/* =================================
+   ELEMENTOS
+================================= */
+
 const balloons=document.getElementById("balloons");
 const wall=document.getElementById("wall");
 const aim=document.getElementById("aim");
@@ -272,44 +356,58 @@ const prizeContent=document.getElementById("prizeContent");
 const continueButton=document.getElementById("continue");
 const gallery=document.getElementById("gallery");
 const galleryGrid=document.getElementById("galleryGrid");
-const remainingText=document.getElementById("remaining");
 
-/* GUARDADO DEL PROGRESO */
-const SAVE_KEY="geimstar_balloon_pop_progress_v1";
+const codePanel=document.getElementById("codePanel");
+const codeInput=document.getElementById("codeInput");
+const codeError=document.getElementById("codeError");
+const verifyCode=document.getElementById("verifyCode");
 
-function cargarProgreso(){
- try{
-  const guardado=JSON.parse(localStorage.getItem(SAVE_KEY)||"[]");
-  if(!Array.isArray(guardado))return new Set();
-  return new Set(
-   guardado.filter(i=>Number.isInteger(i)&&i>=0&&i<16)
-  );
- }catch(e){
-  return new Set();
- }
-}
+const shotsLeft=document.getElementById("shotsLeft");
+const totalPopped=document.getElementById("totalPopped");
 
-const globosExplotados=cargarProgreso();
-
-function guardarProgreso(){
- try{
-  localStorage.setItem(
-   SAVE_KEY,
-   JSON.stringify([...globosExplotados])
-  );
- }catch(e){
-  console.warn("No se pudo guardar el progreso:",e);
- }
-}
-
-function actualizarContador(){
- remainingText.textContent=16-globosExplotados.size;
-}
-
-let globos=[],x=50,y=50,vx=3.5,vy=2.5;
+let globos=[];
+let x=50,y=50,vx=3.5,vy=2.5;
 let jugando=true,disparando=false;
 let galleryMode=false;
 let heartTimer=null;
+
+/* =================================
+   SISTEMA DE 4 DISPAROS
+================================= */
+
+function total(){
+ return globosExplotados.size;
+}
+
+function rondaActual(){
+ return Math.floor(total()/4)+1;
+}
+
+function disparosUsados(){
+ return total()%4;
+}
+
+function rondaTerminada(){
+ return total()>0&&total()%4===0&&total()<16;
+}
+
+function actualizarContador(){
+ totalPopped.textContent=total();
+ shotsLeft.textContent=4-disparosUsados();
+
+ const ronda=Math.min(4,rondaActual());
+
+ document.querySelectorAll(".round-dot").forEach((dot,i)=>{
+  dot.classList.remove("active","done");
+
+  if(i<ronda-1)dot.classList.add("done");
+  else if(i===ronda-1)dot.classList.add("active");
+ });
+}
+
+/* =================================
+   CREAR LOS 16 GLOBOS
+================================= */
 
 for(let i=0;i<16;i++){
  const b=document.createElement("div");
@@ -318,7 +416,6 @@ for(let i=0;i<16;i++){
  b.style.color=colores[i%colores.length];
  b.dataset.index=i;
 
- /* Recuperar globos que ya fueron ponchados */
  if(globosExplotados.has(i)){
   b.classList.add("popped");
  }
@@ -329,54 +426,87 @@ for(let i=0;i<16;i++){
 
 actualizarContador();
 
+/* =================================
+   MOVIMIENTO DE MIRA
+================================= */
+
 function moverMira(){
  if(jugando&&!disparando){
-  const maxX=wall.clientWidth-25,maxY=wall.clientHeight-25;
-  x+=vx;y+=vy;
-  if(x<=20||x>=maxX){vx*=-1;x=Math.max(20,Math.min(x,maxX))}
-  if(y<=20||y>=maxY){vy*=-1;y=Math.max(20,Math.min(y,maxY))}
+  const maxX=wall.clientWidth-25;
+  const maxY=wall.clientHeight-25;
+
+  x+=vx;
+  y+=vy;
+
+  if(x<=20||x>=maxX){
+   vx*=-1;
+   x=Math.max(20,Math.min(x,maxX));
+  }
+
+  if(y<=20||y>=maxY){
+   vy*=-1;
+   y=Math.max(20,Math.min(y,maxY));
+  }
+
   aim.style.left=x+"px";
   aim.style.top=y+"px";
  }
+
  requestAnimationFrame(moverMira);
 }
 moverMira();
 
+/* =================================
+   LANZAR DARDO
+================================= */
+
 launch.addEventListener("click",()=>{
- if(!jugando||disparando||globosExplotados.size===16)return;
+ if(!jugando||disparando||total()>=16)return;
+
+ if(total()%4===0&&total()>0)return;
 
  disparando=true;
  launch.disabled=true;
 
- const tx=x,ty=y,wr=wall.getBoundingClientRect();
+ const tx=x,ty=y;
+ const wr=wall.getBoundingClientRect();
  let objetivo=null;
 
  for(const b of globos){
   if(b.classList.contains("popped"))continue;
+
   const r=b.getBoundingClientRect();
   const cx=r.left+r.width/2-wr.left;
   const cy=r.top+r.height/2-wr.top;
+
   if(Math.hypot(cx-tx,cy-ty)<Math.max(r.width,r.height)*.55+12){
-   objetivo=b;break;
+   objetivo=b;
+   break;
   }
  }
 
- const sx=wall.clientWidth/2,sy=wall.clientHeight-20;
+ const sx=wall.clientWidth/2;
+ const sy=wall.clientHeight-20;
  const inicio=performance.now();
+
  dart.style.display="block";
 
  function animar(ahora){
   const p=Math.min((ahora-inicio)/550,1);
+
   dart.style.left=sx+(tx-sx)*p+"px";
   dart.style.top=sy+(ty-sy)*p+"px";
 
-  if(p<1)requestAnimationFrame(animar);
-  else{
+  if(p<1){
+   requestAnimationFrame(animar);
+  }else{
    dart.style.display="none";
+
    if(objetivo)acertar(objetivo);
    else fallar();
   }
  }
+
  requestAnimationFrame(animar);
 });
 
@@ -387,25 +517,8 @@ function fallar(){
 
  setTimeout(()=>{
   wall.classList.remove("shake");
-  launch.disabled=globosExplotados.size===16;
+  launch.disabled=!jugando;
  },450);
-}
-
-function imagen(archivo){
- const img=document.createElement("img");
- img.src=archivo;img.alt=archivo;
- img.onerror=()=>{img.alt="No se encontró "+archivo+"; comprueba que esté junto al HTML."};
- prizeContent.appendChild(img);
- return img;
-}
-
-function enlace(url){
- const a=document.createElement("a");
- a.className="prize-link";
- a.href=url;a.target="_blank";
- a.rel="noopener noreferrer";
- a.textContent="🎁 ABRIR REGALO";
- prizeContent.appendChild(a);
 }
 
 function acertar(globo){
@@ -414,7 +527,6 @@ function acertar(globo){
  const i=Number(globo.dataset.index);
  globosExplotados.add(i);
 
- /* Guardar inmediatamente cada globo ponchado */
  guardarProgreso();
  actualizarContador();
 
@@ -424,49 +536,98 @@ function acertar(globo){
 
  abrirPremio(i,false);
 
- statusText.textContent=
-  "¡BOOM! ¡Descubriste el regalo "+(i+1)+" de 16! 🎈";
+ statusText.textContent="¡BOOM! ¡Descubriste un regalo! 🎈";
 
- continueButton.textContent=
-  globosExplotados.size===16
-  ?"VER LOS 16 REGALOS 🎁"
-  :"CONTINUAR";
+ continueButton.textContent="CONTINUAR";
+}
+
+/* =================================
+   PREMIOS
+================================= */
+
+const premios=[
+ {nombre:"LLUVIA DE CORAZONES",tipo:"corazones"},
+ {nombre:"ERMOSOTA",tipo:"imagen",archivo:"Ermosota.png",texto:"Mi vida es maravillosa<br>Desde que llegaste<br>Y ute que es la mas presyosa<br>Quielo k sepas k plometo siemple amalte"},
+ {nombre:"VIDEO",tipo:"video",archivo:"GLGLGLGLGL.mp4"},
+ {nombre:"MENSAJITO",tipo:"texto"},
+ {nombre:"BRILLO",tipo:"brillo"},
+ {nombre:"RULETA",tipo:"ruleta"},
+ {nombre:"BESITOS",tipo:"imagen",archivo:"23milbesos.png"},
+ {nombre:"EL CHAVO DEL OCHO",tipo:"imagen",archivo:"8.png",texto:"ia se k ño soi el chavo del osho<br>No soi humilde cm el tal vez<br>Pero sy kieles te kuelo hace rei kada vez<br>Y te podria decir: eso eso eso eso,<br>O decirle churrumino a las moskas, pelo cm<br>Ñu te gusta el chavo del 8, os simplemente sere io"},
+ {nombre:"MENSAJE SECRETO",tipo:"teclado"},
+ {nombre:"SORPRESA",tipo:"link",url:"https://canva.link/n8s1hw5kpwo60mb"},
+ {nombre:"CORAZÓN INQUEBRANTABLE",tipo:"katana"},
+ {nombre:"RASCA Y DESCUBRE",tipo:"link",url:"https://ricardogeimstar23.github.io/Navidad-geimsar/Rascaygana.html"},
+ {nombre:"CUATRO MOMENTOS",tipo:"imagen",archivo:"2y3.png"},
+ {nombre:"BLOQUE GEIMSTAR",tipo:"minecraft"},
+ {nombre:"PARA MI PRINCESA",tipo:"imagen",archivo:"Princesa.png"},
+ {nombre:"ÚLTIMA SORPRESA",tipo:"link",url:"https://canva.link/uyvxpck9szdp890"}
+];
+
+function imagen(archivo){
+ const img=document.createElement("img");
+ img.src=archivo;
+ img.alt=archivo;
+ img.onerror=()=>{
+  img.alt="No se encontró "+archivo+"; comprueba que esté junto al HTML.";
+ };
+ prizeContent.appendChild(img);
+ return img;
+}
+
+function enlace(url){
+ const a=document.createElement("a");
+ a.className="prize-link";
+ a.href=url;
+ a.target="_blank";
+ a.rel="noopener noreferrer";
+ a.textContent="🎁 ABRIR REGALO";
+ prizeContent.appendChild(a);
 }
 
 function abrirPremio(i,desdeGaleria){
  galleryMode=desdeGaleria;
- const p=premios[i];
-
  prizeContent.innerHTML="";
  prize.style.display="block";
 
  continueButton.textContent=
   desdeGaleria?"VOLVER A LOS REGALOS":"CONTINUAR";
 
- mostrarPremio(p);
+ mostrarPremio(premios[i]);
 }
 
 function mostrarPremio(p){
  prizeContent.innerHTML="";
  const i=premios.indexOf(p);
 
- if(p.text && [1,7].includes(i)){
+ if(p.text&&(i===1||i===7)){
   const t=document.createElement("p");
   t.innerHTML=p.text;
   prizeContent.appendChild(t);
  }
 
  switch(p.tipo){
- case"corazones":iniciarLluvia();break;
- case"imagen":imagen(p.archivo);break;
+
+ case"corazones":
+  iniciarLluvia();
+  break;
+
+ case"imagen":
+  imagen(p.archivo);
+  break;
 
  case"video":{
   const v=document.createElement("video");
-  v.src=p.archivo;v.controls=true;v.playsInline=true;
-  prizeContent.appendChild(v);break;
+  v.src=p.archivo;
+  v.controls=true;
+  v.playsInline=true;
+  prizeContent.appendChild(v);
+  break;
  }
 
- case"link":enlace(p.url);break;
+ case"link":
+  enlace(p.url);
+  break;
 
  case"texto":
   prizeContent.innerHTML='<div class="special-message">TEAMOMIAMOR,<br>aaaaauuuu 4👄</div>';
@@ -489,17 +650,32 @@ function mostrarPremio(p){
    prizeContent.appendChild(t);
   };
 
-  prizeContent.appendChild(btn);break;
+  prizeContent.appendChild(btn);
+  break;
  }
 
- case"ruleta":crearRuleta();break;
- case"teclado":crearTeclado();break;
- case"katana":crearKatana();break;
- case"minecraft":crearMinecraft();break;
+ case"ruleta":
+  crearRuleta();
+  break;
+
+ case"teclado":
+  crearTeclado();
+  break;
+
+ case"katana":
+  crearKatana();
+  break;
+
+ case"minecraft":
+  crearMinecraft();
+  break;
  }
 }
 
-/* LLUVIA DE CORAZONES */
+/* =================================
+   LLUVIA DE CORAZONES
+================================= */
+
 function iniciarLluvia(){
  detenerLluvia();
 
@@ -528,12 +704,18 @@ function iniciarLluvia(){
 }
 
 function detenerLluvia(){
- if(heartTimer){clearInterval(heartTimer);heartTimer=null}
+ if(heartTimer){
+  clearInterval(heartTimer);
+  heartTimer=null;
+ }
  const old=document.getElementById("heartRain");
  if(old)old.remove();
 }
 
-/* RULETA */
+/* =================================
+   RULETA
+================================= */
+
 function crearRuleta(){
  prizeContent.innerHTML=`
   <p>¿Qué opción va a salir?</p>
@@ -569,35 +751,83 @@ function crearRuleta(){
  };
 }
 
-/* TECLADO */
+/* =================================
+   TECLADO INFINITO
+================================= */
+
+
 function crearTeclado(){
  prizeContent.innerHTML=`
-  <p>Escribe esta frase todas las veces que quieras 💗</p>
+  <p>Escribe todo lo que quieras 💗</p>
 
   <input
    id="secretInput"
    type="text"
    autocomplete="off"
-   placeholder="Lishi te ama musho..."
+   placeholder=""
+   spellcheck="false"
    style="
     width:100%;
-    box-sizing:border-box;
     padding:18px;
     border-radius:15px;
     font-size:20px;
-    text-align:center;
+    text-align:left;
     color:#35164d;
     background:white;
     border:3px solid #ffdc77;
    ">
 
-  <p style="margin-top:12px;color:#ffe69a">
-   Lishi te ama musho 💗
+  <p id="secretCounter" style="color:#ffe17c">
+   0 letras descubiertas 💗
   </p>
  `;
+
+ const input=document.getElementById("secretInput");
+ const counter=document.getElementById("secretCounter");
+
+ const frase="lishi me ama musho";
+ let posicion=0;
+ let ultimoLargo=0;
+
+ input.value="";
+
+ input.addEventListener("input",()=>{
+  
+  const valorEscrito=input.value;
+  const nuevoLargo=valorEscrito.length;
+
+  // Detectar cuántos caracteres nuevos se escribieron
+  if(nuevoLargo>ultimoLargo){
+   posicion+=nuevoLargo-ultimoLargo;
+  }
+
+  // Crear el mensaje secreto
+  let resultado="";
+
+  for(let i=0;i<posicion;i++){
+   resultado+=frase[i%frase.length];
+  }
+
+  // Reemplazar lo escrito por el mensaje secreto
+  input.value=resultado;
+
+  ultimoLargo=resultado.length;
+
+  counter.textContent=
+   posicion+" letras descubiertas 💗";
+
+  // Mantener el cursor al final
+  input.setSelectionRange(
+   input.value.length,
+   input.value.length
+  );
+ });
 }
 
-/* CORAZÓN INQUEBRANTABLE */
+/* =================================
+   CORAZÓN INQUEBRANTABLE
+================================= */
+
 function crearKatana(){
  prizeContent.innerHTML=`
   <div class="heart-stage" id="heartStage">
@@ -611,31 +841,24 @@ function crearKatana(){
  const heart=document.getElementById("bigHeart");
  const sword=document.getElementById("swordCursor");
 
- let cortes=0;
- let dibujando=false;
- let linea=null;
+ let cortes=0,dibujando=false,linea=null;
 
  stage.addEventListener("pointerdown",e=>{
   dibujando=true;
   cortes++;
 
   const r=stage.getBoundingClientRect();
-  const x=e.clientX-r.left;
-  const y=e.clientY-r.top;
+  const px=e.clientX-r.left;
+  const py=e.clientY-r.top;
 
   sword.style.display="block";
-  sword.style.left=x+"px";
-  sword.style.top=y+"px";
+  sword.style.left=px+"px";
+  sword.style.top=py+"px";
 
   linea=document.createElement("div");
-  linea.style.position="absolute";
-  linea.style.height="4px";
-  linea.style.width="0px";
-  linea.style.background="#ffdc77";
-  linea.style.borderRadius="10px";
-  linea.style.pointerEvents="none";
-  linea.style.left=x+"px";
-  linea.style.top=y+"px";
+  linea.style.cssText=
+   "position:absolute;height:4px;width:0;background:#ffdc77;border-radius:10px;pointer-events:none;left:"+px+"px;top:"+py+"px";
+
   stage.appendChild(linea);
 
   heart.animate([
@@ -644,10 +867,7 @@ function crearKatana(){
    {transform:"scale(.82,1.15) rotate(-9deg)"},
    {transform:"scale(1.08,.92) rotate(5deg)"},
    {transform:"scale(1,1) rotate(0deg)"}
-  ],{
-   duration:650,
-   easing:"ease-out"
-  });
+  ],{duration:650,easing:"ease-out"});
 
   stage.setPointerCapture(e.pointerId);
  });
@@ -656,20 +876,18 @@ function crearKatana(){
   if(!dibujando)return;
 
   const r=stage.getBoundingClientRect();
-  const x=e.clientX-r.left;
-  const y=e.clientY-r.top;
+  const px=e.clientX-r.left;
+  const py=e.clientY-r.top;
 
-  sword.style.left=x+"px";
-  sword.style.top=y+"px";
+  sword.style.left=px+"px";
+  sword.style.top=py+"px";
 
   if(linea){
-   const inicioX=parseFloat(linea.style.left);
-   const inicioY=parseFloat(linea.style.top);
-   const dx=x-inicioX;
-   const dy=y-inicioY;
-   const largo=Math.hypot(dx,dy);
+   const ix=parseFloat(linea.style.left);
+   const iy=parseFloat(linea.style.top);
+   const dx=px-ix,dy=py-iy;
 
-   linea.style.width=largo+"px";
+   linea.style.width=Math.hypot(dx,dy)+"px";
    linea.style.transform=
     `rotate(${Math.atan2(dy,dx)}rad)`;
    linea.style.transformOrigin="left center";
@@ -678,7 +896,6 @@ function crearKatana(){
 
  function terminar(){
   if(!dibujando)return;
-
   dibujando=false;
   sword.style.display="none";
 
@@ -689,7 +906,7 @@ function crearKatana(){
 
   if(cortes>=5){
    document.getElementById("katanaText").textContent=
-   "asy de inquebrantable es nuestro love,";
+    "asy de inquebrantable es nuestro love,";
   }
  }
 
@@ -697,7 +914,10 @@ function crearKatana(){
  stage.addEventListener("pointercancel",terminar);
 }
 
-/* BLOQUE MINECRAFT */
+/* =================================
+   BLOQUES MINECRAFT
+================================= */
+
 function crearMinecraft(){
  prizeContent.innerHTML=`
   <img id="mineImage" class="block-img" src="Bloque1.jpg">
@@ -721,7 +941,7 @@ function crearMinecraft(){
 
   info.textContent=golpes+" / 9";
 
-  if(golpes%3===0){
+  if(golpes%3===0&&golpes<9){
    img.src="Bloque"+(golpes/3+1)+".jpg";
   }
 
@@ -733,13 +953,75 @@ function crearMinecraft(){
  };
 }
 
-/* SALA DE REGALOS */
+/* =================================
+   SISTEMA DE CÓDIGOS
+================================= */
+
+function mostrarCodigo(){
+ jugando=false;
+ disparando=false;
+ launch.disabled=true;
+ codePanel.style.display="block";
+
+ const siguiente=rondaActual();
+
+ document.getElementById("codeTitle").textContent=
+  "🔐 ¡RONDA "+siguiente+"!";
+
+ document.getElementById("codeDescription").textContent=
+  "¡Ya utilizaste tus 4 disparos! Ingresa el código para conseguir otros 4.";
+
+ codeInput.value="";
+ codeError.textContent="";
+
+ statusText.textContent="¡Ronda completada! Necesitas un código.";
+ codeInput.focus();
+}
+
+verifyCode.addEventListener("click",comprobarCodigo);
+
+codeInput.addEventListener("keydown",e=>{
+ if(e.key==="Enter")comprobarCodigo();
+});
+
+function comprobarCodigo(){
+ const siguiente=rondaActual();
+ const escrito=codeInput.value.trim();
+
+ if(escrito===CODIGOS[siguiente]){
+  rondaDesbloqueada=siguiente;
+  guardarProgreso();
+
+  codePanel.style.display="none";
+  codeInput.value="";
+  codeError.textContent="";
+
+  jugando=true;
+  disparando=false;
+  launch.disabled=false;
+
+  statusText.textContent=
+   "¡CÓDIGO CORRECTO! Tienes otros 4 disparos. 💛";
+
+  actualizarContador();
+ }else{
+  codeError.textContent="Código incorrecto. Inténtalo otra vez.";
+  codeInput.value="";
+  codeInput.focus();
+ }
+}
+
+/* =================================
+   SALA DE REGALOS
+================================= */
+
 function crearGaleria(){
  galleryGrid.innerHTML="";
 
  premios.forEach((p,i)=>{
   const card=document.createElement("button");
   card.className="gift-card";
+
   card.innerHTML=`
    <strong>🎁 REGALO ${i+1}</strong>
    <small>${p.nombre}</small>
@@ -747,27 +1029,41 @@ function crearGaleria(){
 
   card.onclick=()=>{
    abrirPremio(i,true);
+
    gallery.style.display="none";
    document.getElementById("game").style.display="block";
+
    wall.style.display="none";
    launch.style.display="none";
    statusText.style.display="none";
+   document.getElementById("roundProgress").style.display="none";
+   roundPanelHide();
   };
 
   galleryGrid.appendChild(card);
  });
 }
 
+function roundPanelHide(){
+ codePanel.style.display="none";
+}
+
 function mostrarGaleria(){
  detenerLluvia();
  prize.style.display="none";
+ codePanel.style.display="none";
+
  document.getElementById("game").style.display="none";
  gallery.style.display="block";
+
  crearGaleria();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* CONTINUAR */
+/* =================================
+   CONTINUAR
+================================= */
+
 continueButton.addEventListener("click",()=>{
  detenerLluvia();
  prize.style.display="none";
@@ -779,9 +1075,13 @@ continueButton.addEventListener("click",()=>{
   return;
  }
 
- /* La galería solo aparece al ponchar los 16 */
- if(globosExplotados.size===16){
+ if(total()===16){
   mostrarGaleria();
+  return;
+ }
+
+ if(rondaTerminada()){
+  mostrarCodigo();
   return;
  }
 
@@ -792,14 +1092,40 @@ continueButton.addEventListener("click",()=>{
  statusText.textContent="¡Sigue descubriendo las sorpresas! 💛";
 });
 
-/* RECUPERAR LA PARTIDA AL ABRIR O RECARGAR */
-if(globosExplotados.size===16){
- mostrarGaleria();
- statusText.textContent="¡Ya descubriste los 16 regalos! 🎁";
-}else{
+/* =================================
+   RECUPERAR PARTIDA
+================================= */
+
+function iniciarPartida(){
+ actualizarContador();
+
+ wall.style.display="block";
+ launch.style.display="inline-block";
+ statusText.style.display="block";
+ document.getElementById("roundProgress").style.display="flex";
+
+ if(total()===16){
+  mostrarGaleria();
+  return;
+ }
+
+ if(total()>0&&total()%4===0){
+  if(rondaDesbloqueada<=rondaActual()){
+   mostrarCodigo();
+   return;
+  }
+ }
+
+ jugando=true;
+ launch.disabled=false;
+
  statusText.textContent=
-  "¡Continúa! Te faltan "+(16-globosExplotados.size)+" globos. 🎈";
+  "¡Continúa! Te quedan "+(4-disparosUsados())+
+  " disparos en esta ronda. 🎈";
 }
+
+iniciarPartida();
+
 </script>
 </body>
 </html>

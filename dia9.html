@@ -917,35 +917,44 @@ function crearKatana(){
    BLOQUES MINECRAFT
 ================================= */
 
+
 function crearMinecraft(){
  prizeContent.innerHTML=`
   <img id="mineImage" class="block-img" src="Bloque1.jpg">
-  <p id="mineCount">0 / 9</p>
+  <p id="mineCount">0 / 18</p>
   <button id="mineButton">⛏️ GOLPEAR</button>
   <p id="mineMessage"></p>`;
 
  let golpes=0;
+
  const img=document.getElementById("mineImage");
  const info=document.getElementById("mineCount");
  const message=document.getElementById("mineMessage");
  const btn=document.getElementById("mineButton");
 
  btn.onclick=()=>{
-  if(golpes>=9)return;
+  if(golpes>=18)return;
 
   golpes++;
+
   img.classList.remove("shake");
   void img.offsetWidth;
   img.classList.add("shake");
 
-  info.textContent=golpes+" / 9";
+  info.textContent=golpes+" / 18";
 
-  if(golpes%3===0&&golpes<9){
-   img.src="Bloque"+(golpes/3+1)+".jpg";
+  if(golpes===6){
+   img.src="Bloque2.jpg";
   }
 
-  if(golpes===9){
+  if(golpes===12){
+   img.src="Bloque3.jpg";
+  }
+
+  if(golpes===18){
+   img.src="Bloque4.jpg";
    btn.disabled=true;
+
    info.textContent="¡BLOQUE ROTO! 💛";
    message.textContent="vez hasta en pixeles teamo,";
   }

@@ -617,6 +617,81 @@ if(day===16){
  "https://ricardogeimstar23.github.io/Navidad-geimsar/dia17.html";
  return;
  }
+ 
+if(day===18 || day===20 || day===22){
+
+ const codigos={
+  18:"4827",
+  20:"1936",
+  22:"7052"
+ };
+
+ const codigo=codigos[day];
+
+ document.getElementById("giftText").textContent=
+  "Ten el código para el BALLOON POP, cópialo y pégalo para desbloquear otros 4 disparos. 💛";
+
+ const media=document.createElement("div");
+ media.id="giftMedia";
+ media.style.marginTop="20px";
+
+ const code=document.createElement("div");
+ code.textContent=codigo;
+ code.style.cssText=`
+  font-size:38px;
+  font-weight:bold;
+  letter-spacing:9px;
+  color:#ffe17c;
+  background:#102c20;
+  border:2px solid #e6c46e;
+  border-radius:15px;
+  padding:18px;
+  margin:15px 0;
+ `;
+
+ const copy=document.createElement("button");
+ copy.textContent="📋 COPIAR CÓDIGO";
+ copy.style.cssText=`
+  background:#f5d477;
+  color:#173b2b;
+  padding:13px 22px;
+  border-radius:25px;
+  font-weight:bold;
+ `;
+
+ copy.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(codigo);
+   copy.textContent="¡CÓDIGO COPIADO! 💛";
+  }catch(e){
+   copy.textContent="No se pudo copiar";
+  }
+ };
+
+ const link=document.createElement("a");
+ link.href="https://ricardogeimstar23.github.io/Navidad-geimsar/dia9.html";
+ link.target="_blank";
+ link.rel="noopener noreferrer";
+ link.textContent="🎈 ABRIR BALLOON POP";
+ link.style.cssText=`
+  display:block;
+  margin:20px auto;
+  padding:15px;
+  background:#b52d35;
+  color:white;
+  border:2px solid #f5d477;
+  border-radius:25px;
+  text-decoration:none;
+  font-weight:bold;
+ `;
+
+ media.appendChild(code);
+ media.appendChild(copy);
+ media.appendChild(link);
+
+ document.getElementById("giftText").after(media);
+}
+
  document.getElementById("modal").classList.add("show");
 confetti();
  if(!opened.includes(day)){

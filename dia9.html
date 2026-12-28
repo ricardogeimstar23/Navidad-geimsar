@@ -463,8 +463,7 @@ moverMira();
 launch.addEventListener("click",()=>{
  if(!jugando||disparando||total()>=16)return;
 
- if(total()%4===0&&total()>0)return;
-
+ if(total()>0&&total()%4===0&&rondaDesbloqueada<rondaActual())return;
  disparando=true;
  launch.disabled=true;
 

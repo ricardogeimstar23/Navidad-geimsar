@@ -1056,15 +1056,50 @@ function crearGaleria(){
 }
 
 
+
 function reiniciarPartida(){
- const confirmar=confirm("¿Reiniciar toda la partida?");
+ const confirmar=confirm("¿Quieres comenzar una partida completamente nueva?");
 
  if(!confirmar) return;
 
- localStorage.removeItem("geimstar_balloon_pop_progress_v3");
- localStorage.removeItem("geimstar_unlocked_round_v3");
+ // Borrar progreso guardado
+ localStorage.removeItem(SAVE_KEY);
+ localStorage.removeItem(OLD_SAVE_KEY);
+ localStorage.removeItem(ROUND_KEY);
 
- location.href=location.pathname;
+ // Limpiar progreso en memoria
+ globosExplotados.clear();
+ rondaDesbloqueada=1;
+
+ // Cerrar pantallas
+ detenerLluvia();
+ prize.style.display="none";
+ gallery.style.display="none";
+ codePanel.style.display="none";
+
+ // Volver a mostrar el juego
+ document.getElementById("game").style.display="block";
+ wall.style.display="block";
+ launch.style.display="inline-block";
+ statusText.style.display="block";
+ document.getElementById("roundProgress").style.display="flex";
+
+ // Restaurar los 16 globos
+ globos.forEach(globo=>{
+  globo.classList.remove("popped");
+ });
+
+ // Restablecer contadores y controles
+ actualizarContador();
+
+ jugando=true;
+ disparando=false;
+ galleryMode=false;
+ launch.disabled=false;
+
+ statusText.textContent="¡Nueva partida! ¡Que comience el juego! 🎈";
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 

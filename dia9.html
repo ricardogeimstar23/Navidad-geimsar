@@ -1055,18 +1055,18 @@ function crearGaleria(){
  galleryGrid.appendChild(restart);
 }
 
+
 function reiniciarPartida(){
- const confirmar=confirm(
-  "¿Quieres reiniciar toda la partida? Se perderá el progreso de los 16 globos."
- );
+ const confirmar=confirm("¿Reiniciar toda la partida?");
 
  if(!confirmar) return;
 
  localStorage.removeItem("geimstar_balloon_pop_progress_v3");
  localStorage.removeItem("geimstar_unlocked_round_v3");
 
- location.reload();
+ location.href=location.pathname;
 }
+
 
 function roundPanelHide(){
  codePanel.style.display="none";

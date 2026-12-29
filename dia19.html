@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>GEIMSTAR MAZE ⭐</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #101c29;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding: 18px 10px 30px;
+}
+
+h1 {
+  color: #ffe58a;
+  font-size: 30px;
+  letter-spacing: 2px;
+  margin: 10px 0;
+}
+
+.subtitle {
+  color: #c6d6e7;
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+.info {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 15px auto;
+}
+
+.info div {
+  background: #24384b;
+  padding: 11px 17px;
+  border-radius: 13px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+#mazeContainer {
+  position: relative;
+  width: min(90vw, 440px);
+  aspect-ratio: 1;
+  margin: 18px auto;
+  background: #244a39;
+  border: 5px solid #f5e6b5;
+  border-radius: 12px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#maze {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(31, 1fr);
+  grid-template-rows: repeat(31, 1fr);
+  gap: 0;
+}
+
+.tile {
+  min-width: 0;
+  min-height: 0;
+}
+
+.wall {
+  background: #315e49;
+  border: 1px solid #42765b;
+}
+
+.path {
+  background: #f4edcf;
+}
+
+#player, #goal {
+  position: absolute;
+  width: 4.35%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  z-index: 5;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+#player {
+  filter: drop-shadow(0 2px 2px #555);
+  z-index: 7;
+}
+
+#goal {
+  filter: drop-shadow(0 0 5px #ffe77c);
+}
+
+#heartDecoration {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.controls {
+  margin: 15px auto;
+  max-width: 360px;
+}
+
+button {
+  border: none;
+  border-radius: 13px;
+  padding: 14px 20px;
+  background: #f5d66e;
+  color: #292313;
+  font-weight: bold;
+  font-size: 15px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+#sensorButton {
+  background: #8ee5ae;
+  width: min(90%, 300px);
+}
+
+#status {
+  color: #bcebd0;
+  font-size: 13px;
+  min-height: 20px;
+  margin: 10px;
+}
+
+#instructions {
+  color: #d1dce7;
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 340px;
+  margin: 15px auto;
+}
+
+#victory {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(8,17,27,.96);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.victoryBox {
+  max-width: 360px;
+  background: #243c4c;
+  padding: 25px;
+  border-radius: 23px;
+  border: 2px solid #f5d66e;
+}
+
+.victoryBox img {
+  width: 110px;
+  margin: 12px;
+}
+
+.victoryBox h2 {
+  color: #ffe58a;
+  margin: 12px;
+}
+
+#nextButton {
+  display: none;
+  background: #9be6b3;
+}
+
+#keyboard {
+  margin-top: 10px;
+}
+
+#keyboard button {
+  width: 58px;
+  height: 48px;
+  padding: 5px;
+  font-size: 22px;
+  background: #344d61;
+  color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>⭐ GEIMSTAR MAZE ⭐</h1>
+<p class="subtitle">Un camino para encontrarnos 💛</p>
+
+<div class="info">
+  <div id="levelText">NIVEL 1 / 5</div>
+  <div id="levelName">EL COMIENZO</div>
+</div>
+
+<p id="status">Activa el movimiento para comenzar.</p>
+
+<div id="mazeContainer">
+  <div id="maze"></div>
+
+  <img id="player" src="sanjuanabola.png" alt="Sanjuanabola">
+  <img id="goal" src="lishibola.png" alt="Lishibola">
+</div>
+
+<div class="controls">
+
+  <button id="sensorButton" onclick="activateSensor()">
+    ACTIVAR MOVIMIENTO 📱
+  </button>
+
+  <p id="instructions">
+    Inclina tu celular hacia los lados y adelante o atrás.
+    ¡Lleva a Sanjuanabola hasta Lishibola!
+  </p>
+
+  <div id="keyboard">
+    <button onclick="manualMove(0,-1)">▲</button>
+    <br>
+    <button onclick="manualMove(-1,0)">◀</button>
+    <button onclick="manualMove(0,1)">▼</button>
+    <button onclick="manualMove(1,0)">▶</button>
+  </div>
+
+  <button id="nextButton" onclick="nextLevel()">
+    SIGUIENTE NIVEL ⭐
+  </button>
+
+</div>
+
+<div id="victory">
+  <div class="victoryBox">
+    <h2 id="victoryTitle">¡LO LOGRASTE! 💛</h2>
+
+    <div>
+      <img src="sanjuanabola.png">
+      <img src="lishibola.png">
+    </div>
+
+    <p id="victoryMessage">
+      ¡Por fin se encontraron!
+    </p>
+
+    <button onclick="nextLevel()" id="victoryNext">
+      CONTINUAR ⭐
+    </button>
+  </div>
+</div>
+
+<script>
+const SIZE = 15;
+const TOTAL = 31;
+
+const mazeElement = document.getElementById("maze");
+const board = document.getElementById("mazeContainer");
+const player = document.getElementById("player");
+const goal = document.getElementById("goal");
+
+const names = [
+  "EL COMIENZO",
+  "CAMINO DIFÍCIL",
+  "CORAZÓN GEIMSTAR 💛",
+  "EL GRAN DESAFÍO",
+  "EL ENCUENTRO"
+];
+
+let level = 0;
+let tiles = [];
+let start = [0,0];
+let finish = [14,14];
+
+let px = 0;
+let py = 0;
+let cellSize = 0;
+
+let beta = 0;
+let gamma = 0;
+let sensorActive = false;
+let completed = false;
+
+let velocityX = 0;
+let velocityY = 0;
+let lastTime = 0;
+
+function heartInside(row, col) {
+  let x = (col - 7) / 7.5;
+  let y = 0.95 - row / 7;
+
+  return Math.pow(x*x + y*y - 1, 3)
+       - x*x*y*y*y <= 0.08;
+}
+
+function nearestCell(mask, target) {
+  let best = null;
+  let distance = Infinity;
+
+  for (let r = 0; r < SIZE; r++) {
+    for (let c = 0; c < SIZE; c++) {
+      if (!mask[r][c]) continue;
+
+      let d = Math.abs(r-target[0]) +
+              Math.abs(c-target[1]);
+
+      if (d < distance) {
+        distance = d;
+        best = [r,c];
+      }
+    }
+  }
+
+  return best;
+}
+
+function makeMaze(heart) {
+  const mask = [];
+
+  for (let r = 0; r < SIZE; r++) {
+    mask[r] = [];
+
+    for (let c = 0; c < SIZE; c++) {
+      mask[r][c] = !heart || heartInside(r,c);
+    }
+  }
+
+  if (heart) {
+    start = nearestCell(mask,[3,3]);
+    finish = nearestCell(mask,[14,7]);
+  } else {
+    start = [0,0];
+    finish = [14,14];
+  }
+
+  const visited = Array.from(
+    {length:SIZE},
+    () => Array(SIZE).fill(false)
+  );
+
+  const passages = Array.from(
+    {length:SIZE},
+    () => Array.from(
+      {length:SIZE},
+      () => ({up:false,down:false,left:false,right:false})
+    )
+  );
+
+  const directions = [
+    [-1,0,"up","down"],
+    [1,0,"down","up"],
+    [0,-1,"left","right"],
+    [0,1,"right","left"]
+  ];
+
+  let stack = [start];
+  visited[start[0]][start[1]] = true;
+
+  while (stack.length) {
+    let current = stack[stack.length-1];
+    let [r,c] = current;
+
+    let options = directions.filter(([dr,dc]) => {
+      let nr = r+dr;
+      let nc = c+dc;
+
+      return nr>=0 && nr<SIZE &&
+             nc>=0 && nc<SIZE &&
+             mask[nr][nc] &&
+             !visited[nr][nc];
+    });
+
+    if (!options.length) {
+      stack.pop();
+      continue;
+    }
+
+    let chosen = options[
+      Math.floor(Math.random()*options.length)
+    ];
+
+    let [dr,dc,side,opposite] = chosen;
+
+    let nr = r+dr;
+    let nc = c+dc;
+
+    passages[r][c][side] = true;
+    passages[nr][nc][opposite] = true;
+
+    visited[nr][nc] = true;
+    stack.push([nr,nc]);
+  }
+
+  // Crear el tablero de paredes y caminos.
+
+  tiles = Array.from(
+    {length:TOTAL},
+    () => Array(TOTAL).fill(null)
+  );
+
+  for (let r=0; r<SIZE; r++) {
+    for (let c=0; c<SIZE; c++) {
+      if (!visited[r][c]) continue;
+
+      let y = r*2+1;
+      let x = c*2+1;
+
+      tiles[y][x] = 1;
+
+      const p = passages[r][c];
+
+      tiles[y-1][x] = p.up ? 1 : 0;
+      tiles[y+1][x] = p.down ? 1 : 0;
+      tiles[y][x-1] = p.left ? 1 : 0;
+      tiles[y][x+1] = p.right ? 1 : 0;
+    }
+  }
+
+  renderMaze();
+}
+
+function renderMaze() {
+  mazeElement.innerHTML = "";
+
+  for (let r=0; r<TOTAL; r++) {
+    for (let c=0; c<TOTAL; c++) {
+      let tile = document.createElement("div");
+      tile.className = "tile";
+
+      if (tiles[r][c] === 1) {
+        tile.classList.add("path");
+      } else if (tiles[r][c] === 0) {
+        tile.classList.add("wall");
+      }
+
+      mazeElement.appendChild(tile);
+    }
+  }
+
+  if (level === 2) {
+    board.style.borderRadius = "0";
+    document.getElementById("levelName").textContent =
+      "💛 CORAZÓN GEIMSTAR";
+  } else {
+    board.style.borderRadius = "12px";
+    document.getElementById("levelName").textContent =
+      names[level];
+  }
+
+  updatePositions();
+}
+
+function updatePositions() {
+  cellSize = board.clientWidth / TOTAL;
+
+  px = (start[1]*2+1.5)*cellSize;
+  py = (start[0]*2+1.5)*cellSize;
+
+  player.style.left = px+"px";
+  player.style.top = py+"px";
+
+  let gx = (finish[1]*2+1.5)*cellSize;
+  let gy = (finish[0]*2+1.5)*cellSize;
+
+  goal.style.left = gx+"px";
+  goal.style.top = gy+"px";
+}
+
+function loadLevel() {
+  completed = false;
+  velocityX = 0;
+  velocityY = 0;
+
+  document.getElementById("levelText").textContent =
+    "NIVEL "+(level+1)+" / 5";
+
+  document.getElementById("nextButton").style.display =
+    "none";
+
+  document.getElementById("victory").style.display =
+    "none";
+
+  document.getElementById("status").textContent =
+    "¡Encuentra a Lishibola! 💛";
+
+  makeMaze(level === 2);
+
+  lastTime = performance.now();
+}
+
+function canMove(x,y) {
+  const radius = cellSize * 0.34;
+
+  const points = [
+    [x-radius,y-radius],
+    [x+radius,y-radius],
+    [x-radius,y+radius],
+    [x+radius,y+radius]
+  ];
+
+  for (const [cx,cy] of points) {
+    let col = Math.floor(cx/cellSize);
+    let row = Math.floor(cy/cellSize);
+
+    if (
+      row < 0 || row >= TOTAL ||
+      col < 0 || col >= TOTAL ||
+      tiles[row][col] !== 1
+    ) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function move(dx,dy) {
+  if (completed) return;
+
+  let nx = px+dx;
+  let ny = py+dy;
+
+  if (canMove(nx,py)) px=nx;
+  if (canMove(px,ny)) py=ny;
+
+  player.style.left = px+"px";
+  player.style.top = py+"px";
+
+  checkGoal();
+}
+
+function checkGoal() {
+  const gx = (finish[1]*2+1.5)*cellSize;
+  const gy = (finish[0]*2+1.5)*cellSize;
+
+  if (Math.hypot(px-gx,py-gy) < cellSize*0.7) {
+    winLevel();
+  }
+}
+
+function winLevel() {
+  if (completed) return;
+
+  completed = true;
+  velocityX = 0;
+  velocityY = 0;
+
+  document.getElementById("victory").style.display =
+    "flex";
+
+  if (level === 4) {
+    document.getElementById("victoryTitle").textContent =
+      "¡LO LOGRASTE TODO! ⭐";
+
+    document.getElementById("victoryMessage").textContent =
+      "Cinco laberintos, un solo destino: encontrarse. 💛";
+
+    document.getElementById("victoryNext").textContent =
+      "VOLVER A JUGAR";
+  } else {
+    document.getElementById("victoryTitle").textContent =
+      "¡SE ENCONTRARON! 💛";
+
+    document.getElementById("victoryMessage").textContent =
+      "¡Nivel "+(level+1)+" completado!";
+
+    document.getElementById("victoryNext").textContent =
+      "SIGUIENTE NIVEL ⭐";
+  }
+}
+
+function nextLevel() {
+  document.getElementById("victory").style.display =
+    "none";
+
+  if (level === 4) {
+    level = 0;
+  } else {
+    level++;
+  }
+
+  loadLevel();
+}
+
+// Sensor de inclinación.
+
+async function activateSensor() {
+  try {
+    if (!window.DeviceOrientationEvent) {
+      throw new Error("Sensor no disponible");
+    }
+
+    if (
+      typeof DeviceOrientationEvent.requestPermission ===
+      "function"
+    ) {
+      const permission =
+        await DeviceOrientationEvent.requestPermission();
+
+      if (permission !== "granted") {
+        throw new Error("Permiso denegado");
+      }
+    }
+
+    window.addEventListener(
+      "deviceorientation",
+      handleOrientation,
+      true
+    );
+
+    sensorActive = true;
+
+    document.getElementById("status").textContent =
+      "¡Sensor activado! Inclina tu celular 📱";
+
+    document.getElementById("sensorButton").textContent =
+      "MOVIMIENTO ACTIVADO ✓";
+
+  } catch(error) {
+    document.getElementById("status").textContent =
+      "No se pudo activar el sensor. Usa las flechas.";
+  }
+}
+
+function handleOrientation(event) {
+  if (event.beta === null || event.gamma === null) return;
+
+  beta = event.beta;
+  gamma = event.gamma;
+}
+
+// Movimiento continuo.
+
+function gameLoop(time) {
+  let dt = Math.min((time-lastTime)/16.67,2);
+  lastTime = time;
+
+  if (sensorActive && !completed) {
+    let ax = Math.max(-1,Math.min(1,gamma/25));
+    let ay = Math.max(-1,Math.min(1,beta/25));
+
+    velocityX += ax*0.12*dt;
+    velocityY += ay*0.12*dt;
+
+    velocityX *= Math.pow(0.91,dt);
+    velocityY *= Math.pow(0.91,dt);
+
+    velocityX = Math.max(-3.5,Math.min(3.5,velocityX));
+    velocityY = Math.max(-3.5,Math.min(3.5,velocityY));
+
+    move(velocityX*dt,velocityY*dt);
+  }
+
+  requestAnimationFrame(gameLoop);
+}
+
+// Controles alternativos.
+
+function manualMove(dx,dy) {
+  if (completed) return;
+
+  move(dx*cellSize*0.5,dy*cellSize*0.5);
+}
+
+document.addEventListener("keydown",event => {
+  const keys = {
+    ArrowUp:[0,-1],
+    ArrowDown:[0,1],
+    ArrowLeft:[-1,0],
+    ArrowRight:[1,0]
+  };
+
+  if (keys[event.key]) {
+    event.preventDefault();
+    manualMove(...keys[event.key]);
+  }
+});
+
+window.addEventListener("resize",() => {
+  updatePositions();
+});
+
+loadLevel();
+requestAnimationFrame(gameLoop);
+
+</script>
+
+</body>
+</html>

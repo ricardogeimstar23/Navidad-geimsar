@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -24,7 +25,7 @@ body {
 
 h1 {
   color: #ffe58a;
-  font-size: 30px;
+  font-size: 27px;
   letter-spacing: 2px;
   margin: 10px 0;
 }
@@ -38,21 +39,22 @@ h1 {
 .info {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   margin: 15px auto;
+  flex-wrap: wrap;
 }
 
 .info div {
   background: #24384b;
-  padding: 11px 17px;
+  padding: 11px 15px;
   border-radius: 13px;
   font-weight: bold;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 #mazeContainer {
   position: relative;
-  width: min(90vw, 440px);
+  width: min(90vw, 390px);
   aspect-ratio: 1;
   margin: 18px auto;
   background: #244a39;
@@ -66,9 +68,8 @@ h1 {
   width: 100%;
   height: 100%;
   display: grid;
-  grid-template-columns: repeat(31, 1fr);
-  grid-template-rows: repeat(31, 1fr);
-  gap: 0;
+  grid-template-columns: repeat(23, 1fr);
+  grid-template-rows: repeat(23, 1fr);
 }
 
 .tile {
@@ -78,7 +79,6 @@ h1 {
 
 .wall {
   background: #315e49;
-  border: 1px solid #42765b;
 }
 
 .path {
@@ -105,14 +105,6 @@ h1 {
   filter: drop-shadow(0 0 5px #ffe77c);
 }
 
-#heartDecoration {
-  display: none;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-}
-
 .controls {
   margin: 15px auto;
   max-width: 360px;
@@ -121,11 +113,11 @@ h1 {
 button {
   border: none;
   border-radius: 13px;
-  padding: 14px 20px;
+  padding: 14px 19px;
   background: #f5d66e;
   color: #292313;
   font-weight: bold;
-  font-size: 15px;
+  font-size: 14px;
   margin: 5px;
   cursor: pointer;
 }
@@ -154,7 +146,7 @@ button:active {
   margin: 15px auto;
 }
 
-#victory {
+#victory, #startScreen {
   display: none;
   position: fixed;
   inset: 0;
@@ -165,26 +157,43 @@ button:active {
   padding: 20px;
 }
 
-.victoryBox {
+.victoryBox, .startBox {
+  width: 100%;
   max-width: 360px;
   background: #243c4c;
-  padding: 25px;
+  padding: 25px 18px;
   border-radius: 23px;
   border: 2px solid #f5d66e;
 }
 
 .victoryBox img {
-  width: 110px;
-  margin: 12px;
+  width: 85px;
+  margin: 10px;
 }
 
-.victoryBox h2 {
+.victoryBox h2, .startBox h2 {
   color: #ffe58a;
   margin: 12px;
 }
 
-#nextButton {
-  display: none;
+.startBox p {
+  color: #d1dce7;
+  line-height: 1.6;
+  font-size: 14px;
+  margin: 15px 0;
+}
+
+#continueButton {
+  background: #9be6b3;
+  width: 85%;
+}
+
+#restartButton {
+  background: #f5d66e;
+  width: 85%;
+}
+
+#victoryNext {
   background: #9be6b3;
 }
 
@@ -201,6 +210,10 @@ button:active {
   color: white;
 }
 
+#nextButton {
+  display: none;
+}
+
 </style>
 </head>
 
@@ -214,11 +227,10 @@ button:active {
   <div id="levelName">EL COMIENZO</div>
 </div>
 
-<p id="status">Activa el movimiento para comenzar.</p>
+<p id="status">¡Prepárate para la aventura! 💛</p>
 
 <div id="mazeContainer">
   <div id="maze"></div>
-
   <img id="player" src="sanjuanabola.png" alt="Sanjuanabola">
   <img id="goal" src="lishibola.png" alt="Lishibola">
 </div>
@@ -248,13 +260,37 @@ button:active {
 
 </div>
 
+<!-- MENÚ INICIAL -->
+
+<div id="startScreen">
+  <div class="startBox">
+    <h2>⭐ GEIMSTAR MAZE ⭐</h2>
+    <p id="savedText">
+      ¡Un camino para encontrarse! 💛
+    </p>
+
+    <button id="continueButton" onclick="continueGame()">
+      CONTINUAR ⭐
+    </button>
+
+    <br>
+
+    <button id="restartButton" onclick="restartGame()">
+      REINICIAR 🔄
+    </button>
+  </div>
+</div>
+
+<!-- VICTORIA -->
+
 <div id="victory">
   <div class="victoryBox">
+
     <h2 id="victoryTitle">¡LO LOGRASTE! 💛</h2>
 
     <div>
-      <img src="sanjuanabola.png">
-      <img src="lishibola.png">
+      <img src="sanjuanabola.png" alt="Sanjuanabola">
+      <img src="lishibola.png" alt="Lishibola">
     </div>
 
     <p id="victoryMessage">
@@ -264,12 +300,14 @@ button:active {
     <button onclick="nextLevel()" id="victoryNext">
       CONTINUAR ⭐
     </button>
+
   </div>
 </div>
 
 <script>
-const SIZE = 15;
-const TOTAL = 31;
+const SIZE = 11;
+const TOTAL = SIZE * 2 + 1;
+const SAVE_KEY = "geimstar_maze_progress_v2";
 
 const mazeElement = document.getElementById("maze");
 const board = document.getElementById("mazeContainer");
@@ -278,16 +316,18 @@ const goal = document.getElementById("goal");
 
 const names = [
   "EL COMIENZO",
-  "CAMINO DIFÍCIL",
+  "CAMINO FÁCIL",
   "CORAZÓN GEIMSTAR 💛",
   "EL GRAN DESAFÍO",
   "EL ENCUENTRO"
 ];
 
 let level = 0;
+let progress = 0;
 let tiles = [];
+
 let start = [0,0];
-let finish = [14,14];
+let finish = [10,10];
 
 let px = 0;
 let py = 0;
@@ -302,9 +342,33 @@ let velocityX = 0;
 let velocityY = 0;
 let lastTime = 0;
 
+// CARGAR PROGRESO GUARDADO
+
+function readProgress() {
+  try {
+    const saved = Number(localStorage.getItem(SAVE_KEY));
+    progress = Number.isFinite(saved)
+      ? Math.max(0, Math.min(5, Math.floor(saved)))
+      : 0;
+  } catch(e) {
+    progress = 0;
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(SAVE_KEY, String(progress));
+  } catch(e) {
+    document.getElementById("status").textContent =
+      "No se pudo guardar el progreso en este navegador.";
+  }
+}
+
+// FORMA DEL CORAZÓN
+
 function heartInside(row, col) {
-  let x = (col - 7) / 7.5;
-  let y = 0.95 - row / 7;
+  let x = (col - 5) / 5.5;
+  let y = 0.95 - row / 5;
 
   return Math.pow(x*x + y*y - 1, 3)
        - x*x*y*y*y <= 0.08;
@@ -331,7 +395,10 @@ function nearestCell(mask, target) {
   return best;
 }
 
+// GENERAR LABERINTO
+
 function makeMaze(heart) {
+
   const mask = [];
 
   for (let r = 0; r < SIZE; r++) {
@@ -343,11 +410,11 @@ function makeMaze(heart) {
   }
 
   if (heart) {
-    start = nearestCell(mask,[3,3]);
-    finish = nearestCell(mask,[14,7]);
+    start = nearestCell(mask,[2,2]);
+    finish = nearestCell(mask,[10,5]);
   } else {
     start = [0,0];
-    finish = [14,14];
+    finish = [10,10];
   }
 
   const visited = Array.from(
@@ -359,7 +426,12 @@ function makeMaze(heart) {
     {length:SIZE},
     () => Array.from(
       {length:SIZE},
-      () => ({up:false,down:false,left:false,right:false})
+      () => ({
+        up:false,
+        down:false,
+        left:false,
+        right:false
+      })
     )
   );
 
@@ -372,6 +444,8 @@ function makeMaze(heart) {
 
   let stack = [start];
   visited[start[0]][start[1]] = true;
+
+  // Crear una ruta que conecte todo el laberinto.
 
   while (stack.length) {
     let current = stack[stack.length-1];
@@ -408,7 +482,84 @@ function makeMaze(heart) {
     stack.push([nr,nc]);
   }
 
-  // Crear el tablero de paredes y caminos.
+  // Abrir caminos adicionales para que sea más fácil.
+
+  for (let r=0; r<SIZE; r++) {
+    for (let c=0; c<SIZE; c++) {
+
+      if (!visited[r][c]) continue;
+
+      // Abrir caminos hacia abajo.
+      if (
+        r+1<SIZE &&
+        visited[r+1][c] &&
+        !passages[r][c].down &&
+        Math.random()<0.35
+      ) {
+        passages[r][c].down = true;
+        passages[r+1][c].up = true;
+      }
+
+      // Abrir caminos hacia la derecha.
+      if (
+        c+1<SIZE &&
+        visited[r][c+1] &&
+        !passages[r][c].right &&
+        Math.random()<0.35
+      ) {
+        passages[r][c].right = true;
+        passages[r][c+1].left = true;
+      }
+    }
+  }
+
+  // En el corazón, elegir un destino alcanzable y lejano.
+
+  if (heart) {
+    const distances = Array.from(
+      {length:SIZE},
+      () => Array(SIZE).fill(-1)
+    );
+
+    let queue = [start];
+    distances[start[0]][start[1]] = 0;
+
+    while (queue.length) {
+      let [r,c] = queue.shift();
+
+      for (const [dr,dc,side] of directions) {
+        let nr = r+dr;
+        let nc = c+dc;
+
+        if (
+          nr>=0 && nr<SIZE &&
+          nc>=0 && nc<SIZE &&
+          visited[nr][nc] &&
+          passages[r][c][side] &&
+          distances[nr][nc] === -1
+        ) {
+          distances[nr][nc] = distances[r][c]+1;
+          queue.push([nr,nc]);
+        }
+      }
+    }
+
+    let farthest = start;
+    let maxDistance = -1;
+
+    for (let r=0; r<SIZE; r++) {
+      for (let c=0; c<SIZE; c++) {
+        if (distances[r][c] > maxDistance) {
+          maxDistance = distances[r][c];
+          farthest = [r,c];
+        }
+      }
+    }
+
+    finish = farthest;
+  }
+
+  // Construir tablero.
 
   tiles = Array.from(
     {length:TOTAL},
@@ -417,6 +568,7 @@ function makeMaze(heart) {
 
   for (let r=0; r<SIZE; r++) {
     for (let c=0; c<SIZE; c++) {
+
       if (!visited[r][c]) continue;
 
       let y = r*2+1;
@@ -436,11 +588,14 @@ function makeMaze(heart) {
   renderMaze();
 }
 
+// DIBUJAR LABERINTO
+
 function renderMaze() {
   mazeElement.innerHTML = "";
 
   for (let r=0; r<TOTAL; r++) {
     for (let c=0; c<TOTAL; c++) {
+
       let tile = document.createElement("div");
       tile.className = "tile";
 
@@ -464,14 +619,22 @@ function renderMaze() {
       names[level];
   }
 
-  updatePositions();
+  updatePositions(true);
 }
 
-function updatePositions() {
+// POSICIONES
+
+function updatePositions(reset = false) {
+  const oldCellSize = cellSize;
   cellSize = board.clientWidth / TOTAL;
 
-  px = (start[1]*2+1.5)*cellSize;
-  py = (start[0]*2+1.5)*cellSize;
+  if (reset || !oldCellSize) {
+    px = (start[1]*2+1.5)*cellSize;
+    py = (start[0]*2+1.5)*cellSize;
+  } else {
+    px = px/oldCellSize*cellSize;
+    py = py/oldCellSize*cellSize;
+  }
 
   player.style.left = px+"px";
   player.style.top = py+"px";
@@ -482,6 +645,8 @@ function updatePositions() {
   goal.style.left = gx+"px";
   goal.style.top = gy+"px";
 }
+
+// CARGAR NIVEL
 
 function loadLevel() {
   completed = false;
@@ -504,6 +669,8 @@ function loadLevel() {
 
   lastTime = performance.now();
 }
+
+// COLISIONES
 
 function canMove(x,y) {
   const radius = cellSize * 0.34;
@@ -531,6 +698,8 @@ function canMove(x,y) {
   return true;
 }
 
+// MOVIMIENTO
+
 function move(dx,dy) {
   if (completed) return;
 
@@ -555,12 +724,18 @@ function checkGoal() {
   }
 }
 
+// COMPLETAR NIVEL
+
 function winLevel() {
   if (completed) return;
 
   completed = true;
   velocityX = 0;
   velocityY = 0;
+
+  // Guardar el siguiente nivel desbloqueado.
+  progress = Math.max(progress,level+1);
+  saveProgress();
 
   document.getElementById("victory").style.display =
     "flex";
@@ -586,6 +761,8 @@ function winLevel() {
   }
 }
 
+// SIGUIENTE NIVEL
+
 function nextLevel() {
   document.getElementById("victory").style.display =
     "none";
@@ -599,7 +776,41 @@ function nextLevel() {
   loadLevel();
 }
 
-// Sensor de inclinación.
+// CONTINUAR
+
+function continueGame() {
+  readProgress();
+
+  // Si ya terminó los cinco, puede volver a jugarlos.
+  level = progress >= 5 ? 0 : progress;
+
+  document.getElementById("startScreen").style.display =
+    "none";
+
+  loadLevel();
+}
+
+// REINICIAR
+
+function restartGame() {
+  const answer = confirm(
+    "¿Seguro que quieres reiniciar? Se borrarán los niveles completados."
+  );
+
+  if (!answer) return;
+
+  progress = 0;
+  level = 0;
+
+  saveProgress();
+
+  document.getElementById("startScreen").style.display =
+    "none";
+
+  loadLevel();
+}
+
+// SENSOR DEL CELULAR
 
 async function activateSensor() {
   try {
@@ -618,6 +829,12 @@ async function activateSensor() {
         throw new Error("Permiso denegado");
       }
     }
+
+    window.removeEventListener(
+      "deviceorientation",
+      handleOrientation,
+      true
+    );
 
     window.addEventListener(
       "deviceorientation",
@@ -646,7 +863,7 @@ function handleOrientation(event) {
   gamma = event.gamma;
 }
 
-// Movimiento continuo.
+// MOVIMIENTO CONTINUO
 
 function gameLoop(time) {
   let dt = Math.min((time-lastTime)/16.67,2);
@@ -671,7 +888,7 @@ function gameLoop(time) {
   requestAnimationFrame(gameLoop);
 }
 
-// Controles alternativos.
+// FLECHAS
 
 function manualMove(dx,dy) {
   if (completed) return;
@@ -693,11 +910,40 @@ document.addEventListener("keydown",event => {
   }
 });
 
+// INICIO
+
+function showStartScreen() {
+  readProgress();
+
+  const savedText = document.getElementById("savedText");
+  const continueButton = document.getElementById("continueButton");
+
+  if (progress === 0) {
+    savedText.textContent =
+      "¡Tu aventura comienza aquí! Encuentra a Lishibola. 💛";
+
+    continueButton.textContent = "COMENZAR ⭐";
+  } else if (progress >= 5) {
+    savedText.textContent =
+      "¡Ya completaste los cinco niveles! Puedes volver a jugar. 💛";
+
+    continueButton.textContent = "VOLVER A JUGAR ⭐";
+  } else {
+    savedText.textContent =
+      "Tienes "+progress+" de 5 niveles completados. ¡Continúa tu aventura! 💛";
+
+    continueButton.textContent = "CONTINUAR ⭐";
+  }
+
+  document.getElementById("startScreen").style.display =
+    "flex";
+}
+
 window.addEventListener("resize",() => {
-  updatePositions();
+  updatePositions(false);
 });
 
-loadLevel();
+showStartScreen();
 requestAnimationFrame(gameLoop);
 
 </script>

@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d17">
+<title>EL VIAJE DE LA S ⭐</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:#080d17;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ overflow-x:hidden;
+}
+
+.stars{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ background-image:
+ radial-gradient(white 1px,transparent 1px),
+ radial-gradient(#879acb 1px,transparent 1px);
+ background-size:47px 47px,83px 83px;
+ opacity:.4;
+}
+
+main{
+ position:relative;
+ width:min(560px,96%);
+ margin:auto;
+ padding:25px 12px 50px;
+}
+
+h1{
+ color:#ffe58b;
+ font-size:29px;
+ margin:15px 0;
+}
+
+.subtitle{
+ color:#aebbd4;
+ font-size:13px;
+}
+
+.intro{
+ min-height:190px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+}
+
+.love{
+ font-size:clamp(42px,11vw,75px);
+ font-weight:900;
+ color:#ffe58b;
+ text-shadow:0 0 25px #e8b943;
+ animation:pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse{
+ from{transform:scale(.96)}
+ to{transform:scale(1.06)}
+}
+
+.scene{
+ position:relative;
+ width:min(360px,90vw);
+ height:min(360px,90vw);
+ margin:20px auto;
+ border-radius:50%;
+ background:radial-gradient(circle,#182a48,#0b1426 70%);
+ border:1px solid #344564;
+ overflow:hidden;
+}
+
+.planet{
+ position:absolute;
+ width:44%;
+ height:44%;
+ left:28%;
+ top:28%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.planet img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ filter:drop-shadow(0 0 15px #718acb);
+}
+
+.orbit{
+ position:absolute;
+ left:50%;
+ top:50%;
+ width:76%;
+ height:76%;
+ transform:translate(-50%,-50%);
+ border:1px dashed #657da3;
+ border-radius:50%;
+ opacity:.45;
+}
+
+.orbit.vertical{
+ width:42%;
+ height:92%;
+}
+
+.snail{
+ position:absolute;
+ width:76px;
+ height:76px;
+ left:50%;
+ top:50%;
+ margin:-38px;
+ z-index:5;
+ pointer-events:none;
+}
+
+.snail img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ filter:drop-shadow(0 3px 8px #0008);
+}
+
+.wingMessage{
+ display:none;
+ position:absolute;
+ top:12px;
+ left:0;
+ right:0;
+ font-size:15px;
+ color:#ffe58b;
+ font-weight:bold;
+ z-index:8;
+ text-shadow:0 0 10px #fff;
+}
+
+.status{
+ min-height:30px;
+ color:#ffe58b;
+ font-size:16px;
+ font-weight:bold;
+ margin:15px 0 8px;
+}
+
+.detail{
+ color:#aebbd4;
+ font-size:13px;
+ min-height:20px;
+}
+
+.progress{
+ background:#1c2940;
+ height:10px;
+ border-radius:20px;
+ overflow:hidden;
+ margin:20px 0;
+}
+
+.bar{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#e5b53f,#fff0a3);
+}
+
+.counter{
+ color:#b9c6dc;
+ font-size:13px;
+ line-height:1.9;
+}
+
+.speedTitle{
+ margin-top:25px;
+ font-size:14px;
+ color:#ffe58b;
+ font-weight:bold;
+}
+
+.speeds{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:7px;
+ margin:12px 0;
+}
+
+.speed{
+ background:#1b2940;
+ color:white;
+ border:1px solid #394b68;
+ border-radius:9px;
+ padding:10px 13px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.speed.active{
+ background:#f5d36a;
+ color:#211807;
+ border-color:#f5d36a;
+}
+
+.controls{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ margin-top:20px;
+}
+
+button{
+ border:0;
+ border-radius:12px;
+ padding:13px 20px;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.start{
+ background:#f5d36a;
+ color:#251a08;
+}
+
+.reset{
+ background:#263750;
+ color:white;
+}
+
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.message{
+ margin-top:25px;
+ font-size:13px;
+ color:#aebbd4;
+ line-height:1.8;
+}
+
+.final{
+ display:none;
+ margin-top:30px;
+ padding:25px 10px;
+ border:1px solid #705e32;
+ border-radius:18px;
+ background:#172237;
+ color:#ffe58b;
+ font-size:25px;
+ font-weight:bold;
+ line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<main>
+
+<div class="intro">
+ <div class="love">TE AMOOOO 💛</div>
+ <div class="subtitle">Un viaje por todo el universo...</div>
+</div>
+
+<h1>🐌 EL VIAJE DE LA S ⭐</h1>
+
+<div class="subtitle">
+ Una aventura que no conoce distancias
+</div>
+
+<div class="scene" id="scene">
+
+ <div class="orbit" id="orbit"></div>
+
+ <div class="planet">
+  <img id="planetImage" src="mundo.png" alt="Planeta">
+ </div>
+
+ <div class="snail" id="snail">
+  <img src="caracol_transparente.png" alt="Caracol amarillo">
+ </div>
+
+ <div class="wingMessage" id="wingMessage">
+  ¡LE HAN APARECIDO ALITAS! 🪽
+ </div>
+
+</div>
+
+<div class="status" id="status">
+ Preparando el viaje...
+</div>
+
+<div class="detail" id="detail">
+ Nuestro pequeño caracol comienza en la Tierra.
+</div>
+
+<div class="progress">
+ <div class="bar" id="bar"></div>
+</div>
+
+<div class="counter">
+ <div id="count">0 / 0</div>
+ <div id="lap">Vuelta: 0</div>
+ <div id="destination">Destino: Guanajuato, México</div>
+</div>
+
+<div class="speedTitle">VELOCIDAD DEL VIAJE</div>
+
+<div class="speeds" id="speeds">
+ <button class="speed" data-speed=".25">×0.25</button>
+ <button class="speed" data-speed=".5">×0.5</button>
+ <button class="speed active" data-speed="1">×1</button>
+ <button class="speed" data-speed="1.5">×1.5</button>
+ <button class="speed" data-speed="2">×2</button>
+ <button class="speed" data-speed="3">×3</button>
+ <button class="speed" data-speed="4">×4</button>
+ <button class="speed" data-speed="4.5">×4.5</button>
+ <button class="speed" data-speed="5">×5</button>
+</div>
+
+<div class="controls">
+ <button class="start" id="play">COMENZAR 🚀</button>
+ <button class="reset" id="reset">REINICIAR</button>
+</div>
+
+<div class="message">
+ Primero recorrerá nuestro planeta 123 veces.<br>
+ Después comenzará su increíble aventura espacial.<br>
+ Y al final volverá a casa. 💛
+</div>
+
+<div class="final" id="final">
+ ¡LO LOGRASTE! 💛⭐<br><br>
+ Después de recorrer el universo entero,
+ nuestro caracol regresó a Guanajuato, México.<br><br>
+ ¡TE AMOOOO!
+</div>
+
+</main>
+
+<script>
+const snail=document.getElementById("snail");
+const planetImage=document.getElementById("planetImage");
+const statusText=document.getElementById("status");
+const detail=document.getElementById("detail");
+const count=document.getElementById("count");
+const lap=document.getElementById("lap");
+const destination=document.getElementById("destination");
+const bar=document.getElementById("bar");
+const play=document.getElementById("play");
+const final=document.getElementById("final");
+const orbit=document.getElementById("orbit");
+const wingMessage=document.getElementById("wingMessage");
+
+const planets=[
+ {name:"LA LUNA",file:"luna.png"},
+ {name:"MARTE",file:"marte.png"},
+ {name:"JÚPITER",file:"jupiter.png"},
+ {name:"SATURNO",file:"saturno.png"},
+ {name:"URANO",file:"uranos.png"},
+ {name:"NEPTUNO",file:"neptuno.png"},
+ {name:"VENUS",file:"venus.png"},
+ {name:"MERCURIO",file:"mercurio.png"},
+ {name:"EL SOL",file:"sol.png"}
+];
+
+let phases=[];
+let current=0;
+let speed=1;
+let running=false;
+let animation=null;
+let lastTime=0;
+let elapsed=0;
+let total=0;
+
+// Crear una vuelta alrededor de un cuerpo
+function addOrbit(name,file,number,description){
+
+ phases.push({
+  type:"orbit",
+  name,
+  file,
+  laps:number,
+  description
+ });
+
+}
+
+// Crear viajes de ida y vuelta
+function addTrips(from,to,number,returning=false){
+
+ for(let i=1;i<=number;i++){
+
+  // Ida
+  phases.push({
+   type:"travel",
+   name:to.name,
+   file:to.file,
+   laps:1,
+   trip:i,
+   totalTrips:number,
+   description:"IDA: "+from.name+" → "+to.name,
+   returning
+  });
+
+  // Vuelta
+  phases.push({
+   type:"travel",
+   name:from.name,
+   file:from.file,
+   laps:1,
+   trip:i,
+   totalTrips:number,
+   description:"REGRESO: "+to.name+" → "+from.name,
+   returning
+  });
+
+ }
+
+}
+
+// 1. Tierra: 123 vueltas
+const earth={
+ name:"PLANETA TIERRA",
+ file:"mundo.png"
+};
+
+addOrbit(
+ earth.name,
+ earth.file,
+ 123,
+ "DANDO VUELTAS AL MUNDO"
+);
+
+// 2. Luna y resto de planetas
+let previous=earth;
+
+for(const planet of planets){
+
+ addTrips(previous,planet,23,false);
+
+ previous=planet;
+
+}
+
+// 3. Sol: 523 vueltas
+addOrbit(
+ "EL SOL",
+ "sol.png",
+ 523,
+ "523 VUELTAS ALREDEDOR DEL SOL"
+);
+
+// 4. Regreso por el mismo camino
+for(let i=planets.length-1;i>=0;i--){
+
+ const from=planets[i];
+ const to=i===0?earth:planets[i-1];
+
+ addTrips(from,to,23,true);
+
+}
+
+total=phases.reduce((sum,p)=>sum+p.laps,0);
+
+let completed=0;
+let phaseLap=0;
+let angle=0;
+let phaseDuration=1800;
+
+function setPhase(){
+
+ if(current>=phases.length){
+  finish();
+  return;
+ }
+
+ const p=phases[current];
+
+ phaseLap=0;
+ elapsed=0;
+
+ planetImage.src=p.file;
+
+ statusText.textContent=p.type==="orbit"
+  ?p.description
+  :(p.returning?"REGRESANDO A CASA 🏡":"VIAJANDO POR EL UNIVERSO 🚀");
+
+ detail.textContent=p.type==="orbit"
+  ?p.name
+  :p.description+" · Viaje "+p.trip+" de "+p.totalTrips;
+
+ phaseDuration=p.type==="orbit"?1800:1500;
+
+ if(p.type==="orbit"){
+  lap.textContent="Vuelta: 0 / "+p.laps;
+ }else{
+  lap.textContent="Trayecto "+p.trip+" de "+p.totalTrips;
+ }
+
+}
+
+// Animación circular alrededor del planeta
+function drawSnail(){
+
+ const p=phases[current];
+
+ if(!p)return;
+
+ const scene=document.getElementById("scene");
+
+ const w=scene.clientWidth;
+ const h=scene.clientHeight;
+
+ const vertical=(Math.floor(phaseLap)%2===1);
+
+ const rx=vertical?w*.20:w*.36;
+ const ry=vertical?h*.36:h*.20;
+
+ const x=w/2+Math.cos(angle)*rx;
+ const y=h/2+Math.sin(angle)*ry;
+
+ snail.style.left=x+"px";
+ snail.style.top=y+"px";
+
+ snail.style.transform=
+  "translate(-50%,-50%) rotate("+
+  (Math.sin(angle)*12)+"deg)";
+
+ orbit.classList.toggle("vertical",vertical);
+
+}
+
+// Avanzar
+function animate(timestamp){
+
+ if(!running)return;
+
+ if(!lastTime)lastTime=timestamp;
+
+ let delta=timestamp-lastTime;
+ lastTime=timestamp;
+
+ elapsed+=delta*speed;
+
+ const p=phases[current];
+
+ if(elapsed>=phaseDuration){
+
+  elapsed-=phaseDuration;
+
+  phaseLap++;
+  completed++;
+
+  if(p.type==="orbit"){
+   lap.textContent="Vuelta: "+phaseLap+" / "+p.laps;
+  }
+
+  if(phaseLap>=p.laps){
+
+   current++;
+
+   if(current>=phases.length){
+    finish();
+    return;
+   }
+
+   setPhase();
+
+  }
+
+ }
+
+ angle=(elapsed/phaseDuration)*Math.PI*2;
+
+ drawSnail();
+
+ count.textContent=completed+" / "+total+" vueltas y trayectos";
+
+ bar.style.width=(completed/total*100)+"%";
+
+ if(current<phases.length){
+  destination.textContent="Destino: "+phases[current].name;
+ }
+
+ animation=requestAnimationFrame(animate);
+
+}
+
+// Botón de iniciar y pausar
+play.onclick=()=>{
+
+ if(running){
+
+  running=false;
+  cancelAnimationFrame(animation);
+  lastTime=0;
+  play.textContent="CONTINUAR";
+
+ }else{
+
+  if(current>=phases.length)return;
+
+  running=true;
+  lastTime=0;
+  play.textContent="PAUSAR";
+
+  animation=requestAnimationFrame(animate);
+
+ }
+
+};
+
+// Velocidades
+document.querySelectorAll(".speed").forEach(button=>{
+
+ button.onclick=()=>{
+
+  speed=Number(button.dataset.speed);
+
+  document.querySelectorAll(".speed").forEach(b=>{
+   b.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+ };
+
+});
+
+// Final
+function finish(){
+
+ running=false;
+
+ cancelAnimationFrame(animation);
+
+ play.disabled=true;
+ play.textContent="AVENTURA TERMINADA";
+
+ statusText.textContent="¡REGRESÓ A GUANAJUATO! 💛";
+
+ detail.textContent="FIN DE LA AVENTURA";
+
+ destination.textContent="Destino alcanzado: Guanajuato, México";
+
+ bar.style.width="100%";
+
+ final.style.display="block";
+
+ snail.style.transform="translate(-50%,-50%) scale(1.3)";
+
+}
+
+// Reiniciar
+document.getElementById("reset").onclick=()=>{
+
+ running=false;
+
+ cancelAnimationFrame(animation);
+
+ current=0;
+ completed=0;
+ phaseLap=0;
+ elapsed=0;
+ angle=0;
+ lastTime=0;
+
+ final.style.display="none";
+
+ play.disabled=false;
+ play.textContent="COMENZAR 🚀";
+
+ wingMessage.style.display="none";
+
+ snail.style.transform="translate(-50%,-50%)";
+
+ statusText.textContent="Preparando el viaje...";
+
+ count.textContent="0 / "+total+" vueltas y trayectos";
+
+ bar.style.width="0%";
+
+ destination.textContent="Destino: Guanajuato, México";
+
+ setPhase();
+ drawSnail();
+
+};
+
+// Detectar final de las vueltas terrestres
+const originalSetPhase=setPhase;
+
+setPhase=function(){
+
+ originalSetPhase();
+
+ if(current>0){
+  wingMessage.style.display="block";
+ }
+
+};
+
+setPhase();
+
+</script>
+
+</body>
+</html>
